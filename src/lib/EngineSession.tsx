@@ -8,6 +8,8 @@
  *   tarjeta de este equipo (T11), el chat queda como siempre, con el botón para
  *   cargarlo, que explica el motivo.
  * - Recordar cuál fue el último modelo y cuánto tardó en poder usarse.
+ * - Avisar de que uno de llama.cpp acaba de arrancar: puede haber pasado a la versión
+ *   nueva, y las listas dicen cuál usa cada uno (T16).
  * - Al volver a la ventana, mirar una vez si el motor sigue en marcha: con el
  *   modelo listo nadie lo sondea (en reposo no se gasta nada) y puede haberse
  *   parado solo.
@@ -16,6 +18,7 @@ import { useEffect, useRef } from "react";
 import { readLastLaunch, writeLastLaunch } from "./lastLaunch";
 import { useManagedEngineStatus } from "./managedEngineStatus";
 import { usePreferences } from "./preferences";
+import { notifyProfilesChanged } from "./profiles";
 import { SPEED_TEST_RUN_ID } from "./speedTest";
 import { startProfile } from "./startProfile";
 import { recordStart } from "./startTimes";
@@ -62,6 +65,11 @@ export function EngineSession(): null {
     recordStart(profileId, Date.now() - start.current.at);
     start.current = null;
   }, [engine, profileId, usable, generation]);
+
+  const moved = usable && engine === "llama-cpp";
+  useEffect(() => {
+    if (moved) notifyProfilesChanged();
+  }, [moved, generation]);
 
   return null;
 }

@@ -1998,3 +1998,12 @@ No se persigue el determinismo estricto (inviable en GPU), sino una **metodolog�
         | MiniCPM5 2B, sin la tarjeta | 133 → 135 | 26,5 → 26,8 | — |
 
       - Con Ornith ocupa unos 180 MB más de la tarjeta. Las imágenes tardan lo mismo: 7,7 y 6,7 segundos, frente a 8,3 y 7,4.
+    204. **Cada modelo se pasa solo a la versión nueva de llama.cpp (T16) — IMPLEMENTADO (2026-12-31)**:
+      - Al actualizar llama.cpp, los modelos ya configurados se quedaban en la versión de antes. Y publica una cada dos o tres semanas.
+      - Al cargar un modelo se prueba con la más nueva que haya instalado ForJalAI. Si arranca, el perfil se queda con ella. Si no, arranca con la suya, se apunta para no probarla otra vez (`llama-versions.json`) y el chat lo dice una vez. Un perfil no apunta nunca a una versión con la que no ha arrancado, y la anterior no se puede quitar mientras alguno la necesite.
+      - «No arranca» = el motor se cae, o no llega a estar listo a tiempo, y con la suya sí. Si tampoco arranca con la suya, no es cosa de la versión: no se apunta nada. Lo que se rechaza antes de arrancar (no cabe, el puerto está ocupado) se dice como siempre.
+      - Cada versión se prueba una vez por modelo. La siguiente, otra vez. No se prueba con una que sea para otra tarjeta, ni con un motor que no haya puesto ForJalAI.
+      - Mientras se prueba, el fallo de la nueva no se publica: el supervisor sigue diciendo que arranca (`Turn::WithSpare`). La interfaz deja de mirar en cuanto ve un fallo, y ese no es el final. Si el usuario lo para o carga otro modelo, la prueba se acaba ahí.
+      - En Motores, con dos versiones instaladas, se ve qué modelo usa cada una, y se puede volver a la anterior o probar otra vez. Lo que decide el usuario se respeta, también si escribe a mano el programa de un perfil en Avanzado. Cuando ningún modelo usa ya una versión, se dice cuánto ocupa.
+      - Solo llama.cpp. Basalt rechaza con cada versión algunos modelos preparados para las anteriores (su `docs/basalt-file-changelog.md`), y da por arrancado el servicio antes de cargar el modelo. Strata escribe para cada modelo un archivo de arranque que es de su versión.
+      - Lo que ForJalAI no nota: que con la nueva arranque pero conteste peor o más despacio. Para eso está el botón de volver.

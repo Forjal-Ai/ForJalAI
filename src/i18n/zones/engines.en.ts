@@ -66,6 +66,33 @@ export const engines: typeof es = {
   prepare: "Prepare",
   updateNote: (name, version) =>
     `If you install the new one, your profiles will keep using ${name} ${version}: they do not move to the new version on their own yet.`,
+  updateNoteLlama: (version) =>
+    `Your models move to the new one on their own when you load them. If one does not start with it, it stays on ${version}.`,
+  modelVersions: {
+    title: "Which version each model uses",
+    failed: (count, newest) =>
+      count === 1
+        ? `1 model does not start with ${newest}, so it keeps the version it had`
+        : `${count} models do not start with ${newest}, so they keep the version they had`,
+    next: (count, newest) =>
+      count === 1
+        ? `1 model will try ${newest} when you load it`
+        : `${count} models will try ${newest} when you load them`,
+    chosen: (count, newest) =>
+      count === 1
+        ? `1 model does not move to ${newest} because you decided so`
+        : `${count} models do not move to ${newest} because you decided so`,
+    current: (count, newest) =>
+      count === 1 ? `1 model already uses ${newest}` : `${count} models already use ${newest}`,
+    keep: (version) => `Stay on ${version}`,
+    back: (version) => `Go back to ${version}`,
+    tryIt: (version) => `Try ${version}`,
+    tryAgain: (version) => `Try ${version} again`,
+    unused: (version, size) =>
+      `No model uses ${version} any more, and it takes up ${size}. You can remove it.`,
+    remove: "Go to “Versions”",
+    notChanged: (error) => `It could not be changed: ${error}`,
+  },
   offerPending: "Looking for a version to offer you…",
   updatePending: "Checking whether there is a newer version…",
   offerUnknown: "We could not check which version to offer right now.",

@@ -48,6 +48,7 @@ import type { ManagedEngineStatusDto, SupervisorStatusDto } from "../../../lib/s
 import type { StrataServiceStatusDto } from "../../../lib/strataService";
 import type { CompatibilityOverviewDto } from "../../../lib/engineCompatibility";
 import type { EngineInstallationDto } from "../../../lib/engineInstallations";
+import type { LlamaVersionsDto } from "../../../lib/llamaVersions";
 import { LAST_LAUNCH_STORAGE_KEY } from "../../../lib/lastLaunch";
 import { PROFILE_USAGE_STORAGE_KEY } from "../../../lib/profileUsage";
 import { newProfileDraft } from "../../../lib/profiles";
@@ -144,6 +145,8 @@ let strataProfiles: unknown[];
 let managedStatus: ManagedEngineStatusDto | null;
 let strataStatus: StrataServiceStatusDto | null;
 let installations: EngineInstallationDto[];
+/** Lo que se dice de las versiones de llama.cpp. */
+let versions: LlamaVersionsDto;
 /** Dependencias por ruta de ejecutable: `ready` y `appManaged`. */
 let dependencyState: Record<string, { ready: boolean; appManaged: boolean }>;
 /** Panorama de compatibilidad por motor. */
@@ -332,6 +335,8 @@ function installScript(): void {
         return engines();
       case "engine_card_fit":
         return cardFits;
+      case "llama_versions":
+        return versions;
       case "engine_installations_scan":
         return {
           installations,
@@ -516,6 +521,7 @@ beforeEach(() => {
   managedStatus = null;
   strataStatus = null;
   installations = [];
+  versions = { installed: [], models: [] };
   dependencyState = {};
   compatibility = {
     basalt: compat(0, "basalt"),
@@ -1455,6 +1461,35 @@ describe("«Resumen» de cada motor", () => {
     openTab(engineRow("llama.cpp"), "Versiones");
     expect(await screen.findByRole("button", { name: "Desinstalar" })).toBeTruthy();
     expect(screen.queryByRole("button", { name: "Preparar" })).toBeNull();
+  });
+
+  // T16 — Los modelos de llama.cpp se pasan solos a la versión nueva al cargarlos.
+  it("llama.cpp con una versión nueva dice que los modelos se pasarán solos", async () => {
+    installations = [installation("llama-cpp", "1.1.0")];
+    mountCards();
+    await waitFor(() =>
+      expect(within(engineRow("llama.cpp")).getByText("Hay una versión nueva")).toBeTruthy(),
+    );
+    expect(actions("llama.cpp")).toEqual(["Actualizar a 1.2.0"]);
+    const row = within(engineRow("llama.cpp"));
+    expect(row.getByText(/^Tus modelos se pasarán solos a la nueva al cargarlos\. .* seguirá con la 1\.1\.0\.$/)).toBeTruthy();
+    expect(row.queryByText(/todavía no se pasan solos/)).toBeNull();
+  });
+
+  it("con dos versiones de llama.cpp, dice cuál usa cada modelo y lleva a quitar la que sobra", async () => {
+    installations = [installation("llama-cpp", "1.2.0"), installation("llama-cpp", "1.1.0")];
+    versions = {
+      installed: [
+        { installationId: "n", version: "1.2.0", bytes: 2_200_000_000 },
+        { installationId: "v", version: "1.1.0", bytes: 2_100_000_000 },
+      ],
+      models: [],
+    };
+    mountCards();
+    const unused = await screen.findByText("Ningún modelo usa ya la 1.1.0, y ocupa 2,1 GB. Puedes quitarla.");
+    expect(engineRow("llama.cpp").contains(unused)).toBe(true);
+    fireEvent.click(screen.getByRole("button", { name: "Ir a «Versiones»" }));
+    expect(await screen.findAllByRole("button", { name: "Desinstalar" })).toHaveLength(2);
   });
 
   it("un motor planificado no se puede elegir ni se consulta", async () => {

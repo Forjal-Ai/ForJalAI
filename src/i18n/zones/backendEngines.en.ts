@@ -2103,6 +2103,9 @@ export const backendEngines: typeof es = {
   "supervisor.work.restart": "restart",
   "supervisor.work.startStrata": "start of Strata",
   "supervisor.work.startLlama": "start of llama.cpp",
+  "supervisor.work.llamaVersions": "versions of llama.cpp",
+  "llamaVersions.error.versionGone": (p: { version: string }) =>
+    `Version ${p.version} of llama.cpp is no longer installed.`,
   "supervisor.work.checkLlama": "check of llama.cpp",
   "supervisor.error.invalidProfile": "The profile is not valid.",
   "supervisor.error.invalidProfileBecause":

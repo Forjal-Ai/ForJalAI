@@ -124,6 +124,7 @@
 //!   recomendaciones, no toca el proceso ni lanza nada.
 
 use std::fmt;
+use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex, MutexGuard};
 use std::thread;
@@ -350,6 +351,31 @@ pub struct SupervisorStatus {
     pub unexpected_terminations: u64,
 }
 
+/// En qué quedó un arranque ([`Supervisor::started`]).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Started {
+    /// Todavía no se sabe.
+    Pending,
+    Ready,
+    /// Se cayó, o no llegó a estar listo a tiempo.
+    Failed,
+    /// Se paró, o en su lugar hay otro.
+    Gone,
+}
+
+/// Qué lugar ocupa un arranque.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Turn {
+    Only,
+    /// Con repuesto: si el motor no llega a estar listo, quien lo pide seguirá con otro. Hasta que
+    /// lo haga ([`Turn::Instead`]) o lo deje ([`Supervisor::no_spare`]), hacia fuera sigue
+    /// arrancando: la interfaz deja de mirar en cuanto ve un fallo, y ese no es el final.
+    WithSpare,
+    /// El repuesto, en lugar de la generación que falló. Si entretanto se ha parado o se ha
+    /// arrancado otra cosa, no arranca nada (`StoppedDuringStart`).
+    Instead(u64),
+}
+
 /// Fallo al pedir una operación. Los fallos asíncronos (caducidad de
 /// disponibilidad, terminación inesperada) no viajan aquí: se publican en
 /// [`SupervisorStatus`].
@@ -488,6 +514,10 @@ struct Inner {
     /// atendiendo conversaciones (`None` = todavía no atiende). Se fija una
     /// sola vez por ejecución; ver [`Supervisor::run_logs_without_chat`].
     chat_from_sequence: Option<u64>,
+    /// Es un arranque con repuesto y aún no ha estado listo ([`Turn::WithSpare`]).
+    spare: bool,
+    /// El programa de la última ejecución ([`Supervisor::running_program`]).
+    program: Option<PathBuf>,
     /// Contadores de seguimiento (ver [`SupervisorStatus`]).
     start_requests: u64,
     stop_requests: u64,
@@ -646,6 +676,8 @@ impl Supervisor {
                     managed_run: None,
                     run_generation: 0,
                     chat_from_sequence: None,
+                    spare: false,
+                    program: None,
                     start_requests: 0,
                     stop_requests: 0,
                     restart_requests: 0,
@@ -679,7 +711,7 @@ impl Supervisor {
         options: &SpawnOptions,
         probe: Arc<dyn ReadinessProbe>,
     ) -> Result<(), SupervisorError> {
-        self.start_inner(options, probe, None, None)
+        self.start_inner(options, probe, None, None, Turn::Only)
     }
 
     /// Pide un arranque con captura de stdout/stderr (Fase 2.1D.3D.2).
@@ -703,7 +735,7 @@ impl Supervisor {
         probe: Arc<dyn ReadinessProbe>,
         capture_config: CaptureConfig,
     ) -> Result<(), SupervisorError> {
-        self.start_inner(options, probe, Some(capture_config), None)
+        self.start_inner(options, probe, Some(capture_config), None, Turn::Only)
     }
 
     /// [`Supervisor::start_captured`] con vínculo de ejecución (Fase 2.1E.2B /
@@ -723,7 +755,50 @@ impl Supervisor {
         capture_config: CaptureConfig,
         launch: Option<ManagedLaunch>,
     ) -> Result<(), SupervisorError> {
-        self.start_inner(options, probe, Some(capture_config), launch)
+        self.start_in_turn(options, probe, capture_config, launch, Turn::Only)
+    }
+
+    /// [`Supervisor::start_captured_labeled`] de un arranque que puede ser una prueba, o el
+    /// repuesto de otra ([`Turn`]).
+    pub fn start_in_turn(
+        &self,
+        options: &SpawnOptions,
+        probe: Arc<dyn ReadinessProbe>,
+        capture_config: CaptureConfig,
+        launch: Option<ManagedLaunch>,
+        turn: Turn,
+    ) -> Result<(), SupervisorError> {
+        self.start_inner(options, probe, Some(capture_config), launch, turn)
+    }
+
+    /// No hay repuesto para esa generación: si ha fallado, que se vea.
+    pub fn no_spare(&self, generation: u64) {
+        let mut inner = self.shared.lock();
+        if inner.generation == generation {
+            inner.spare = false;
+        }
+    }
+
+    /// El programa que hay en marcha. Mientras se prueba una versión nueva de un motor, no es el
+    /// que dice el perfil.
+    pub fn running_program(&self) -> Option<PathBuf> {
+        let inner = self.shared.lock();
+        let program = inner.program.clone();
+        program.filter(|_| inner.process.is_some())
+    }
+
+    /// En qué quedó el arranque de esa generación.
+    pub fn started(&self, generation: u64) -> Started {
+        let inner = self.shared.lock();
+        if inner.generation != generation || inner.shutdown {
+            return Started::Gone;
+        }
+        match inner.state {
+            SupervisorState::Starting => Started::Pending,
+            SupervisorState::Ready => Started::Ready,
+            SupervisorState::Error => Started::Failed,
+            SupervisorState::Stopping | SupervisorState::Stopped => Started::Gone,
+        }
     }
 
     /// El buffer de registros del supervisor. Los lectores de cada generación
@@ -894,6 +969,7 @@ impl Supervisor {
         probe: Arc<dyn ReadinessProbe>,
         capture_config: Option<CaptureConfig>,
         launch: Option<ManagedLaunch>,
+        turn: Turn,
     ) -> Result<(), SupervisorError> {
         let label = launch.as_ref().map(|l| l.profile_id.clone());
         // 0. Lectores de una ejecución anterior siguen drenando: esperar
@@ -904,6 +980,13 @@ impl Supervisor {
         // 1. Reserva: check-and-set atómico bajo el único mutex.
         let generation = {
             let mut inner = self.shared.lock();
+            if let Turn::Instead(failed) = turn
+                && !(inner.spare
+                    && inner.state == SupervisorState::Error
+                    && inner.generation == failed)
+            {
+                return Err(SupervisorError::StoppedDuringStart);
+            }
             match inner.state {
                 SupervisorState::Stopped | SupervisorState::Error => {
                     debug_assert!(
@@ -913,6 +996,8 @@ impl Supervisor {
                     );
                     inner.generation += 1;
                     inner.state = SupervisorState::Starting;
+                    inner.spare = matches!(turn, Turn::WithSpare);
+                    inner.program = Some(options.program.clone());
                     inner.start_requests += 1;
                     inner.exit_code = None;
                     inner.uptime_ms = None;
@@ -1292,6 +1377,8 @@ impl Supervisor {
     /// Instantánea no bloqueante para la interfaz.
     pub fn status(&self) -> SupervisorStatus {
         let inner = self.shared.lock();
+        // Ha fallado, pero hay repuesto: no es el final.
+        let undecided = inner.spare && inner.state == SupervisorState::Error;
         let uptime_ms = match inner.state {
             // Proceso vivo (o muriendo en este instante): tiempo en curso.
             SupervisorState::Starting | SupervisorState::Ready | SupervisorState::Stopping => {
@@ -1301,12 +1388,16 @@ impl Supervisor {
             SupervisorState::Stopped | SupervisorState::Error => inner.uptime_ms,
         };
         SupervisorStatus {
-            state: inner.state,
+            state: if undecided {
+                SupervisorState::Starting
+            } else {
+                inner.state
+            },
             generation: inner.generation,
             pid: inner.process.as_ref().map(|p| p.process_id()),
-            exit_code: inner.exit_code,
+            exit_code: inner.exit_code.filter(|_| !undecided),
             uptime_ms,
-            last_error: inner.last_error.clone(),
+            last_error: inner.last_error.clone().filter(|_| !undecided),
             run_label: inner.run_label.clone(),
             start_requests: inner.start_requests,
             stop_requests: inner.stop_requests,
@@ -1488,6 +1579,7 @@ fn run_watcher(shared: Arc<Shared>, generation: u64, pid: u32, probe: Arc<dyn Re
             }
             if ready {
                 inner.state = SupervisorState::Ready;
+                inner.spare = false;
                 inner.ready_count += 1;
                 inner.last_error = None;
                 inner.chat_from_sequence.get_or_insert(chat_from);

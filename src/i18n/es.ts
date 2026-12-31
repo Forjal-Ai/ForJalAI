@@ -460,6 +460,8 @@ const chat = {
     died: (model: string, reason: string | null) =>
       `${model} se ha parado solo.${reason === null ? "" : ` ${reason}`}`,
     backTo: (model: string) => `Volver a ${model}`,
+    stayed: (model: string, newest: string, own: string) =>
+      `${model} no arranca con llama.cpp ${newest}, así que sigue con la ${own}. No tienes que hacer nada.`,
     sendWhenReady: "Puedes enviar ya: el mensaje saldrá en cuanto el modelo esté listo.",
     loadAndSend: (model: string) => `Al enviar se cargará ${model}.`,
     loadAndSendLabel: (model: string) => `Cargar ${model} y enviar`,
@@ -727,6 +729,7 @@ const contract = {
     discovery: "El backend devolvió un informe de descubrimiento con forma inesperada.",
     installReport: "El backend devolvió un informe de instalación con forma inesperada.",
     cardFit: "El backend devolvió con forma inesperada qué motores usan la tarjeta.",
+    llamaVersions: "El backend devolvió con forma inesperada qué versión usa cada modelo.",
     installStatus: "El backend devolvió un estado de instalación con forma inesperada.",
     uninstallReport: "El backend devolvió un informe de desinstalación con forma inesperada.",
     prepareReport: "El backend devolvió un informe de preparación con forma inesperada.",

@@ -73,6 +73,34 @@ export const engines = {
   prepare: "Preparar",
   updateNote: (name: string, version: string) =>
     `Si instalas la nueva, tus perfiles seguirán usando ${name} ${version}: todavía no se pasan solos a la versión nueva.`,
+  /* llama.cpp: cada modelo prueba la nueva al cargarlo. */
+  updateNoteLlama: (version: string) =>
+    `Tus modelos se pasarán solos a la nueva al cargarlos. Si alguno no arranca con ella, seguirá con la ${version}.`,
+  modelVersions: {
+    title: "Qué versión usa cada modelo",
+    failed: (count: number, newest: string) =>
+      count === 1
+        ? `1 modelo no arranca con la ${newest}, así que sigue con la suya`
+        : `${count} modelos no arrancan con la ${newest}, así que siguen con la suya`,
+    next: (count: number, newest: string) =>
+      count === 1
+        ? `1 modelo probará la ${newest} cuando lo cargues`
+        : `${count} modelos probarán la ${newest} cuando los cargues`,
+    chosen: (count: number, newest: string) =>
+      count === 1
+        ? `1 modelo no pasa a la ${newest} porque lo has decidido tú`
+        : `${count} modelos no pasan a la ${newest} porque lo has decidido tú`,
+    current: (count: number, newest: string) =>
+      count === 1 ? `1 modelo usa ya la ${newest}` : `${count} modelos usan ya la ${newest}`,
+    keep: (version: string) => `Dejar la ${version}`,
+    back: (version: string) => `Volver a la ${version}`,
+    tryIt: (version: string) => `Probar la ${version}`,
+    tryAgain: (version: string) => `Probar otra vez la ${version}`,
+    unused: (version: string, size: string) =>
+      `Ningún modelo usa ya la ${version}, y ocupa ${size}. Puedes quitarla.`,
+    remove: "Ir a «Versiones»",
+    notChanged: (error: string) => `No se pudo cambiar: ${error}`,
+  },
   offerPending: "Buscando qué versión ofrecerte…",
   updatePending: "Buscando si hay una versión más nueva…",
   offerUnknown: "No se pudo consultar qué versión ofrecer ahora mismo.",

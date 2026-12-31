@@ -12,8 +12,9 @@
  *
  * - Solo cuentan las instalaciones hechas por la app. Las ajenas se usan
  *   desde Perfiles › Externos.
- * - Con versión nueva se avisa de que los perfiles siguen en la instalada
- *   (pasarlos es tarea futura: no se finge).
+ * - Con versión nueva se dice qué será de los modelos: los de llama.cpp prueban
+ *   la nueva al cargarlos (`ModelVersions`); los de Basalt y Strata siguen en la
+ *   suya.
  * - «Instalar de todos modos…» (1c) solo sale si Rust dice que lo ÚNICO que
  *   falla es la tarjeta gráfica, y pide confirmación explicando el riesgo. El
  *   recomendador no cambia por ello.
@@ -34,6 +35,7 @@ import { usePreferences } from "../../lib/preferences";
 import { EngineProfiles } from "./EngineProfiles";
 import { InstalledVersions, missingGuidance } from "./InstalledVersions";
 import { InstallOutcome, InstallProgressCell, PrepareProgress } from "./InstallProgress";
+import { ModelVersions } from "./ModelVersions";
 import { hasProfiles } from "./ProfileEditor";
 import { RemoteCatalog } from "./RemoteCatalog";
 import type { EngineChoice } from "./useEngineChoice";
@@ -110,10 +112,12 @@ function EngineOverview({
   row,
   offers,
   onConfigure,
+  onOpenVersions,
 }: {
   row: EngineRow;
   offers: EngineOffersState;
   onConfigure: (() => void) | null;
+  onOpenVersions: () => void;
 }) {
   const i18n = useI18n();
   const t = i18n.t.engines;
@@ -225,7 +229,10 @@ function EngineOverview({
       )}
       {row.state === "updateAvailable" && row.installation?.version != null && (
         <p className="law-engine__hint">
-          <Info size={14} aria-hidden="true" /> {t.updateNote(name, row.installation.version)}
+          <Info size={14} aria-hidden="true" />{" "}
+          {row.engine.id === "llama-cpp"
+            ? t.updateNoteLlama(row.installation.version)
+            : t.updateNote(name, row.installation.version)}
         </p>
       )}
       {row.state === "notInstalled" && version === null && reason === null && (
@@ -254,6 +261,9 @@ function EngineOverview({
             {t.configureWith(name)}
           </Button>
         </div>
+      )}
+      {row.engine.id === "llama-cpp" && (
+        <ModelVersions installations={row.installations} onOpenVersions={onOpenVersions} />
       )}
     </div>
   );
@@ -378,7 +388,13 @@ function SelectedEngine({
         onActiveChange={(next) => changeTab(next as EngineTab)}
       >
         {shown === "overview" && (
-          <EngineOverview key={id} row={row} offers={offers} onConfigure={onConfigure} />
+          <EngineOverview
+            key={id}
+            row={row}
+            offers={offers}
+            onConfigure={onConfigure}
+            onOpenVersions={() => changeTab("versions")}
+          />
         )}
         {shown === "versions" && (
           <div key={id} className="law-engines__versions">

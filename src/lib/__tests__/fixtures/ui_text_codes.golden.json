@@ -4700,6 +4700,16 @@
     }
   },
   {
+    "code": "llamaVersions.error.versionGone",
+    "params": {
+      "version": "text"
+    }
+  },
+  {
+    "code": "supervisor.work.llamaVersions",
+    "params": {}
+  },
+  {
     "code": "manifest.basaltSource.cudaWindowsX64",
     "params": {}
   },

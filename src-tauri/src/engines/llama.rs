@@ -23,7 +23,7 @@ use std::time::{SystemTime, UNIX_EPOCH};
 
 use serde::{Deserialize, Serialize};
 use serde_json::{Value, json};
-use tauri::State;
+use tauri::{Manager, State};
 
 use super::abilities;
 use super::basalt;
@@ -49,13 +49,14 @@ use super::system_facts::SystemFacts;
 use super::tuning::{self, Tuning};
 use super::types::{EngineCheckResult, EngineModel, ServerIdentity};
 use crate::processes::ipc::{SupervisorCommandError, SupervisorStatusDto, run_blocking};
-use crate::processes::supervisor::{ManagedLaunch, Supervisor, SupervisorState};
+use crate::processes::supervisor::{ManagedLaunch, Supervisor, SupervisorState, Turn};
 use crate::processes::{CaptureConfig, JobHandle, ReadinessProbe, SpawnOptions, tcp_listen_pids};
 use crate::ui_text::UiText;
 #[cfg(test)]
 use crate::ui_text::{ParamKind, UiCode};
 
 mod card;
+pub mod versions;
 pub(crate) mod vision;
 
 pub(crate) use card::Backend;
@@ -539,8 +540,9 @@ pub(crate) fn launch_environment(program: &Path) -> Vec<(String, String)> {
     env
 }
 
-/// Preflight del arranque: perfil, archivos, ajustes y puerto, en ese orden.
-pub fn build_launch_plan(
+/// [`plan_for`] de un perfil guardado.
+#[cfg(test)]
+fn build_launch_plan(
     store: &LlamaProfileStore,
     profile_id: &str,
     own_engine: &dyn Fn(&str) -> bool,
@@ -553,9 +555,9 @@ pub fn build_launch_plan(
     plan_for(profile, own)
 }
 
-/// [`build_launch_plan`] de un perfil que puede no estar guardado (el otro
-/// reparto de una comparación): las mismas comprobaciones. Con un motor
-/// propio (`own`), ForJalAI elige en lo que el perfil deja en automático.
+/// Preflight del arranque: perfil, archivos, ajustes y puerto, en ese orden. El
+/// perfil puede no estar guardado (el otro reparto de una comparación). Con un
+/// motor propio (`own`), ForJalAI elige en lo que el perfil deja en automático.
 pub(crate) fn plan_for(
     profile: LlamaProfile,
     own: bool,
@@ -686,11 +688,12 @@ impl ReadinessProbe for LlamaReadinessProbe {
 pub(crate) fn launch(
     supervisor: &Supervisor,
     plan: &LlamaLaunchPlan,
+    turn: Turn,
 ) -> Result<(), SupervisorCommandError> {
     if let Some(eyes) = &plan.vision {
         eyes.read_ahead();
     }
-    supervisor.start_captured_labeled(
+    supervisor.start_in_turn(
         &plan.options,
         Arc::new(LlamaReadinessProbe { port: plan.port }),
         CaptureConfig::default(),
@@ -698,8 +701,63 @@ pub(crate) fn launch(
             profile_id: plan.profile_id.clone(),
             port: plan.port,
         }),
+        turn,
     )?;
     Ok(())
+}
+
+/// Cómo se ha pedido el arranque ([`llama_service_start`]).
+#[derive(Debug, Clone, Copy)]
+struct Wish {
+    automatic: bool,
+    images: bool,
+}
+
+/// Arranca ese perfil con el motor que dice (bloqueante). Vuelve con el arranque
+/// aceptado: su generación.
+fn start_one(
+    app: &tauri::AppHandle,
+    profile: &LlamaProfile,
+    turn: Turn,
+    wish: Wish,
+) -> Result<u64, SupervisorCommandError> {
+    let own = own_engine(app, &profile.exe_path);
+    let mut plan = plan_for(profile.clone(), own)?;
+    plan.look_with(vision::models_folder(app).as_deref(), wish.images);
+    let supervisor = app.state::<Arc<Supervisor>>();
+    // Con otro motor en marcha manda el rechazo del supervisor
+    // (`alreadyActive`), no el de la memoria que ese motor ocupa.
+    let free = matches!(turn, Turn::Instead(_))
+        || matches!(
+            supervisor.status().state,
+            SupervisorState::Stopped | SupervisorState::Error
+        );
+    let facts =
+        free.then(|| tauri::async_runtime::block_on(free_memory::before_start(app, &supervisor)));
+    if let Some(facts) = facts.flatten() {
+        if wish.automatic {
+            plan.check_card(&facts)?;
+        }
+        plan.fit(&facts)?;
+    } else {
+        plan.only_see_if_wanted();
+    }
+    plan.open_eyes();
+    let disk_memory = app.state::<Arc<DiskMemory>>();
+    if let Some(folder) = disk_memory.folder() {
+        plan.remember_in(folder);
+    }
+    let launched = launch(&supervisor, &plan, turn);
+    let generation = supervisor.last_run_generation();
+    launched.inspect_err(|_| {
+        // No se ha llegado a crear: quien lo pidió ya lo sabe.
+        if turn == Turn::WithSpare {
+            supervisor.no_spare(generation);
+        }
+    })?;
+    let options = &plan.options;
+    disk_memory.started(generation, plan.port, &options.program, &options.args);
+    Ok(generation)
 }
 
 // ---------------------------------------------------------------------------
@@ -835,21 +893,30 @@ pub fn llama_profiles_list(
 #[cfg_attr(feature = "experimental-ipc", allow(dead_code))]
 #[tauri::command]
 pub fn llama_profiles_create(
+    app: tauri::AppHandle,
     profile: LlamaProfile,
     store: State<'_, LlamaProfileStore>,
 ) -> Result<StoredLlamaProfile, StrataProfileCommandError> {
     settle(&profile)?;
-    Ok(create_unique(store.inner(), &profile, ID_PREFIX)?)
+    let created = create_unique(store.inner(), &profile, ID_PREFIX)?;
+    versions::picked(&app, &created.profile);
+    Ok(created)
 }
 
 #[cfg_attr(feature = "experimental-ipc", allow(dead_code))]
 #[tauri::command]
 pub fn llama_profiles_update(
+    app: tauri::AppHandle,
     profile: LlamaProfile,
     store: State<'_, LlamaProfileStore>,
 ) -> Result<StoredLlamaProfile, StrataProfileCommandError> {
     settle(&profile)?;
-    Ok(store.update(&profile)?)
+    let before = store.get(&profile.id)?.profile;
+    let updated = store.update(&profile)?;
+    if before.exe_path != profile.exe_path {
+        versions::picked(&app, &profile);
+    }
+    Ok(updated)
 }
 
 /// Borra el perfil, también si está dañado. Nunca toca el motor ni el modelo.
@@ -858,8 +925,11 @@ pub fn llama_profiles_update(
 pub fn llama_profiles_delete(
     id: String,
     store: State<'_, LlamaProfileStore>,
+    versions: State<'_, versions::Versions>,
 ) -> Result<Option<StoredLlamaProfile>, StrataProfileCommandError> {
-    Ok(store.delete(&id)?)
+    let deleted = store.delete(&id)?;
+    versions.forget(&id);
+    Ok(deleted)
 }
 
 /// Comando IPC de [`check_files`], con el aviso sobre el reparto. En un hilo
@@ -889,7 +959,8 @@ pub async fn llama_profile_check(
 
 /// Arranca el motor con un perfil guardado. Solo viaja el identificador.
 /// Vuelve con el arranque aceptado (`starting`), nunca afirmando que ya
-/// contesta. Se para con `supervisor_stop`, como los demás.
+/// contesta. Se para con `supervisor_stop`, como los demás. Si hay una versión
+/// del motor más nueva que la suya, prueba antes con ella ([`versions`]).
 ///
 /// `automatic` = lo pide ForJalAI al abrirse, no el usuario. Entonces no arranca un
 /// motor hecho para otra tarjeta, que llenaría la RAM para ir mucho más despacio
@@ -905,36 +976,27 @@ pub async fn llama_service_start(
     images: Option<bool>,
     supervisor: State<'_, Arc<Supervisor>>,
     store: State<'_, LlamaProfileStore>,
-    disk_memory: State<'_, Arc<DiskMemory>>,
 ) -> Result<SupervisorStatusDto, SupervisorCommandError> {
-    let mut plan = build_launch_plan(store.inner(), &profile_id, &|exe| own_engine(&app, exe))?;
-    let models = vision::models_folder(&app);
-    plan.look_with(models.as_deref(), images == Some(true));
+    let profile = store
+        .get(&profile_id)
+        .map_err(|err| strata_store_command_error(&err))?
+        .profile;
+    let newer = versions::newer_for(&app, &profile).await;
+    let live = versions::Live {
+        app,
+        wish: Wish {
+            automatic: automatic == Some(true),
+            images: images == Some(true),
+        },
+    };
     let supervisor = Arc::clone(supervisor.inner());
-    // Con otro motor en marcha manda el rechazo del supervisor
-    // (`alreadyActive`), no el de la memoria que ese motor ocupa.
-    if matches!(
-        supervisor.status().state,
-        SupervisorState::Stopped | SupervisorState::Error
-    ) && let Some(facts) = free_memory::before_start(&app, &supervisor).await
-    {
-        if automatic == Some(true) {
-            plan.check_card(&facts)?;
-        }
-        plan.fit(&facts)?;
-    } else {
-        plan.only_see_if_wanted();
-    }
-    let disk_memory = Arc::clone(disk_memory.inner());
     let status = run_blocking(UiText::new("supervisor.work.startLlama"), move || {
-        plan.open_eyes();
-        if let Some(folder) = disk_memory.folder() {
-            plan.remember_in(folder);
+        let after = versions::begin(&live, &profile, newer.as_ref())?;
+        let status = supervisor.status();
+        if let Some(newer) = newer {
+            versions::follow_aside(live, profile, newer, after);
         }
-        launch(&supervisor, &plan)?;
-        let (generation, options) = (supervisor.last_run_generation(), &plan.options);
-        disk_memory.started(generation, plan.port, &options.program, &options.args);
-        Ok(supervisor.status())
+        Ok(status)
     })
     .await?;
     Ok(SupervisorStatusDto::from_status(&status))

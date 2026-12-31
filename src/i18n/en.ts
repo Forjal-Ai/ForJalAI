@@ -436,6 +436,8 @@ const chat: Messages["chat"] = {
     died: (model: string, reason: string | null) =>
       `${model} stopped on its own.${reason === null ? "" : ` ${reason}`}`,
     backTo: (model: string) => `Go back to ${model}`,
+    stayed: (model: string, newest: string, own: string) =>
+      `${model} does not start with llama.cpp ${newest}, so it stays on ${own}. There is nothing you need to do.`,
     sendWhenReady: "You can send now: the message goes out as soon as the model is ready.",
     loadAndSend: (model: string) => `Sending will load ${model}.`,
     loadAndSendLabel: (model: string) => `Load ${model} and send`,
@@ -688,6 +690,7 @@ const contract: Messages["contract"] = {
     discovery: "The backend returned a discovery report with an unexpected shape.",
     installReport: "The backend returned an installation report with an unexpected shape.",
     cardFit: "The backend returned which engines use the card with an unexpected shape.",
+    llamaVersions: "The backend returned which version each model uses with an unexpected shape.",
     installStatus: "The backend returned an installation status with an unexpected shape.",
     uninstallReport: "The backend returned an uninstallation report with an unexpected shape.",
     prepareReport: "The backend returned a preparation report with an unexpected shape.",

@@ -5,7 +5,7 @@ import strataCatalogGolden from "./fixtures/strata_model_catalog.golden.json";
 import type { StrataCatalogRowDto } from "../strataModels";
 import type { EngineInstallationDto } from "../engineInstallations";
 import {
-  basaltProfileVersion,
+  exeVersion,
   engineWithVersion,
   strataCatalogLabel,
   strataLabelForModelId,
@@ -50,10 +50,12 @@ describe("engineDisplay", () => {
       installation("basalt", "C:\\Apps\\engines\\basalt\\0.7.2\\bin\\basalt.exe", "0.7.2"),
       installation("strata", "C:\\Apps\\engines\\strata\\0.2.29\\bin\\strata.cmd", "0.2.29"),
     ];
-    expect(basaltProfileVersion(list, "c:/apps/engines/basalt/0.7.2/bin/basalt.exe")).toBe("0.7.2");
+    expect(exeVersion(list, "basalt", "c:/apps/engines/basalt/0.7.2/bin/basalt.exe")).toBe("0.7.2");
+    // El mismo programa no puede ser de otro motor.
+    expect(exeVersion(list, "llama-cpp", "c:/apps/engines/basalt/0.7.2/bin/basalt.exe")).toBeNull();
     expect(strataProfileVersion(list, "C:\\Apps\\engines\\strata\\0.2.29")).toBe("0.2.29");
     expect(strataProfileVersion(list, "C:\\Otra\\strata")).toBeNull();
-    expect(basaltProfileVersion(null, "C:\\x.exe")).toBeNull();
+    expect(exeVersion(null, "basalt", "C:\\x.exe")).toBeNull();
   });
 
   it("compone «Motor versión» y, sin versión, solo el motor", () => {

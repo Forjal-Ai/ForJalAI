@@ -2120,6 +2120,9 @@ export const backendEngines = {
   "supervisor.work.restart": "reinicio",
   "supervisor.work.startStrata": "arranque de Strata",
   "supervisor.work.startLlama": "arranque de llama.cpp",
+  "supervisor.work.llamaVersions": "versiones de llama.cpp",
+  "llamaVersions.error.versionGone": (p: { version: string }) =>
+    `La versión ${p.version} de llama.cpp ya no está instalada.`,
   "supervisor.work.checkLlama": "comprobación de llama.cpp",
   "supervisor.error.invalidProfile": "El perfil no es válido.",
   "supervisor.error.invalidProfileBecause":

@@ -14,11 +14,15 @@ use std::sync::atomic::{AtomicU32, Ordering};
 use std::thread;
 use std::time::{Duration, Instant};
 
+use super::ManagedLaunch;
 use super::ReadinessProbe;
+use super::Started;
 use super::Supervisor;
 use super::SupervisorConfig;
 use super::SupervisorError;
 use super::SupervisorState;
+use super::Turn;
+use crate::processes::capture::CaptureConfig;
 use crate::processes::windows;
 use crate::processes::windows::{FailPoint, set_fail_point};
 
@@ -781,6 +785,172 @@ fn tras_error_no_hay_reinicio_automatico() {
     let _ = &guard;
 }
 
+// ---------------------------------------------------------------------------
+// Arranques con repuesto: probar una versión nueva de un motor sin que se note
+// ---------------------------------------------------------------------------
+
+/// Arranca con repuesto un motor que se cae nada más nacer, y espera a que se sepa.
+fn fails_with_spare(sup: &Supervisor) -> u64 {
+    sup.start_in_turn(
+        &native::helper_options(MODE_EXIT_AFTER, &["0", "23"]),
+        fn_probe(|_| false),
+        CaptureConfig::default(),
+        Some(launch("modelo")),
+        Turn::WithSpare,
+    )
+    .expect("el arranque se acepta");
+    let generation = sup.last_run_generation();
+    wait_started(sup, generation, Started::Failed);
+    generation
+}
+
+fn launch(profile_id: &str) -> ManagedLaunch {
+    ManagedLaunch {
+        profile_id: profile_id.to_string(),
+        port: 8097,
+    }
+}
+
+fn wait_started(sup: &Supervisor, generation: u64, expected: Started) {
+    let deadline = Instant::now() + WAIT_LIMIT;
+    while sup.started(generation) != expected {
+        assert!(Instant::now() < deadline, "no llega a {expected:?}");
+        thread::sleep(Duration::from_millis(20));
+    }
+}
+
+fn start_instead(sup: &Supervisor, failed: u64) -> Result<(), SupervisorError> {
+    sup.start_in_turn(
+        &native::helper_options(MODE_SLEEP, &["20"]),
+        always_true_probe(),
+        CaptureConfig::default(),
+        Some(launch("modelo")),
+        Turn::Instead(failed),
+    )
+}
+
+/// Quien mira el estado (la interfaz deja de mirar en cuanto ve un fallo) solo ve que sigue
+/// arrancando, hasta que se decide.
+#[test]
+fn con_repuesto_no_se_ve_un_fallo_que_no_es_el_final() {
+    let _guard = native::tree_guard();
+    let sup = Supervisor::new(fast_config());
+    let generation = fails_with_spare(&sup);
+    let status = sup.status();
+    assert_eq!(status.state, SupervisorState::Starting);
+    assert_eq!((status.last_error, status.exit_code), (None, None));
+    assert_eq!(status.run_label.as_deref(), Some("modelo"));
+    assert_eq!(status.pid, None);
+
+    // Sin repuesto que valga, el fallo es ese.
+    sup.no_spare(generation);
+    let status = sup.status();
+    assert_eq!(status.state, SupervisorState::Error);
+    assert_eq!(status.exit_code, Some(23));
+    assert!(status.last_error.is_some());
+    assert_eq!(sup.started(generation), Started::Failed);
+}
+
+#[test]
+fn el_repuesto_arranca_en_su_lugar() {
+    let _guard = native::tree_guard();
+    let sup = Supervisor::new(fast_config());
+    let failed = fails_with_spare(&sup);
+    start_instead(&sup, failed).expect("arranca");
+    let generation = sup.last_run_generation();
+    assert_eq!(generation, failed + 1);
+    wait_started(&sup, generation, Started::Ready);
+    assert_eq!(sup.started(failed), Started::Gone);
+    assert_eq!(sup.status().state, SupervisorState::Ready);
+    assert_eq!(sup.running_program(), Some(native::helper_exe()));
+
+    // Es el último: si se cae, se ve. Y no vale para otra vez.
+    assert!(matches!(
+        start_instead(&sup, failed),
+        Err(SupervisorError::StoppedDuringStart)
+    ));
+    assert_eq!(sup.last_run_generation(), generation);
+    sup.stop();
+    assert_eq!(sup.running_program(), None);
+}
+
+/// Lo que haga el usuario mientras tanto manda: parar, o cargar otro modelo.
+#[test]
+fn si_el_usuario_hace_otra_cosa_el_repuesto_no_arranca() {
+    let _guard = native::tree_guard();
+    let sup = Supervisor::new(fast_config());
+    let failed = fails_with_spare(&sup);
+    sup.stop();
+    assert_eq!(sup.status().state, SupervisorState::Stopped);
+    assert_eq!(sup.started(failed), Started::Gone);
+    assert!(matches!(
+        start_instead(&sup, failed),
+        Err(SupervisorError::StoppedDuringStart)
+    ));
+    assert_eq!(sup.status().state, SupervisorState::Stopped);
+
+    let failed = fails_with_spare(&sup);
+    sup.start(
+        &native::helper_options(MODE_SLEEP, &["20"]),
+        always_true_probe(),
+    )
+    .expect("otro modelo");
+    let other = sup.last_run_generation();
+    assert!(start_instead(&sup, failed).is_err());
+    wait_started(&sup, other, Started::Ready);
+    sup.stop();
+
+    // El otro modelo puede ser también una prueba: soltar la de antes no toca a la de ahora.
+    let (before, now) = (fails_with_spare(&sup), fails_with_spare(&sup));
+    sup.no_spare(before);
+    assert_eq!(sup.status().state, SupervisorState::Starting);
+    sup.no_spare(now);
+    assert_eq!(sup.status().state, SupervisorState::Error);
+}
+
+/// Con el motor ya listo, el repuesto no pinta nada: si se cae después, se dice.
+#[test]
+fn el_repuesto_es_solo_para_el_arranque() {
+    let _guard = native::tree_guard();
+    let sup = Supervisor::new(fast_config());
+    sup.start_in_turn(
+        &native::helper_options(MODE_EXIT_AFTER, &["1", "23"]),
+        always_true_probe(),
+        CaptureConfig::default(),
+        Some(launch("modelo")),
+        Turn::WithSpare,
+    )
+    .expect("arranca");
+    let generation = sup.last_run_generation();
+    assert_eq!(sup.started(generation + 1), Started::Gone);
+    wait_started(&sup, generation, Started::Ready);
+    wait_state(&sup, &[SupervisorState::Error], WAIT_LIMIT);
+    assert_eq!(sup.status().exit_code, Some(23));
+    assert!(start_instead(&sup, generation).is_err());
+}
+
+/// Tampoco si no llega ni a crearse el proceso.
+#[test]
+fn con_repuesto_tampoco_se_ve_que_no_se_pudo_crear() {
+    let _guard = native::tree_guard();
+    let sup = Supervisor::new(fast_config());
+    set_fail_point(FailPoint::JobCreate);
+    let error = sup.start_in_turn(
+        &native::helper_options(MODE_SLEEP, &["20"]),
+        always_true_probe(),
+        CaptureConfig::default(),
+        Some(launch("modelo")),
+        Turn::WithSpare,
+    );
+    assert!(matches!(error, Err(SupervisorError::SpawnFailed(_))));
+    let failed = sup.last_run_generation();
+    assert_eq!(sup.started(failed), Started::Failed);
+    assert_eq!(sup.status().state, SupervisorState::Starting);
+    start_instead(&sup, failed).expect("arranca");
+    wait_state(&sup, &[SupervisorState::Ready], WAIT_LIMIT);
+    sup.stop();
+}
+
 /// Test 15: al destruirse el supervisor se termina el proceso gestionado y
 /// sus vigilantes se retiran solos (plazo acotado).
 #[test]
@@ -870,7 +1040,7 @@ fn procesos_externos_no_se_ven_afectados() {
 
 // ------------------------------------------- tests 17-22: captura (Fase 2.1D.3D.2)
 
-use crate::processes::{CaptureConfig, LogQuery, LogSource};
+use crate::processes::{LogQuery, LogSource};
 
 /// Mensajes de marca `OUT######` publicados para una generación concreta. El
 /// auxiliar reutiliza el binario de pruebas, así que libtest también vierte

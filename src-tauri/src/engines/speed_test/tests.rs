@@ -12,7 +12,7 @@ use crate::engines::gguf::fixture;
 use crate::engines::golden::assert_golden;
 use crate::engines::system_facts::{GpuFacts, GpuMemoryKind, GpuVendor};
 use crate::processes::native_tests as wtests;
-use crate::processes::supervisor::SupervisorConfig;
+use crate::processes::supervisor::{SupervisorConfig, Turn};
 use crate::processes::{SpawnOptions, tcp_listen_pids};
 
 fn free_port() -> u16 {
@@ -421,7 +421,7 @@ fn la_prueba_solo_para_su_propio_motor() {
     let bench = Bench::new("velocidad-ajeno");
     let mut plan = llama::plan_for(bench.profile(json!({})), false).expect("plan");
     plan.options = bench.engine("llama", &plan);
-    llama::launch(&bench.supervisor, &plan).expect("el del usuario");
+    llama::launch(&bench.supervisor, &plan, Turn::Only).expect("el del usuario");
     drop(EngineGuard(&bench.supervisor));
     assert!(bench.supervisor.service_binding().is_some(), "sigue vivo");
     let order = bench.order(json!({}), None, false);

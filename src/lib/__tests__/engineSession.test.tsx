@@ -13,6 +13,7 @@ import { EngineSession } from "../EngineSession";
 import { LAST_LAUNCH_STORAGE_KEY, readLastLaunch } from "../lastLaunch";
 import { ManagedEngineStatusProvider } from "../managedEngineStatus";
 import { PreferencesProvider } from "../preferences";
+import { onProfilesChanged } from "../profiles";
 import { SPEED_TEST_RUN_ID } from "../speedTest";
 import { START_TIMES_STORAGE_KEY, expectedStart, recordStart } from "../startTimes";
 import type { ManagedEngineStatusDto, SupervisorStatusDto } from "../supervisor";
@@ -24,6 +25,7 @@ beforeAll(() => {
 });
 
 let status: SupervisorStatusDto;
+let engine: ManagedEngineStatusDto["engine"];
 /** El servicio, verificado y con el modelo cargado en cuanto está listo. */
 const service = (): ManagedEngineStatusDto => {
   const ready = status.state === "ready";
@@ -32,7 +34,7 @@ const service = (): ManagedEngineStatusDto => {
     state: status.state,
     generation: status.active ? status.generation : null,
     profileId: status.active ? status.profileId : null,
-    engine: status.active ? "llama-cpp" : null,
+    engine: status.active ? engine : null,
     port: 8080,
     url: "http://127.0.0.1:8080",
     checkedAtMs: Date.now(),
@@ -63,6 +65,7 @@ const starts = () =>
 beforeEach(() => {
   vi.useFakeTimers();
   localStorage.clear();
+  engine = "llama-cpp";
   status = supervisorStatus({ state: "stopped", active: false, generation: 0, profileId: null });
   invokeMock.mockReset();
   invokeMock.mockImplementation(async (command: string, args?: { profileId?: string }) => {
@@ -168,6 +171,27 @@ describe("recordar el último y lo que tarda", () => {
     await pass(1_000);
     expect(readLastLaunch()).toBeNull();
     expect(localStorage.getItem(START_TIMES_STORAGE_KEY)).toBeNull();
+  });
+});
+
+// T16 — Puede haber pasado a la versión nueva, y las listas dicen cuál usa cada uno.
+describe("cuando un modelo acaba de arrancar", () => {
+  it.each([
+    ["llama-cpp", 1],
+    ["basalt", 0],
+    ["strata", 0],
+  ] as const)("de %s, las listas se vuelven a leer %i vez", async (kind, times) => {
+    engine = kind;
+    const heard = vi.fn();
+    const stop = onProfilesChanged(heard);
+    status = supervisorStatus({ state: "starting", generation: 4, profileId: "p2", uptimeMs: 500 });
+    await open(false);
+    await pass(2_000);
+    expect(heard).not.toHaveBeenCalled();
+    status = { ...status, state: "ready" };
+    await pass(4_000);
+    expect(heard).toHaveBeenCalledTimes(times);
+    stop();
   });
 });
 

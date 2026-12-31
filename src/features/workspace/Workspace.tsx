@@ -166,6 +166,7 @@ import { useAutoStart } from "./useAutoStart";
 import { useCompaction } from "./useCompaction";
 import { useDiskMemory } from "./useDiskMemory";
 import { useQueuedSend } from "./useQueuedSend";
+import { VersionNotice } from "./VersionNotice";
 import { YourEngine } from "./YourEngine";
 import {
   MAX_MESSAGE_CHARS,
@@ -2100,6 +2101,7 @@ export function Workspace({ navigate, project }: WorkspaceProps) {
                     onDismiss={models.dismiss}
                   />
                 )}
+                {restartEngineKind === "llama-cpp" && !switching && <VersionNotice />}
                 {engineNotice !== null && unloaded && (
                   <YourEngine
                     profile={loadable === null ? null : models.suggested}

@@ -1,0 +1,40 @@
+{
+  "installed": [
+    {
+      "bytes": 2233000000,
+      "installationId": "app-llama-cpp-1-3-0",
+      "version": "1.3.0"
+    },
+    {
+      "bytes": 2233000000,
+      "installationId": "app-llama-cpp-1-2-0",
+      "version": "1.2.0"
+    }
+  ],
+  "models": [
+    {
+      "newer": "next",
+      "news": false,
+      "profileId": "llama_a",
+      "version": "1.2.0"
+    },
+    {
+      "newer": null,
+      "news": false,
+      "profileId": "llama_b",
+      "version": "1.3.0"
+    },
+    {
+      "newer": "failed",
+      "news": true,
+      "profileId": "llama_c",
+      "version": "1.2.0"
+    },
+    {
+      "newer": "chosen",
+      "news": false,
+      "profileId": "llama_d",
+      "version": "1.2.0"
+    }
+  ]
+}

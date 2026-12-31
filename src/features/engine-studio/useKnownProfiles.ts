@@ -42,7 +42,7 @@ import {
 import { strataModelCatalog, type StrataCatalogRowDto } from "../../lib/strataModels";
 import {
   basaltModelLabel,
-  basaltProfileVersion,
+  exeVersion,
   ggufModelLabel,
   strataCatalogLabel,
   strataProfileVersion,
@@ -90,7 +90,7 @@ function knownProfiles(
         name: stored.profile.name,
         model: basaltModelLabel(stored.profile.modelPath),
         catalogLabel: null,
-        engineVersion: basaltProfileVersion(installations, stored.profile.exePath),
+        engineVersion: exeVersion(installations, "basalt", stored.profile.exePath),
         contextTokens: stored.profile.maxContext,
         createdAtMs: stored.createdAtMs,
         origin: profileOrigin(stored),
@@ -128,8 +128,7 @@ function knownProfiles(
         name: envelope.profile.name,
         model: ggufModelLabel(envelope.profile.modelPath),
         catalogLabel: null,
-        // ForJalAI no lo instaló: no sabe qué versión es.
-        engineVersion: null,
+        engineVersion: exeVersion(installations, "llama-cpp", envelope.profile.exePath),
         contextTokens: typeof context === "number" ? context : null,
         createdAtMs: envelope.createdAtMs,
         origin: profileOrigin(envelope),

@@ -42,15 +42,15 @@ function samePath(a: string, b: string): boolean {
   return a.replace(/\//g, "\\").toLowerCase() === b.replace(/\//g, "\\").toLowerCase();
 }
 
-/** Versión de la instalación de Basalt cuyo ejecutable usa el perfil. */
-export function basaltProfileVersion(
+/** Versión de la instalación de Basalt o de llama.cpp cuyo ejecutable usa el perfil. */
+export function exeVersion(
   installations: readonly EngineInstallationDto[] | null,
+  engine: "basalt" | "llama-cpp",
   exePath: string,
 ): string | null {
   return (
     installations?.find(
-      (installation) =>
-        installation.engineId === "basalt" && samePath(installation.exePath, exePath),
+      (installation) => installation.engineId === engine && samePath(installation.exePath, exePath),
     )?.version ?? null
   );
 }

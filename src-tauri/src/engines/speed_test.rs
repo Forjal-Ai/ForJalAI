@@ -52,7 +52,7 @@ use super::system_facts::SystemFacts;
 use super::tuning::Tuning;
 use super::types::ServerIdentity;
 use crate::processes::ipc::SupervisorCommandError;
-use crate::processes::supervisor::{Supervisor, SupervisorState};
+use crate::processes::supervisor::{Supervisor, SupervisorState, Turn};
 use crate::system::cache::SystemFactsCache;
 use crate::ui_text::UiText;
 
@@ -449,7 +449,7 @@ impl Runner<'_> {
         self.check_cancel()?;
 
         let guard = EngineGuard(self.supervisor);
-        llama::launch(self.supervisor, &plan)?;
+        llama::launch(self.supervisor, &plan, Turn::Only)?;
         self.wait_ready()?;
         let port = plan.port;
         let service = self.wait(async move { llama::check(port).await })?;

@@ -706,7 +706,7 @@ async fn arranca_contesta_quien_es_y_se_para() {
         monitor_interval: Duration::from_millis(80),
         stop_timeout: Duration::from_millis(500),
     });
-    launch(&supervisor, &plan).expect("arranca");
+    launch(&supervisor, &plan, Turn::Only).expect("arranca");
     let limit = Instant::now() + Duration::from_secs(20);
     while supervisor.status().state == SupervisorState::Starting && Instant::now() < limit {
         std::thread::sleep(Duration::from_millis(20));

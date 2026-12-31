@@ -961,6 +961,59 @@
   flex-direction: column;
   gap: var(--law-space-3);
 }
+/* Qué versión de llama.cpp usa cada modelo (T16): una línea por situación. */
+.law-model-versions summary {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  padding: var(--law-space-2) 0;
+  border-radius: var(--law-radius-sm);
+  font-size: var(--law-text-sm);
+  cursor: pointer;
+  list-style: none;
+}
+.law-model-versions summary::-webkit-details-marker {
+  display: none;
+}
+.law-model-versions__arrow {
+  flex: none;
+  color: var(--law-text-muted);
+}
+.law-model-versions details[open] > summary > .law-model-versions__arrow {
+  transform: rotate(90deg);
+}
+.law-model-versions__alert {
+  flex: none;
+  color: var(--law-warning-text);
+}
+.law-model-versions ul {
+  margin: 0 0 var(--law-space-2);
+  padding: 0 0 0 calc(14px + var(--law-space-2));
+  list-style: none;
+}
+.law-model-versions li {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-3);
+  min-height: 40px;
+}
+.law-model-versions li + li {
+  border-top: 1px solid var(--law-border);
+}
+.law-model-versions__name {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.law-model-versions__unused {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-2) var(--law-space-3);
+  padding-top: var(--law-space-2);
+}
 .law-engines__others {
   display: flex;
   flex-direction: column;

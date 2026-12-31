@@ -71,6 +71,7 @@ Es una versión temprana. Lo que se sabe que falta:
 
 - Está probado en Windows 11. En Windows 10 debería funcionar, pero nadie lo ha probado todavía.
 - Las pruebas de velocidad y «Afinar» solo sirven, por ahora, con llama.cpp.
+- Al actualizar llama.cpp, tus modelos se pasan solos a la versión nueva, salvo el que no arranque con ella. Con Strata y Basalt hay que volver a configurar el modelo.
 - Un modelo pequeño se equivoca con mucha seguridad. Comprueba lo que te importe.
 
 Si algo falla, **Sistema › Diagnóstico** prepara un informe sin conversaciones. Lo lees antes de copiarlo, y nunca se envía solo. [Abre una incidencia](../../issues) y pégalo ahí.

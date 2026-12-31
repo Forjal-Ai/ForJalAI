@@ -204,7 +204,7 @@ async fn recorrido_real_de_llama_cpp() {
     let started = Instant::now();
     {
         let supervisor = Arc::clone(&supervisor);
-        tokio::task::spawn_blocking(move || launch(&supervisor, &plan))
+        tokio::task::spawn_blocking(move || launch(&supervisor, &plan, Turn::Only))
             .await
             .expect("hilo")
             .expect("arranque");

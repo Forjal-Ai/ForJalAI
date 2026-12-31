@@ -71,6 +71,7 @@ This is an early version. Known limits:
 
 - Tested on Windows 11. It should work on Windows 10, but nobody has tried it yet.
 - Speed tests and automatic tuning only work with llama.cpp for now.
+- When you update llama.cpp, your models move to the new version on their own, unless one does not start with it. With Strata and Basalt you have to set the model up again.
 - A small model makes mistakes with a lot of confidence. Check anything that matters.
 
 If something goes wrong, **System › Diagnosis** prepares a report with no conversations in it. You read it before copying it, and it is never sent on its own. [Open an issue](../../issues) and paste it there.

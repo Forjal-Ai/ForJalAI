@@ -238,6 +238,10 @@ pub fn run() {
                 app.manage(engines::llama::LlamaProfileStore::new(
                     app_data.join("llama-profiles"),
                 ));
+                // T16 — Los modelos que no pasan a la versión más nueva.
+                app.manage(engines::llama::versions::Versions::new(
+                    app_data.join(engines::llama::versions::FILE_NAME),
+                ));
                 // T7 (fase 3) — Prueba de velocidad: la que está en curso y su
                 // archivo de resultados, aparte de la base de conversaciones.
                 app.manage(std::sync::Arc::new(
@@ -698,6 +702,13 @@ pub fn run() {
             #[cfg(not(feature = "experimental-ipc"))]
             engines::llama::llama_service_start,
             engines::llama::vision::llama_vision_profiles,
+            // T16 — Qué versión de llama.cpp usa cada modelo.
+            #[cfg(not(feature = "experimental-ipc"))]
+            engines::llama::versions::llama_versions,
+            #[cfg(not(feature = "experimental-ipc"))]
+            engines::llama::versions::llama_version_choose,
+            #[cfg(not(feature = "experimental-ipc"))]
+            engines::llama::versions::llama_version_seen,
             // T1.6 — Configuración guiada del motor instalado al chat:
             // descubrimiento de modelos de solo lectura (mismo ámbito y
             // límites que T1.2), propuesta de configuración con explicación

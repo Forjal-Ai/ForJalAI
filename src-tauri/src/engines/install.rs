@@ -3652,9 +3652,11 @@ pub(crate) fn collect_usage_blockers(
     app: &tauri::AppHandle,
     install_dir: &Path,
 ) -> Result<Vec<UsageBlocker>, InstallError> {
+    let supervisor = app.state::<Arc<Supervisor>>();
     usage_blockers(
         install_dir,
-        &app.state::<Arc<Supervisor>>().status(),
+        &supervisor.status(),
+        supervisor.running_program().as_deref(),
         &app.state::<ProfileStore>(),
         &app.state::<StrataProfileStore>(),
         &app.state::<LlamaProfileStore>(),
@@ -3662,9 +3664,13 @@ pub(crate) fn collect_usage_blockers(
 }
 
 /// Núcleo de [`collect_usage_blockers`], sin estado de Tauri.
+///
+/// `running` = el programa en marcha, que puede no ser el del perfil: mientras se prueba una versión
+/// nueva, el perfil aún dice la suya, y hacen falta las dos (T16).
 fn usage_blockers(
     install_dir: &Path,
     status: &SupervisorStatus,
+    running: Option<&Path>,
     basalt: &ProfileStore,
     strata: &StrataProfileStore,
     llama: &LlamaProfileStore,
@@ -3711,7 +3717,8 @@ fn usage_blockers(
         let unresolved = match &status.run_label {
             Some(id) => match profiles.iter().find(|profile| profile.id == id) {
                 Some(profile) => {
-                    supervisor_exe = Some(profile.exe_path);
+                    let here = running.filter(|program| path_is_within(program, install_dir));
+                    supervisor_exe = Some(here.unwrap_or(profile.exe_path));
                     None
                 }
                 None => Some("install.blocker.supervisorProfileGone"),
@@ -5202,6 +5209,11 @@ mod tests {
         /// Lo que impide quitar [`INSTALL_DIR`], por código de texto.
         /// `running`: perfil del motor en marcha (`None` = motor parado).
         fn blockers(&self, running: Option<&str>) -> Vec<&'static str> {
+            self.blockers_with(running, None)
+        }
+
+        /// Con ese programa en marcha, diga lo que diga el perfil.
+        fn blockers_with(&self, running: Option<&str>, program: Option<&str>) -> Vec<&'static str> {
             let mut status = Supervisor::new(Default::default()).status();
             if let Some(id) = running {
                 status.state = SupervisorState::Ready;
@@ -5210,6 +5222,7 @@ mod tests {
             usage_blockers(
                 Path::new(INSTALL_DIR),
                 &status,
+                program.map(Path::new),
                 &self.basalt,
                 &self.strata,
                 &self.llama,
@@ -5258,6 +5271,28 @@ mod tests {
         check_usage("uso-llama", "llama_mi-modelo", Stores::save_llama);
     }
 
+    /// Mientras se prueba una versión nueva, el perfil aún dice la suya: hacen falta las dos.
+    #[test]
+    fn una_version_que_se_esta_probando_no_se_quita() {
+        let stores = Stores::new("uso-probando");
+        stores.save_llama("llama_a", OTHER_DIR);
+        let running = Some("llama_a");
+        let trying = format!(r"{INSTALL_DIR}\llama-server.exe");
+        assert_eq!(
+            stores.blockers_with(running, Some(&trying)),
+            [BY_RUNNING_EXE]
+        );
+        let other = format!(r"{OTHER_DIR}\llama-server.exe");
+        assert_eq!(stores.blockers_with(running, Some(&other)), NOTHING);
+
+        let own = Stores::new("uso-la-suya");
+        own.save_llama("llama_a", INSTALL_DIR);
+        assert_eq!(
+            own.blockers_with(running, Some(&other)),
+            [BY_RUNNING_EXE, BY_PROFILE]
+        );
+    }
+
     /// Con un perfil ilegible no se sabe a qué carpeta apunta: no se borra.
     #[test]
     fn un_perfil_ilegible_de_cualquier_motor_impide_comprobar_el_uso() {
@@ -5270,6 +5305,7 @@ mod tests {
             let error = usage_blockers(
                 Path::new(INSTALL_DIR),
                 &Supervisor::new(Default::default()).status(),
+                None,
                 &stores.basalt,
                 &stores.strata,
                 &stores.llama,
