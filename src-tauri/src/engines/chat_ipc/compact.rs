@@ -16,7 +16,7 @@ use std::time::Instant;
 
 use serde_json::{Map, Value, json};
 
-use super::steps::SHOW_EVERY;
+use super::steps::{SHOW_EVERY, use_no_tools};
 use super::{
     ChatEventSink, ChatIpcError, ContentIndex, InferenceEventDto, InferenceManager, RequestEmitter,
     ResolvedTarget, WorkingDto,
@@ -310,7 +310,7 @@ impl Scribe {
         if let Some(body) = body.as_object_mut() {
             body.extend(self.fields.clone());
             if self.fields.contains_key("tools") {
-                body.insert("tool_choice".into(), "none".into());
+                use_no_tools(body);
             }
             body.insert("return_progress".into(), Value::Bool(true));
         }

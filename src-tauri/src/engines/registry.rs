@@ -555,9 +555,11 @@ fn strata_definition() -> EngineDefinition {
 /// sus versiones estables (`v1.2.0`) con un único archivo, `nightly-tag.txt`,
 /// que nombra la compilación (`b13368`) donde están los paquetes.
 ///
-/// La 1.2.0 se probó de verdad ese día (`llama::live_tests`): instalar, cargar
-/// un modelo, conversar y parar, con una RTX 3060. Las capacidades siguen sin
-/// afirmarse: esa prueba no las cubre.
+/// Las dos se probaron de verdad (instalar, cargar un modelo, conversar y parar):
+/// la 1.2.0 ese día con una RTX 3060 (`llama::live_tests`), y la 1.3.0 el
+/// 2026-12-31 con una RX 6650 XT, desde la app. Las capacidades siguen sin
+/// afirmarse: esa prueba no las cubre. La última es la que se ofrece si no se
+/// entiende la más nueva.
 fn llama_definition() -> EngineDefinition {
     EngineDefinition {
         id: llama_id(),
@@ -566,10 +568,12 @@ fn llama_definition() -> EngineDefinition {
         platforms: Some(vec![Platform::Windows]),
         model_formats: vec![ModelFormat::Gguf],
         capabilities: EngineCapabilities::unknown(),
-        verified_versions: vec![VersionEvidence {
-            version: "1.2.0".to_string(),
-            what_was_verified: UiText::new("registry.verified.realInference"),
-        }],
+        verified_versions: ["1.2.0", "1.3.0"]
+            .map(|version| VersionEvidence {
+                version: version.to_string(),
+                what_was_verified: UiText::new("registry.verified.realInference"),
+            })
+            .to_vec(),
         source: Some(EngineSource::GitHubReleases {
             owner: "ggml-org".to_string(),
             repo: "llama.cpp".to_string(),
@@ -1059,10 +1063,12 @@ mod tests {
         assert_eq!(definition.integration, EngineIntegration::Functional);
         assert_eq!(definition.model_formats, vec![ModelFormat::Gguf]);
         assert_eq!(definition.platforms, Some(vec![Platform::Windows]));
-        // Nada que no se haya comprobado de verdad: solo la versión probada.
+        // Nada que no se haya comprobado de verdad: solo las versiones probadas. La
+        // última es la que se ofrece si no se entiende la más nueva.
         assert_eq!(definition.capabilities, EngineCapabilities::unknown());
-        assert_eq!(definition.verified_versions.len(), 1);
-        assert_eq!(definition.verified_versions[0].version, "1.2.0");
+        let tested = definition.verified_versions.iter();
+        let tested: Vec<&str> = tested.map(|it| it.version.as_str()).collect();
+        assert_eq!(tested, ["1.2.0", "1.3.0"]);
         // T7 (2b): se instala desde su repositorio; el nombre del archivo que
         // apunta a la compilación no sale en el contrato.
         assert_eq!(

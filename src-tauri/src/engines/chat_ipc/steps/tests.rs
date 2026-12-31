@@ -8,6 +8,12 @@ use super::*;
 use crate::storage::{ChangeState, StoredChange};
 use crate::turns::engine::{EngineScenario, ExperimentalEngine, Reply};
 
+/// Que conteste sin herramientas, y que el motor no le diga nada más. llama.cpp 1.3.0 añade por su
+/// cuenta una frase en inglés a la última pregunta, y lo leído después habría que releerlo.
+fn without_tools(request: &Value) -> bool {
+    request["tool_choice"] == "none" && request["prompt_hints"] == false
+}
+
 #[derive(Default)]
 struct Seen(Mutex<Vec<InferenceEventDto>>);
 
@@ -282,6 +288,7 @@ fn pide_recibe_y_contesta_en_el_mismo_turno() {
         assert_eq!(request["parallel_tool_calls"], false);
         assert_eq!(request["return_progress"], true);
         assert!(request.get("tool_choice").is_none());
+        assert!(request.get("prompt_hints").is_none());
     }
     let messages = run.messages(1);
     assert_eq!(messages.len(), 3);
@@ -366,7 +373,7 @@ fn se_le_pregunta_antes_cual_toca_y_empieza_con_ella_ya_cargada() {
     assert_eq!(requests.len(), 2);
     // Con las mismas herramientas, que no puede usar, y la lista cerrada.
     assert_eq!(requests[0]["tools"], requests[1]["tools"]);
-    assert_eq!(requests[0]["tool_choice"], "none");
+    assert!(without_tools(&requests[0]));
     assert_eq!(requests[0]["max_tokens"], MAX_FIRST_TOKENS);
     let schema = &requests[0]["response_format"]["json_schema"]["schema"];
     assert_eq!(
@@ -500,7 +507,7 @@ fn a_la_tercera_peticion_igual_se_para_y_contesta() {
     run.completed();
     let requests = run.engine.chat_requests();
     assert_eq!(requests.len(), 4);
-    assert_eq!(requests[3]["tool_choice"], "none");
+    assert!(without_tools(&requests[3]));
     assert_eq!(run.seen.reason().as_deref(), Some("toolRepeat"));
     let saved = run.saved.lock().unwrap();
     assert_eq!(saved.len(), 3);
@@ -775,7 +782,7 @@ fn si_lo_que_escribe_no_le_cabe_se_le_dice_y_a_la_segunda_se_para() {
     let run = start(vec![writing(&long, true)], proposer(), ROOMY);
     run.completed();
     assert_eq!(run.saved.lock().unwrap().len(), 2);
-    assert_eq!(run.engine.chat_requests()[2]["tool_choice"], "none");
+    assert!(without_tools(&run.engine.chat_requests()[2]));
 }
 
 /// Ninguna petición pasa de lo que cabe.
@@ -846,10 +853,8 @@ fn antes_de_soltar_lo_de_una_aplicacion_toma_notas() {
     assert_eq!(requests.len(), 6);
     // Se los pide con lo que ya había leído, sin lo último, y sin pensar.
     let asked = &requests[4];
-    assert_eq!(
-        (&asked["tool_choice"], &asked["reasoning_effort"]),
-        (&json!("none"), &json!("none"))
-    );
+    assert!(without_tools(asked));
+    assert_eq!(asked["reasoning_effort"], "none");
     assert_eq!(asked["tools"], requests[3]["tools"]);
     let messages = run.messages(4);
     assert_eq!(messages.len(), 1 + 3 * 2 + 1);
@@ -1476,7 +1481,7 @@ fn al_segundo_no_ya_no_se_le_deja_pedir_mas() {
     assert_eq!(run.seen.reason().as_deref(), Some("toolDenied"));
     assert!(used.lock().unwrap().is_empty());
     let requests = run.engine.chat_requests();
-    assert_eq!(requests.last().unwrap()["tool_choice"], "none");
+    assert!(without_tools(requests.last().unwrap()));
     assert!(requests[requests.len() - 2].get("tool_choice").is_none());
 }
 

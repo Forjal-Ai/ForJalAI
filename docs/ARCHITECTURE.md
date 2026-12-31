@@ -1978,8 +1978,23 @@ No se persigue el determinismo estricto (inviable en GPU), sino una **metodolog�
       - Se reconoce por las tres primeras palabras corrientes, y cuenta solo lo escrito por el usuario: lo que se pega detrás (un error, código, un archivo) suele ir en inglés. Si una pregunta no da pistas, vale la anterior. Sin documentos, proyecto, aplicaciones ni habilidades, el turno no cambia.
       - El resumen de una conversación que ya no cabe tenía el mismo fallo (3 de 3) y se arregla igual.
       - Descartado: traducir al inglés todo lo que se le explica. Daba lo mismo (23 de 24), y cada frase está medida en español.
-    202. **Si la versión más nueva de llama.cpp no se entiende, se ofrece la probada (T16) — IMPLEMENTADO (2026-12-31)**:
-      - Las versiones estables de llama.cpp no llevan los paquetes: nombran la compilación que los lleva. ForJalAI exige que las dos salgan del mismo commit, para no dar un paquete por otro. La 1.3.0, publicada ese día, apunta a una compilación dos commits anterior: se rechazaba, y quien no tuviera ya llama.cpp se quedaba sin poder instalarlo.
-      - Ahora, si la más nueva no se entiende, no cabe o su compilación ya no está, se pide la última que se probó con esta versión de ForJalAI (`verified_versions`, hoy la 1.2.0), con las mismas comprobaciones. Sin conexión, o con el tope de consultas de GitHub, no se insiste.
-      - No se afloja la comprobación del commit para aceptar la 1.3.0: ForJalAI le pasa al motor muchas opciones, y no se ha probado con ella.
+    202. **De llama.cpp se ofrece la versión más nueva que se entienda y, si no, la probada (T16) — IMPLEMENTADO (2026-12-31)**:
+      - Las versiones estables de llama.cpp no llevan los paquetes: nombran la compilación que los lleva. ForJalAI exige que las dos salgan del mismo código, para no dar un paquete por otro. Se lo pregunta a GitHub, que compara las dos etiquetas (`compare`).
+      - Antes miraba el commit que nombra cada ficha (`target_commitish`), y no sirve: GitHub no lo usa si la etiqueta ya existe. El de la 1.3.0 es otro que el de su etiqueta. ForJalAI la rechazaba aunque estaba bien, y quien no tuviera ya llama.cpp se quedaba sin poder instalarlo.
+      - Si aun así la más nueva no se entiende, no cabe o su compilación ya no está, se pide la última que se probó con esta versión de ForJalAI (`verified_versions`, hoy la 1.3.0), con las mismas comprobaciones. Sin conexión, o con el tope de consultas de GitHub, no se insiste.
       - Lo encontró la prueba manual que pregunta a GitHub por las listas de verdad, la que `CONTRIBUTING.es.md` pide pasar antes de publicar cada versión.
+    203. **llama.cpp 1.3.0, probada, y sin la frase que añade por su cuenta (T16) — IMPLEMENTADO (2026-12-31)**:
+      - Cuando se le pide que conteste sin herramientas (`tool_choice: none`), la 1.3.0 añade una frase en inglés al final de la última pregunta. ForJalAI lo pide en el último paso de Programar, al compactar y al tomar apuntes. En Programar, lo que el modelo ha leído va detrás de esa pregunta, y tenía que releerlo: 1.837 tokens en vez de 4, medido con Ornith 1.5 9B. Se apaga en esas peticiones con `prompt_hints: false` (`steps::use_no_tools`). La 1.2.0, Strata y Basalt no tienen ese campo y no lo miran.
+      - Las opciones que le pasa ForJalAI son las mismas en las dos versiones, y también lo que guarda de cada conversación. Lo guardado con la 1.2.0 no se usa con la 1.3.0: la conversación se relee una vez.
+      - Trae una ruta que guarda en el disco los ajustes de su propia web (`/storage/settings`). Con `--cors-origins localhost`, como la arranca ForJalAI, a una página web le contesta 403, igual que en las demás (comprobado).
+      - Probado en la app con una RX 6650 XT: actualizar desde la 1.2.0, conversar en español y en inglés, documentos, imágenes, Programar, los permisos y compactar. Y, contra el motor, guardar una conversación, apagarlo y recuperarla. Los paquetes para NVIDIA se compilan igual que los de la 1.2.0, pero no se han probado: este equipo ya no lleva una.
+      - Medido con las mismas preguntas, alternando versiones, en un Ryzen 7 3700X con 16 GB y esa tarjeta (tokens por segundo, 1.2.0 → 1.3.0):
+
+        | Modelo | Leer | Escribir | Reescribir un archivo |
+        |---|---|---|---|
+        | Ornith 1.5 9B | 594 → 757 | 28,5 → 34 | 110 → 110 |
+        | Gemma 4 E4B | 2.396 → 2.436 | 77 → 81 | 345 → 420 |
+        | gpt-oss 20B | 253 → 250 | 23,8 → 23,9 | 49 → 48 |
+        | MiniCPM5 2B, sin la tarjeta | 133 → 135 | 26,5 → 26,8 | — |
+
+      - Con Ornith ocupa unos 180 MB más de la tarjeta. Las imágenes tardan lo mismo: 7,7 y 6,7 segundos, frente a 8,3 y 7,4.

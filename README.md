@@ -23,7 +23,7 @@ ForJalAI is a Windows app that puts an AI model on your computer and lets you ta
 
 ForJalAI installs the engine it needs: [llama.cpp](https://github.com/ggml-org/llama.cpp) works on almost any PC, with NVIDIA or AMD cards or with no card at all. [Strata](https://github.com/Niko1221/Strata) and [Basalt](https://github.com/jesdga95/basalt) are there for cards that can use them.
 
-These are some of the models it offers. We measured them on the same computer, a Ryzen 5 5600X with 32 GB of memory, with two different cards and with none, writing ordinary text. On yours it will be different, and ForJalAI tells you.
+These are some of the models it offers. We measured them with llama.cpp 1.2.0 on the same computer, a Ryzen 5 5600X with 32 GB of memory, with two different cards and with none, writing ordinary text. On yours it will be different, and ForJalAI tells you.
 
 | Model | Download | Radeon RX 6650 XT, 8 GB | GeForce RTX 3060, 12 GB | No card | Coding tasks solved |
 |---|---|---|---|---|---|

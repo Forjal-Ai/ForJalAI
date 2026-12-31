@@ -23,7 +23,7 @@ ForJalAI es un programa para Windows que pone un modelo de IA en tu equipo y te 
 
 ForJalAI instala el motor que hace falta: [llama.cpp](https://github.com/ggml-org/llama.cpp) funciona en casi cualquier PC, con tarjetas de NVIDIA o de AMD, o sin ninguna. [Strata](https://github.com/Niko1221/Strata) y [Basalt](https://github.com/jesdga95/basalt) están para las tarjetas que pueden con ellos.
 
-Estos son algunos de los modelos que ofrece. Los medimos en el mismo equipo, un Ryzen 5 5600X con 32 GB de memoria, con dos tarjetas distintas y sin ninguna, escribiendo un texto normal. En el tuyo será distinto, y ForJalAI te lo dice.
+Estos son algunos de los modelos que ofrece. Los medimos con llama.cpp 1.2.0 en el mismo equipo, un Ryzen 5 5600X con 32 GB de memoria, con dos tarjetas distintas y sin ninguna, escribiendo un texto normal. En el tuyo será distinto, y ForJalAI te lo dice.
 
 | Modelo | Descarga | Radeon RX 6650 XT, 8 GB | GeForce RTX 3060, 12 GB | Sin tarjeta | Encargos de programar resueltos |
 |---|---|---|---|---|---|

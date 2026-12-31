@@ -156,6 +156,16 @@ fn fields_of(tools: &[&Tool]) -> Map<String, Value> {
     fields
 }
 
+/// Que conteste sin usar las herramientas. Siguen delante, para que el motor aproveche lo leído.
+///
+/// llama.cpp, desde la 1.3.0, se lo diría además por su cuenta: una frase en inglés al final de la
+/// última pregunta. Lo que el modelo ha leído con las herramientas va detrás, y tendría que
+/// releerlo todo. ForJalAI ya se lo dice, al final y en su idioma.
+pub(super) fn use_no_tools(body: &mut Map<String, Value>) {
+    body.insert("tool_choice".into(), "none".into());
+    body.insert("prompt_hints".into(), false.into());
+}
+
 /// Por qué se ha dejado de ofrecer herramientas. Viaja y se guarda como motivo
 /// del final de la respuesta.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -493,7 +503,7 @@ impl Turn {
             }
             // Con las mismas herramientas que después, para que el motor aproveche lo
             // leído: sin ellas releía 935 tokens; con ellas, 1.
-            body.insert("tool_choice".into(), "none".into());
+            use_no_tools(body);
             body.insert("max_tokens".into(), MAX_FIRST_TOKENS.into());
             body.insert(
                 "response_format".into(),
@@ -657,7 +667,7 @@ impl Turn {
                 _ => body.extend(self.fields.clone()),
             }
             if self.halt.is_some() {
-                body.insert("tool_choice".into(), "none".into());
+                use_no_tools(body);
             }
             // Señal de vida: leer un proyecto puede llevar más de un minuto. La dan los tres
             // motores, como llama.cpp.
@@ -1377,7 +1387,7 @@ impl Turn {
             if let Some(messages) = body.get_mut("messages").and_then(Value::as_array_mut) {
                 messages.push(compact::asks_for_notes(before.is_some()));
             }
-            body.insert("tool_choice".into(), "none".into());
+            use_no_tools(body);
             body.insert(
                 "max_tokens".into(),
                 (compact::room_for(self.context) * 3 / 2).into(),

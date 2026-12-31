@@ -22,8 +22,8 @@
 //!
 //! - **HTTPS y destinos oficiales autorizados**: las URLs las construye Rust a
 //!   partir de la fuente tipada (`https://api.github.com/repos/<owner>/<repo>/
-//!   releases`); el frontend solo aporta un identificador de motor validado
-//!   contra el registro, NUNCA una URL. El transporte rechaza cualquier otra
+//!   releases` y `compare`); el frontend solo aporta un identificador de motor
+//!   validado contra el registro, NUNCA una URL. El transporte rechaza cualquier otra
 //!   forma (esquema, host o segmentos inválidos: `sourceRejected`).
 //! - **Sin credenciales**: los repositorios públicos se consultan sin token
 //!   alguno; no se solicita ni se adjunta ninguna identidad.
@@ -329,18 +329,30 @@ impl GithubReleasesTransport {
         }
     }
 
-    /// `https://api.github.com/repos/<owner>/<repo>/releases` con los segmentos
-    /// validados.
+    /// URL que compara el código de dos etiquetas.
+    fn compare_url(source: &EngineSource, one: &str, other: &str) -> Result<String, CatalogError> {
+        if !is_github_segment(one) || !is_github_segment(other) {
+            return Err(CatalogError::SourceRejected(UiText::new(
+                "source.policy.segments",
+            )));
+        }
+        let base = Self::repository_base(source)?;
+        Ok(format!("{base}/compare/{one}...{other}"))
+    }
+
     fn releases_base(source: &EngineSource) -> Result<String, CatalogError> {
+        Ok(format!("{}/releases", Self::repository_base(source)?))
+    }
+
+    /// `https://api.github.com/repos/<owner>/<repo>` con los segmentos validados.
+    fn repository_base(source: &EngineSource) -> Result<String, CatalogError> {
         let EngineSource::GitHubReleases { owner, repo, .. } = source;
         if !is_github_segment(owner) || !is_github_segment(repo) {
             return Err(CatalogError::SourceRejected(UiText::new(
                 "source.policy.segments",
             )));
         }
-        Ok(format!(
-            "https://{GITHUB_API_HOST}/repos/{owner}/{repo}/releases"
-        ))
+        Ok(format!("https://{GITHUB_API_HOST}/repos/{owner}/{repo}"))
     }
 
     /// Valida una URL contra la política de destinos autorizados antes de
@@ -1089,8 +1101,8 @@ fn pointed_build(digest: &str) -> Option<String> {
 
 /// La más reciente o, si no se entiende, la que se probó con esta versión de ForJalAI.
 ///
-/// Sin esto, el día que su autor cambia algo quien empieza se queda sin motor: llama.cpp 1.3.0
-/// (2026-12-31) apunta a una compilación de otro commit, y no salía ni el botón de instalar.
+/// Sin esto, el día que su autor cambia algo quien empieza se queda sin motor, y sin el botón de
+/// instalarlo.
 async fn fetch_newest_or_tested(
     transport: &dyn ReleaseTransport,
     source: &EngineSource,
@@ -1115,11 +1127,11 @@ async fn fetch_newest_or_tested(
 /// La versión estable más reciente (`tag` = `None`), o la de esa etiqueta, de una fuente cuyos
 /// paquetes están en otra compilación (ver `build_pointer` en [`EngineSource`]).
 ///
-/// Dos consultas: la estable y la compilación que nombra. La entrada resultante
-/// lleva la versión, el nombre y la fecha de la ESTABLE, y el tag y los
-/// paquetes de la COMPILACIÓN (de ahí se descargan). Si la fuente publica el
-/// commit de las dos, tiene que ser el mismo. Cualquier forma inesperada es
-/// `invalidResponse`: no se ofrece un paquete que no se sepa de qué versión es.
+/// Tres consultas: la estable, la compilación que nombra y si las dos salen del
+/// mismo código ([`same_code`]). La entrada resultante lleva la versión, el
+/// nombre y la fecha de la ESTABLE, y el tag y los paquetes de la COMPILACIÓN
+/// (de ahí se descargan). Cualquier forma inesperada es `invalidResponse`: no
+/// se ofrece un paquete que no se sepa de qué versión es.
 async fn fetch_pointed_release(
     transport: &dyn ReleaseTransport,
     source: &EngineSource,
@@ -1128,8 +1140,6 @@ async fn fetch_pointed_release(
     definition: &EngineDefinition,
 ) -> Result<FetchedReleases, CatalogError> {
     let stable = fetch_release(transport, source, tag).await?;
-    let commit = |release: &Value| release["target_commitish"].as_str().map(str::to_string);
-    let stable_commit = commit(&stable);
     let ReleaseOutcome::Extracted {
         release: stable, ..
     } = extract_release(&stable, definition)
@@ -1149,11 +1159,6 @@ async fn fetch_pointed_release(
         .flatten()
         .ok_or(CatalogError::InvalidResponse)?;
     let build = fetch_release(transport, source, Some(&tag)).await?;
-    if let (Some(stable), Some(build)) = (&stable_commit, commit(&build)) {
-        if *stable != build {
-            return Err(CatalogError::InvalidResponse);
-        }
-    }
     let ReleaseOutcome::Extracted {
         release: build,
         skipped_assets,
@@ -1162,6 +1167,9 @@ async fn fetch_pointed_release(
         return Err(CatalogError::InvalidResponse);
     };
     if build.tag != tag || stable.version.is_none() {
+        return Err(CatalogError::InvalidResponse);
+    }
+    if !same_code(transport, source, &build.tag, &stable.tag).await? {
         return Err(CatalogError::InvalidResponse);
     }
     Ok(FetchedReleases {
@@ -1183,8 +1191,30 @@ async fn fetch_release(
     source: &EngineSource,
     tag: Option<&str>,
 ) -> Result<Value, CatalogError> {
-    let url = GithubReleasesTransport::release_url(source, tag)?;
-    let bytes = transport.fetch_page(&url).await?;
+    fetch_json(
+        transport,
+        &GithubReleasesTransport::release_url(source, tag)?,
+    )
+    .await
+}
+
+/// ¿Salen dos etiquetas del mismo código? Lo dice GitHub al compararlas.
+///
+/// El commit que nombra la ficha de una versión (`target_commitish`) no sirve: GitHub no lo usa
+/// si la etiqueta ya existía. El de llama.cpp 1.3.0 es otro que el de su etiqueta, y ForJalAI la
+/// rechazaba.
+async fn same_code(
+    transport: &dyn ReleaseTransport,
+    source: &EngineSource,
+    one: &str,
+    other: &str,
+) -> Result<bool, CatalogError> {
+    let url = GithubReleasesTransport::compare_url(source, one, other)?;
+    Ok(fetch_json(transport, &url).await?["status"] == "identical")
+}
+
+async fn fetch_json(transport: &dyn ReleaseTransport, url: &str) -> Result<Value, CatalogError> {
+    let bytes = transport.fetch_page(url).await?;
     serde_json::from_slice(&bytes).map_err(|_| CatalogError::InvalidResponse)
 }
 
@@ -1950,11 +1980,13 @@ mod tests {
     // llama.cpp: la estable apunta a la compilación que lleva los paquetes
     // -----------------------------------------------------------------------
 
-    /// SHA-256 publicado de `nightly-tag.txt` en la release v1.2.0 real
-    /// (2026-12-22): el archivo dice «b13368».
-    const POINTER_DIGEST: &str =
+    /// SHA-256 publicado de `nightly-tag.txt` en las versiones de verdad: el de la 1.2.0
+    /// dice «b13368» y el de la 1.3.0, «b13865».
+    const POINTER_1_2_0: &str =
         "sha256:751931f6bc040682f10b60f0878e94fb5b0d5d2f410098e70b830c18191aa755";
-    const COMMIT: &str = "7b923e60af99239b876f33c192b736623ab573cf";
+    const POINTER_1_3_0: &str =
+        "sha256:80fcca543e3ee239ceacafa50ce4742bbfc1ebff7f4e164d652ea1dc80d39474";
+    const LLAMA_API: &str = "https://api.github.com/repos/ggml-org/llama.cpp";
 
     fn llama_definition_fixture() -> EngineDefinition {
         EngineRegistry::builtin()
@@ -1963,33 +1995,47 @@ mod tests {
             .clone()
     }
 
-    fn llama_releases(pointer_digest: &str, build_commit: &str) -> Vec<Value> {
+    /// Lo que contesta GitHub de una versión de llama.cpp: su ficha, la de la compilación que
+    /// nombra y en qué se diferencia el código de las dos etiquetas.
+    fn llama_answers(version: &str, build: &str, pointer: &str, comparison: &str) -> Vec<Value> {
+        let tag = format!("v{version}");
         let mut stable = release_fixture(
             1,
-            "v1.2.0",
+            &tag,
             false,
-            vec![asset_fixture(
-                10,
-                "nightly-tag.txt",
-                7,
-                Some(pointer_digest),
-            )],
+            vec![asset_fixture(10, "nightly-tag.txt", 7, Some(pointer))],
         );
-        stable["name"] = "v1.2.0".into();
-        stable["target_commitish"] = COMMIT.into();
-        let mut build = release_fixture(
+        stable["name"] = tag.into();
+        let package = format!("llama-{build}-bin-win-cpu-x64.zip");
+        let build = release_fixture(
             2,
-            "b13368",
+            build,
             true,
-            vec![asset_fixture(
-                20,
-                "llama-b13368-bin-win-cpu-x64.zip",
-                27_446_602,
-                Some(POINTER_DIGEST),
-            )],
+            vec![asset_fixture(20, &package, 27_446_602, Some(POINTER_1_2_0))],
         );
-        build["target_commitish"] = build_commit.into();
-        vec![stable, build]
+        vec![stable, build, serde_json::json!({ "status": comparison })]
+    }
+
+    fn pointer_to(build: &str) -> String {
+        format!("sha256:{:x}", Sha256::digest(format!("{build}\n")))
+    }
+
+    /// Una versión que todavía no existe.
+    fn llama_from_the_future(comparison: &str) -> Vec<Value> {
+        llama_answers("9.0.0", "b99999", &pointer_to("b99999"), comparison)
+    }
+
+    /// La última que se probó, y lo que contesta GitHub de ella.
+    fn tested_llama() -> (String, Vec<Value>) {
+        let definition = llama_definition_fixture();
+        let tested = definition.verified_versions.last().expect("una probada");
+        let answers = llama_answers(
+            &tested.version,
+            "b10000",
+            &pointer_to("b10000"),
+            "identical",
+        );
+        (tested.version.clone(), answers)
     }
 
     async fn refresh_llama(responses: Vec<Value>) -> (CatalogReport, Vec<String>) {
@@ -2016,13 +2062,15 @@ mod tests {
 
     #[tokio::test]
     async fn la_estable_de_llama_cpp_lleva_los_paquetes_de_su_compilacion() {
-        let (report, urls) = refresh_llama(llama_releases(POINTER_DIGEST, COMMIT)).await;
+        let answers = llama_answers("1.2.0", "b13368", POINTER_1_2_0, "identical");
+        let (report, urls) = refresh_llama(answers).await;
         assert_eq!(report.error, None);
-        let base = "https://api.github.com/repos/ggml-org/llama.cpp/releases";
-        assert_eq!(
-            urls,
-            [format!("{base}/latest"), format!("{base}/tags/b13368")]
-        );
+        let asked = [
+            "releases/latest",
+            "releases/tags/b13368",
+            "compare/b13368...v1.2.0",
+        ];
+        assert_eq!(urls, asked.map(|part| format!("{LLAMA_API}/{part}")));
         assert_eq!(report.releases.len(), 1);
         let release = &report.releases[0];
         // La versión que ve el usuario es la estable; el tag, el de descarga.
@@ -2036,77 +2084,117 @@ mod tests {
         );
     }
 
-    /// Lo publicado el 2026-12-31: la 1.3.0 apunta a una compilación dos commits anterior.
-    fn llama_1_3_0() -> Vec<Value> {
-        let mut newest = llama_releases(
-            "sha256:80fcca543e3ee239ceacafa50ce4742bbfc1ebff7f4e164d652ea1dc80d39474",
-            "f1abd29bce8675f9c57a8d970e8a520b37f87b2a",
-        );
-        newest[0]["tag_name"] = "v1.3.0".into();
-        newest[0]["name"] = "v1.3.0".into();
-        newest[0]["target_commitish"] = "e805ea6e42950253a1e01e3eb66f7fb147d5648b".into();
-        newest[1]["tag_name"] = "b13865".into();
-        newest
+    /// Las fichas de la 1.3.0 de verdad (2026-12-31) nombran dos commits distintos, y sus
+    /// etiquetas salen del mismo: GitHub no usa ese campo si la etiqueta ya existe.
+    #[tokio::test]
+    async fn cuenta_el_codigo_de_las_etiquetas_y_no_el_que_dice_la_ficha() {
+        let mut answers = llama_answers("1.3.0", "b13865", POINTER_1_3_0, "identical");
+        answers[0]["target_commitish"] = "e805ea6e42950253a1e01e3eb66f7fb147d5648b".into();
+        answers[1]["target_commitish"] = "f1abd29bce8675f9c57a8d970e8a520b37f87b2a".into();
+        let (report, urls) = refresh_llama(answers).await;
+        assert_eq!(report.error, None);
+        assert_eq!(report.releases.len(), 1);
+        assert_eq!(report.releases[0].version.as_deref(), Some("1.3.0"));
+        assert_eq!(report.releases[0].tag, "b13865");
+        let asked = [
+            "releases/latest",
+            "releases/tags/b13865",
+            "compare/b13865...v1.3.0",
+        ];
+        assert_eq!(urls, asked.map(|part| format!("{LLAMA_API}/{part}")));
     }
 
     #[tokio::test]
     async fn si_la_mas_nueva_no_se_entiende_se_ofrece_la_probada() {
-        let mut responses = llama_1_3_0();
-        responses.extend(llama_releases(POINTER_DIGEST, COMMIT));
-        let (report, urls) = refresh_llama(responses).await;
-        assert_eq!(report.error, None);
-        assert_eq!(report.releases.len(), 1);
-        assert_eq!(report.releases[0].version.as_deref(), Some("1.2.0"));
-        assert_eq!(report.releases[0].tag, "b13368");
-        let base = "https://api.github.com/repos/ggml-org/llama.cpp/releases";
-        let asked = ["latest", "tags/b13865", "tags/v1.2.0", "tags/b13368"];
-        assert_eq!(urls, asked.map(|part| format!("{base}/{part}")));
+        for comparison in ["ahead", "behind", "diverged"] {
+            let mut answers = llama_from_the_future(comparison);
+            // Que las fichas digan lo mismo no lo arregla.
+            answers[0]["target_commitish"] = "f1abd29bce8675f9c57a8d970e8a520b37f87b2a".into();
+            answers[1]["target_commitish"] = "f1abd29bce8675f9c57a8d970e8a520b37f87b2a".into();
+            let (version, tested) = tested_llama();
+            answers.extend(tested);
+            let (report, urls) = refresh_llama(answers).await;
+            assert_eq!(report.error, None, "{comparison}");
+            assert_eq!(report.releases.len(), 1);
+            assert_eq!(report.releases[0].version.as_deref(), Some(&*version));
+            assert_eq!(report.releases[0].tag, "b10000");
+            let asked = [
+                "releases/latest".to_string(),
+                "releases/tags/b99999".to_string(),
+                "compare/b99999...v9.0.0".to_string(),
+                format!("releases/tags/v{version}"),
+                "releases/tags/b10000".to_string(),
+                format!("compare/b10000...v{version}"),
+            ];
+            assert_eq!(urls, asked.map(|part| format!("{LLAMA_API}/{part}")));
+        }
     }
 
-    /// La compilación que nombra puede haberse borrado.
+    /// La compilación que nombra, o su etiqueta, puede haberse borrado.
     #[tokio::test]
     async fn si_ya_no_esta_su_compilacion_tambien_se_ofrece_la_probada() {
-        let mut answers: Vec<Result<String, CatalogError>> = vec![
-            Ok(llama_1_3_0()[0].to_string()),
-            Err(CatalogError::HttpStatus(404)),
-        ];
-        let tested = llama_releases(POINTER_DIGEST, COMMIT);
-        answers.extend(tested.iter().map(|value| Ok(value.to_string())));
-        let (report, urls) = refresh_llama_with(answers).await;
-        assert_eq!(report.error, None);
-        assert_eq!(report.releases[0].version.as_deref(), Some("1.2.0"));
-        assert_eq!(urls.len(), 4);
+        for found in [1, 2] {
+            let newest = llama_from_the_future("identical");
+            let mut answers: Vec<Result<String, CatalogError>> = newest[..found]
+                .iter()
+                .map(|value| Ok(value.to_string()))
+                .collect();
+            answers.push(Err(CatalogError::HttpStatus(404)));
+            let (version, tested) = tested_llama();
+            answers.extend(tested.iter().map(|value| Ok(value.to_string())));
+            let (report, urls) = refresh_llama_with(answers).await;
+            assert_eq!(report.error, None);
+            assert_eq!(report.releases[0].version.as_deref(), Some(&*version));
+            assert_eq!(urls.len(), found + 4);
+        }
     }
 
-    /// Sin conexión o con el tope de consultas de GitHub no se insiste.
+    /// Sin conexión o con el tope de consultas de GitHub no se insiste, se corte donde se corte.
     #[tokio::test]
     async fn si_no_contesta_nadie_no_se_pregunta_otra_vez() {
         for error in [CatalogError::Timeout, CatalogError::HttpStatus(500)] {
             let code = error.code();
-            let (report, urls) = refresh_llama_with(vec![Err(error)]).await;
-            assert_eq!(report.error.expect("error").code, code);
-            assert_eq!(urls.len(), 1, "{code}");
+            for answered in 0..3 {
+                let mut answers: Vec<Result<String, CatalogError>> =
+                    llama_from_the_future("identical")[..answered]
+                        .iter()
+                        .map(|value| Ok(value.to_string()))
+                        .collect();
+                answers.push(Err(error.clone()));
+                let (report, urls) = refresh_llama_with(answers).await;
+                assert_eq!(report.error.expect("error").code, code);
+                assert!(report.releases.is_empty());
+                assert_eq!(urls.len(), answered + 1, "{code}");
+            }
         }
     }
 
     #[tokio::test]
     async fn una_compilacion_que_no_se_reconoce_no_se_ofrece() {
-        let unknown = format!("sha256:{}", "0".repeat(64));
-        let mut without_pointer = llama_releases(POINTER_DIGEST, COMMIT);
+        let answers = |pointer: &str| llama_answers("1.2.0", "b13368", pointer, "identical");
+        let unknown = answers(&format!("sha256:{}", "0".repeat(64)));
+        let mut without_pointer = answers(POINTER_1_2_0);
         without_pointer[0]["assets"] = serde_json::json!([]);
-        let mut other_tag = llama_releases(POINTER_DIGEST, COMMIT);
+        let mut other_tag = answers(POINTER_1_2_0);
         other_tag[1]["tag_name"] = "b13369".into();
-        for responses in [
-            llama_releases(&unknown, COMMIT),
-            llama_releases(POINTER_DIGEST, "otro-commit"),
-            without_pointer,
-            other_tag,
+        let mut other_code = answers(POINTER_1_2_0);
+        other_code[2]["status"] = "behind".into();
+        let mut without_comparison = answers(POINTER_1_2_0);
+        without_comparison[2] = serde_json::json!({ "message": "otra cosa" });
+        // Cada caso, y hasta qué consulta llega.
+        for (answers, asked) in [
+            (unknown, 1),
+            (without_pointer, 1),
+            (other_tag, 2),
+            (other_code, 3),
+            (without_comparison, 3),
         ] {
             // Ni la más nueva ni la probada.
-            let responses = [responses.clone(), responses].concat();
-            let (report, _) = refresh_llama(responses).await;
+            let answers = [&answers[..asked], &answers[..asked]].concat();
+            let (report, urls) = refresh_llama(answers).await;
             assert_eq!(report.error.expect("error").code, "invalidResponse");
             assert!(report.releases.is_empty());
+            assert_eq!(urls.len(), asked * 2);
         }
     }
 
@@ -2720,7 +2808,7 @@ mod tests {
     /// Hay que pasarla antes de publicar una versión de ForJalAI:
     /// `cargo test --lib las_listas_de_verdad -- --ignored --nocapture`.
     #[tokio::test]
-    #[ignore = "pregunta a GitHub de verdad: unas 8 de las 60 consultas que deja por hora"]
+    #[ignore = "pregunta a GitHub de verdad: unas 9 de las 60 consultas que deja por hora"]
     async fn las_listas_de_verdad_caben_con_margen() {
         /// El transporte de verdad, que apunta lo que pesa cada respuesta.
         struct Weighed(GithubReleasesTransport, Mutex<Vec<usize>>);
@@ -3366,6 +3454,11 @@ mod tests {
 
     #[test]
     fn una_fuente_con_segmentos_invalidos_no_construye_url() {
+        let good = EngineSource::GitHubReleases {
+            owner: "jesdga95".to_string(),
+            repo: "basalt".to_string(),
+            build_pointer: None,
+        };
         // Segmentos que permitirían inyectar rutas o credenciales: rechazados.
         for bad in ["a/b", "a\\b", "", "a b", "a#b", "a?b", "a:b", "árbol"] {
             let source = EngineSource::GitHubReleases {
@@ -3377,12 +3470,13 @@ mod tests {
                 GithubReleasesTransport::releases_url(&source, 1, 20).is_err(),
                 "el segmento «{bad}» debe rechazarse"
             );
+            for (one, other) in [(bad, "v1.0.0"), ("b1", bad)] {
+                assert!(
+                    GithubReleasesTransport::compare_url(&good, one, other).is_err(),
+                    "la etiqueta «{bad}» debe rechazarse"
+                );
+            }
         }
-        let good = EngineSource::GitHubReleases {
-            owner: "jesdga95".to_string(),
-            repo: "basalt".to_string(),
-            build_pointer: None,
-        };
         let url = GithubReleasesTransport::releases_url(&good, 2, 20).expect("fuente válida");
         assert_eq!(
             url,

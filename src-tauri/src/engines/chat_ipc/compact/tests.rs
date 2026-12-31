@@ -297,39 +297,62 @@ fn a_peticion_se_resume_todo_menos_lo_ultimo() {
     assert_eq!(of(&[], &[]), None);
 }
 
+/// Lo que sale de pulsar el botón, si se ha dicho que está resumiendo y lo que se le pide al motor.
+async fn press_the_button(
+    reply: &'static str,
+    stopped: bool,
+    fields: Value,
+) -> (Result<StoredSummary, ChatIpcError>, Vec<bool>, Vec<Value>) {
+    let engine = ExperimentalEngine::spawn(EngineScenario::Script(vec![Reply::Say(reply)]));
+    let manager = Arc::new(InferenceManager::new());
+    let (mut request, ids) = conversation(&[9, 9]);
+    let mut scribe = scribe(8_192, &Arc::default());
+    scribe.fields = fields.as_object().unwrap().clone();
+    let job = Job::of_everything(scribe, &mut request, &ids, &[]).unwrap();
+    let target = ResolvedTarget {
+        profile_id: "p".to_string(),
+        port: engine.port(),
+        generation: 1,
+    };
+    let seen = Arc::new(Heard::default());
+    let cancel = Arc::new(AtomicBool::new(stopped));
+    let sink = Arc::clone(&seen) as Arc<dyn ChatEventSink>;
+    let done = manager.compact(&target, &request, job, sink, &cancel).await;
+    // Al acabar, bien o mal, se puede volver a preguntar.
+    assert!(manager.reserve_admission(1, false).is_ok());
+    let heard = seen.0.lock().unwrap().clone();
+    (done, heard, engine.chat_requests())
+}
+
 #[tokio::test]
 async fn el_boton_contesta_con_el_resumen_y_nadie_pregunta_mientras() {
-    let run = |replies: Vec<Reply>, stopped: bool| async move {
-        let engine = ExperimentalEngine::spawn(EngineScenario::Script(replies));
-        let manager = Arc::new(InferenceManager::new());
-        let saved = Arc::default();
-        let (mut request, ids) = conversation(&[9, 9]);
-        let job = Job::of_everything(scribe(8_192, &saved), &mut request, &ids, &[]).unwrap();
-        let target = ResolvedTarget {
-            profile_id: "p".to_string(),
-            port: engine.port(),
-            generation: 1,
-        };
-        let seen = Arc::new(Heard::default());
-        let cancel = Arc::new(AtomicBool::new(stopped));
-        let sink = Arc::clone(&seen) as Arc<dyn ChatEventSink>;
-        let done = manager.compact(&target, &request, job, sink, &cancel).await;
-        // Al acabar, bien o mal, se puede volver a preguntar.
-        assert!(manager.reserve_admission(1, false).is_ok());
-        let heard = seen.0.lock().unwrap().clone();
-        (done, heard, engine.chat_requests().len())
-    };
-    let (done, heard, _) = run(vec![Reply::Say("Resumen.")], false).await;
+    let (done, heard, _) = press_the_button("Resumen.", false, json!({})).await;
     assert_eq!(done.unwrap(), stored("r0", "Resumen."));
     assert_eq!(heard.first(), Some(&true), "dice que está resumiendo");
     assert_eq!(heard.last(), Some(&false));
-    let (done, ..) = run(vec![Reply::Say(" ")], false).await;
+    let (done, ..) = press_the_button(" ", false, json!({})).await;
     assert_eq!(done.unwrap_err().code, "compactFailed");
-    let (done, _, requests) = run(vec![Reply::Say("Resumen.")], true).await;
+    let (done, _, requests) = press_the_button("Resumen.", true, json!({})).await;
     assert_eq!(
-        (done.unwrap_err().code.as_str(), requests),
+        (done.unwrap_err().code.as_str(), requests.len()),
         ("cancelled", 0)
     );
+}
+
+/// Van delante para no releer la conversación, pero al resumir no se usan. Y el motor no añade nada
+/// por su cuenta: llama.cpp 1.3.0 le diría en inglés que conteste al usuario.
+#[tokio::test]
+async fn con_herramientas_se_resume_sin_usarlas() {
+    let tools = json!({ "tools": [{ "type": "function" }] });
+    let (done, _, requests) = press_the_button("Resumen.", false, tools.clone()).await;
+    assert_eq!(done.unwrap(), stored("r0", "Resumen."));
+    assert_eq!(requests[0]["tools"], tools["tools"]);
+    assert_eq!(requests[0]["tool_choice"], "none");
+    assert_eq!(requests[0]["prompt_hints"], false);
+    let (_, _, requests) = press_the_button("Resumen.", false, json!({})).await;
+    for absent in ["tools", "tool_choice", "prompt_hints"] {
+        assert!(requests[0].get(absent).is_none(), "{absent}");
+    }
 }
 
 /// Si se está resumiendo, según se va contando.
