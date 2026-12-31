@@ -80,6 +80,10 @@ If something goes wrong, **System › Diagnosis** prepares a report with no conv
 
 See [CONTRIBUTING.md](CONTRIBUTING.md). The code and its documentation are written in Spanish; issues and pull requests in English are welcome.
 
+## Support it
+
+ForJalAI is free. If you find it useful, you can [help with a donation](https://www.paypal.com/paypalme/ForJalAI). [Reporting what breaks](../../issues) helps just as much.
+
 ## License
 
 ForJalAI's source code is released under the [MIT License](LICENSE). Copyright (c) 2026 WasFi99.

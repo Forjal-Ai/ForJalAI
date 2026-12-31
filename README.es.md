@@ -80,6 +80,10 @@ Si algo falla, **Sistema › Diagnóstico** prepara un informe sin conversacione
 
 Está en [CONTRIBUTING.es.md](CONTRIBUTING.es.md). El código y su documentación están en español.
 
+## Apoyarlo
+
+ForJalAI es gratis. Si te resulta útil, puedes [ayudar con una donación](https://www.paypal.com/paypalme/ForJalAI). [Contar lo que falla](../../issues) ayuda igual.
+
 ## Licencia
 
 El código de ForJalAI se distribuye con la [licencia MIT](LICENSE). Copyright (c) 2026 WasFi99.
