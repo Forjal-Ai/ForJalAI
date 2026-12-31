@@ -1,0 +1,293 @@
+/* Markdown del asistente (T3, fase 1) — solo tokens de styles/tokens.css.
+   El resaltado usa colores propios por tema (sin temas externos de
+   highlight.js). */
+
+.law-md {
+  line-height: 1.6;
+  color: var(--law-text);
+  overflow-wrap: anywhere;
+}
+
+.law-md > :first-child {
+  margin-top: 0;
+}
+
+.law-md > :last-child {
+  margin-bottom: 0;
+}
+
+.law-md p,
+.law-md ul,
+.law-md ol,
+.law-md blockquote,
+.law-md .law-md__table-wrap,
+.law-md .law-md__code {
+  margin: 0 0 var(--law-space-3);
+}
+
+.law-md h1,
+.law-md h2,
+.law-md h3,
+.law-md h4,
+.law-md h5,
+.law-md h6 {
+  margin: var(--law-space-4) 0 var(--law-space-2);
+  line-height: 1.3;
+  font-weight: 650;
+}
+
+.law-md h1 {
+  font-size: var(--law-text-xl);
+}
+
+.law-md h2 {
+  font-size: var(--law-text-lg);
+}
+
+.law-md h3,
+.law-md h4,
+.law-md h5,
+.law-md h6 {
+  font-size: var(--law-text-md);
+}
+
+.law-md ul,
+.law-md ol {
+  padding-left: 1.5em;
+}
+
+/* T3 · fase 4: el estilo global quita las viñetas a todo `ul` (menús y
+   listas de la app); dentro de las respuestas se devuelven. Solo aquí. */
+.law-md ul {
+  list-style: disc;
+}
+
+.law-md ol {
+  list-style: decimal;
+}
+
+.law-md ul ul {
+  list-style-type: circle;
+}
+
+.law-md ul ul ul {
+  list-style-type: square;
+}
+
+/* Listas de tareas (GFM): la casilla hace de viñeta. */
+.law-md ul.contains-task-list {
+  list-style: none;
+  padding-left: 0.25em;
+}
+
+.law-md li + li {
+  margin-top: var(--law-space-1);
+}
+
+.law-md li > p {
+  margin: 0;
+}
+
+.law-md li input[type="checkbox"] {
+  margin: 0 var(--law-space-2) 0 0;
+  vertical-align: middle;
+}
+
+.law-md blockquote {
+  padding: var(--law-space-1) var(--law-space-3);
+  border-left: 3px solid var(--law-border-strong);
+  color: var(--law-text-muted);
+}
+
+.law-md hr {
+  border: none;
+  border-top: 1px solid var(--law-border);
+  margin: var(--law-space-4) 0;
+}
+
+.law-md :not(pre) > code {
+  padding: 1px 5px;
+  border-radius: var(--law-radius-sm);
+  background: var(--law-surface-raised);
+  font-family: var(--law-font-mono);
+  font-size: 0.9em;
+}
+
+/* Tablas: desplazamiento horizontal propio, nunca desbordan la columna. */
+.law-md__table-wrap {
+  overflow-x: auto;
+}
+
+.law-md table {
+  border-collapse: collapse;
+  min-width: 50%;
+}
+
+.law-md th,
+.law-md td {
+  padding: var(--law-space-1) var(--law-space-3);
+  border: 1px solid var(--law-border);
+  text-align: left;
+}
+
+.law-md th {
+  background: var(--law-surface-raised);
+  font-weight: 600;
+}
+
+/* Enlaces NO navegables: aspecto de enlace + host + «Copiar enlace». */
+.law-md__link {
+  display: inline;
+}
+
+.law-md__link-label {
+  color: var(--law-primary-text);
+  text-decoration: underline;
+  text-decoration-style: dotted;
+  text-underline-offset: 2px;
+}
+
+.law-md__link-host {
+  color: var(--law-text-muted);
+  font-size: 0.9em;
+}
+
+.law-md__image {
+  color: var(--law-text-muted);
+  font-style: italic;
+}
+
+/* Bloques de código */
+.law-md__code {
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+  overflow: hidden;
+}
+
+.law-md__code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--law-space-2);
+  padding: var(--law-space-1) var(--law-space-2) var(--law-space-1) var(--law-space-3);
+  border-bottom: 1px solid var(--law-border);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+
+.law-md__code-lang {
+  font-family: var(--law-font-mono);
+}
+
+.law-md__code-body {
+  margin: 0;
+  padding: var(--law-space-3);
+  overflow-x: auto;
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  line-height: 1.5;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+/* Botón de copiar (mensaje, código, enlace) */
+.law-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--law-space-1);
+  padding: 2px var(--law-space-2);
+  border: 1px solid transparent;
+  border-radius: var(--law-radius-sm);
+  background: transparent;
+  color: var(--law-text-muted);
+  font: inherit;
+  font-size: var(--law-text-xs);
+  cursor: pointer;
+  transition: background-color var(--law-duration-fast) var(--law-ease),
+    color var(--law-duration-fast) var(--law-ease);
+}
+
+.law-copy:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.law-copy:hover:not(:disabled) {
+  background: var(--law-surface-hover);
+  color: var(--law-text);
+}
+
+.law-copy:focus-visible {
+  outline: 2px solid var(--law-focus);
+  outline-offset: 1px;
+}
+
+.law-copy--inline {
+  padding: 0 2px;
+  margin-left: 2px;
+  vertical-align: middle;
+}
+
+/* Resaltado (clases de highlight.js), también en los cambios de Programar. Colores en tokens.css (--law-code-*),
+   uno por papel y tema, con contraste AA sobre --law-surface-raised. */
+:is(.law-md, .law-diff) .hljs-comment,
+:is(.law-md, .law-diff) .hljs-quote {
+  color: var(--law-code-comment);
+  font-style: italic;
+}
+
+:is(.law-md, .law-diff) .hljs-keyword,
+:is(.law-md, .law-diff) .hljs-selector-tag,
+:is(.law-md, .law-diff) .hljs-built_in,
+:is(.law-md, .law-diff) .hljs-literal,
+:is(.law-md, .law-diff) .hljs-type {
+  color: var(--law-code-keyword);
+}
+
+:is(.law-md, .law-diff) .hljs-string,
+:is(.law-md, .law-diff) .hljs-regexp,
+:is(.law-md, .law-diff) .hljs-addition,
+:is(.law-md, .law-diff) .hljs-meta .hljs-string {
+  color: var(--law-code-string);
+}
+
+:is(.law-md, .law-diff) .hljs-number,
+:is(.law-md, .law-diff) .hljs-symbol,
+:is(.law-md, .law-diff) .hljs-bullet,
+:is(.law-md, .law-diff) .hljs-variable,
+:is(.law-md, .law-diff) .hljs-template-variable {
+  color: var(--law-code-number);
+}
+
+:is(.law-md, .law-diff) .hljs-title,
+:is(.law-md, .law-diff) .hljs-section,
+:is(.law-md, .law-diff) .hljs-function .hljs-title {
+  color: var(--law-code-title);
+}
+
+:is(.law-md, .law-diff) .hljs-attr,
+:is(.law-md, .law-diff) .hljs-attribute,
+:is(.law-md, .law-diff) .hljs-property,
+:is(.law-md, .law-diff) .hljs-name,
+:is(.law-md, .law-diff) .hljs-selector-class,
+:is(.law-md, .law-diff) .hljs-selector-id {
+  color: var(--law-code-attr);
+}
+
+:is(.law-md, .law-diff) .hljs-meta,
+:is(.law-md, .law-diff) .hljs-doctag {
+  color: var(--law-code-meta);
+}
+
+:is(.law-md, .law-diff) .hljs-deletion {
+  color: var(--law-code-deletion);
+}
+
+:is(.law-md, .law-diff) .hljs-emphasis {
+  font-style: italic;
+}
+
+:is(.law-md, .law-diff) .hljs-strong {
+  font-weight: 700;
+}

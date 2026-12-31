@@ -1,0 +1,40 @@
+[
+  {
+    "asked": 2,
+    "missing": 0,
+    "names": [],
+    "manager": null,
+    "canInstall": true,
+    "working": null,
+    "problem": null
+  },
+  {
+    "asked": 2,
+    "missing": 1,
+    "names": [
+      "@types/node"
+    ],
+    "manager": null,
+    "canInstall": true,
+    "working": {
+      "stage": "installing",
+      "done": 1024,
+      "total": 0
+    },
+    "problem": null
+  },
+  {
+    "asked": 2,
+    "missing": 0,
+    "names": [],
+    "manager": "pnpm",
+    "canInstall": false,
+    "working": null,
+    "problem": {
+      "code": "packages.error.failed",
+      "params": {
+        "error": "algo"
+      }
+    }
+  }
+]

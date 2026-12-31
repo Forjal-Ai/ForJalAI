@@ -1,0 +1,152 @@
+[
+  {
+    "code": "digestMissing",
+    "message": {
+      "code": "install.error.digestMissing",
+      "params": {}
+    }
+  },
+  {
+    "code": "sizeExceeded",
+    "message": {
+      "code": "download.error.tooLarge",
+      "params": {}
+    }
+  },
+  {
+    "code": "cancelled",
+    "message": {
+      "code": "install.error.cancelled",
+      "params": {}
+    }
+  },
+  {
+    "code": "entrypointMissing",
+    "message": {
+      "code": "install.error.entrypointMissing",
+      "params": {
+        "contents": {
+          "code": "install.contents.found",
+          "params": {
+            "hidden": 0,
+            "names": [
+              {
+                "code": "install.item.name",
+                "params": {
+                  "name": "bin"
+                }
+              },
+              {
+                "code": "install.item.name",
+                "params": {
+                  "name": "serve"
+                }
+              }
+            ]
+          }
+        },
+        "entrypoint": "bin/basalt.exe"
+      }
+    }
+  },
+  {
+    "code": "entrypointCheckFailed",
+    "message": {
+      "code": "install.error.entrypointCheckFailed",
+      "params": {
+        "contents": {
+          "code": "install.contents.found",
+          "params": {
+            "hidden": 0,
+            "names": [
+              {
+                "code": "install.item.name",
+                "params": {
+                  "name": "bin"
+                }
+              },
+              {
+                "code": "install.item.name",
+                "params": {
+                  "name": "serve"
+                }
+              }
+            ]
+          }
+        },
+        "entrypoint": "bin/basalt.exe",
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "el proceso no puede acceder al archivo (simulación del antivirus)"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "io",
+    "message": {
+      "code": "install.error.extractDiagnosed",
+      "params": {
+        "contents": {
+          "code": "install.contents.extracted",
+          "params": {
+            "hidden": 0,
+            "names": [
+              {
+                "code": "install.item.name",
+                "params": {
+                  "name": "bin"
+                }
+              }
+            ]
+          }
+        },
+        "error": {
+          "code": "extract.error.io",
+          "params": {
+            "reason": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "el sistema respondió: acceso denegado"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "strataFeedCheckFailed",
+    "message": {
+      "code": "install.error.feedCheckFailed",
+      "params": {
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "código de salida 5 · stderr: ficticio"
+          }
+        },
+        "phrase": {
+          "code": "strata.feed.rejected",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "code": "strataFeedCheckIncomplete",
+    "message": {
+      "code": "install.error.feedCheckIncomplete",
+      "params": {
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "el plazo de la verificación se agotó"
+          }
+        }
+      }
+    }
+  }
+]

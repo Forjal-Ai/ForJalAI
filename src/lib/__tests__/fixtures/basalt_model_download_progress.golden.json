@@ -1,0 +1,10 @@
+{
+  "packId": "Qwen4-35B-A3B-NVFP4",
+  "phase": "downloading",
+  "doneBytes": 12000000000,
+  "totalBytes": 34384266513,
+  "resumedFromBytes": 10000000000,
+  "speedBytesPerSec": 95000000,
+  "etaSeconds": 236,
+  "observedAtMs": 1765600000000
+}

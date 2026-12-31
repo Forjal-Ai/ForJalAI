@@ -1,0 +1,121 @@
+[
+  {
+    "capabilities": {
+      "chatInference": "supported",
+      "modelListing": "supported",
+      "remoteCancelConfirmation": "notSupported",
+      "runtimeModelLoading": "unknown",
+      "serviceIdentity": "supported",
+      "streaming": "supported"
+    },
+    "catalogSource": {
+      "kind": "githubReleases",
+      "owner": "jesdga95",
+      "repo": "basalt"
+    },
+    "displayName": "Basalt",
+    "id": "basalt",
+    "integration": "functional",
+    "modelFormats": [
+      {
+        "kind": "basalt"
+      }
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "verifiedVersions": [
+      {
+        "version": "0.5.7",
+        "whatWasVerified": {
+          "code": "registry.verified.startupFlags",
+          "params": {}
+        }
+      },
+      {
+        "version": "0.6.2",
+        "whatWasVerified": {
+          "code": "registry.verified.realInference",
+          "params": {}
+        }
+      },
+      {
+        "version": "0.7.0",
+        "whatWasVerified": {
+          "code": "registry.verified.realInference",
+          "params": {}
+        }
+      }
+    ]
+  },
+  {
+    "capabilities": {
+      "chatInference": "unknown",
+      "modelListing": "unknown",
+      "remoteCancelConfirmation": "unknown",
+      "runtimeModelLoading": "unknown",
+      "serviceIdentity": "unknown",
+      "streaming": "unknown"
+    },
+    "catalogSource": {
+      "kind": "githubReleases",
+      "owner": "Niko1221",
+      "repo": "Strata"
+    },
+    "displayName": "Strata",
+    "id": "strata",
+    "integration": "functional",
+    "modelFormats": [
+      {
+        "kind": "gguf"
+      }
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "verifiedVersions": [
+      {
+        "version": "0.2.29",
+        "whatWasVerified": {
+          "code": "registry.verified.strataRelease",
+          "params": {}
+        }
+      }
+    ]
+  },
+  {
+    "capabilities": {
+      "chatInference": "unknown",
+      "modelListing": "unknown",
+      "remoteCancelConfirmation": "unknown",
+      "runtimeModelLoading": "unknown",
+      "serviceIdentity": "unknown",
+      "streaming": "unknown"
+    },
+    "catalogSource": {
+      "kind": "githubReleases",
+      "owner": "ggml-org",
+      "repo": "llama.cpp"
+    },
+    "displayName": "llama.cpp",
+    "id": "llama-cpp",
+    "integration": "functional",
+    "modelFormats": [
+      {
+        "kind": "gguf"
+      }
+    ],
+    "platforms": [
+      "windows"
+    ],
+    "verifiedVersions": [
+      {
+        "version": "1.2.0",
+        "whatWasVerified": {
+          "code": "registry.verified.realInference",
+          "params": {}
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,190 @@
+[
+  {
+    "summary": {
+      "answers": 13,
+      "measured": 13,
+      "failed": 2,
+      "cancelled": 1,
+      "promptReadMsMedian": 400.0
+    },
+    "rule": {
+      "minAnswers": 3,
+      "window": 20,
+      "minTokens": 16
+    },
+    "models": [
+      {
+        "key": "llama-cpp:gpt-oss-20b-MXFP4",
+        "name": "gpt-oss 20B",
+        "label": "gpt-oss 20B MXFP4",
+        "recognized": true,
+        "engine": "llama-cpp",
+        "answers": 9,
+        "counted": 7,
+        "tokensPerSecond": 58.0,
+        "enough": true,
+        "profiles": [
+          {
+            "id": "llama_gpt",
+            "name": "gpt-oss en la tarjeta",
+            "answers": 5,
+            "counted": 3,
+            "tokensPerSecond": 60.0,
+            "enough": true
+          },
+          {
+            "id": "llama_gpt-2",
+            "name": "gpt-oss con una capa",
+            "answers": 3,
+            "counted": 3,
+            "tokensPerSecond": 31.0,
+            "enough": true
+          },
+          {
+            "id": "llama_borrado",
+            "name": null,
+            "answers": 1,
+            "counted": 1,
+            "tokensPerSecond": 61.0,
+            "enough": false
+          }
+        ]
+      },
+      {
+        "key": "strata:inkling-2-mini/GSQ-RCO-IQ3_S",
+        "name": "Inkling 2 Mini",
+        "label": "Inkling 2 Mini GSQ-RCO-IQ3_S",
+        "recognized": true,
+        "engine": "strata",
+        "answers": 1,
+        "counted": 1,
+        "tokensPerSecond": 80.0,
+        "enough": false,
+        "profiles": [
+          {
+            "id": "strata-gsq",
+            "name": "Inkling",
+            "answers": 1,
+            "counted": 1,
+            "tokensPerSecond": 80.0,
+            "enough": false
+          }
+        ]
+      },
+      {
+        "key": "other:mi-modelo",
+        "name": "mi-modelo",
+        "label": null,
+        "recognized": false,
+        "engine": "llama-cpp",
+        "answers": 2,
+        "counted": 2,
+        "tokensPerSecond": 46.0,
+        "enough": false,
+        "profiles": [
+          {
+            "id": "llama_mio",
+            "name": "Mi modelo",
+            "answers": 2,
+            "counted": 2,
+            "tokensPerSecond": 46.0,
+            "enough": false
+          }
+        ]
+      },
+      {
+        "key": "other:",
+        "name": null,
+        "label": null,
+        "recognized": false,
+        "engine": null,
+        "answers": 1,
+        "counted": 1,
+        "tokensPerSecond": 12.0,
+        "enough": false,
+        "profiles": [
+          {
+            "id": null,
+            "name": null,
+            "answers": 1,
+            "counted": 1,
+            "tokensPerSecond": 12.0,
+            "enough": false
+          }
+        ]
+      }
+    ],
+    "conversations": [
+      {
+        "id": "c3",
+        "title": "Otros modelos",
+        "models": [
+          {
+            "name": "mi-modelo",
+            "label": null
+          },
+          {
+            "name": "Inkling 2 Mini",
+            "label": "Inkling 2 Mini GSQ-RCO-IQ3_S"
+          }
+        ],
+        "createdAtMs": 1797940800000,
+        "answers": 4,
+        "failed": 0,
+        "completionTokens": 800,
+        "tokensPerSecond": 46.0,
+        "durationMs": 13600.0
+      },
+      {
+        "id": "c2",
+        "title": "=HYPERLINK(\"http://ejemplo\")",
+        "models": [
+          {
+            "name": "gpt-oss 20B",
+            "label": "gpt-oss 20B MXFP4"
+          }
+        ],
+        "createdAtMs": 1797937200000,
+        "answers": 3,
+        "failed": 2,
+        "completionTokens": null,
+        "tokensPerSecond": 61.0,
+        "durationMs": 10200.0
+      },
+      {
+        "id": "c1",
+        "title": "Resume este texto",
+        "models": [
+          {
+            "name": "gpt-oss 20B",
+            "label": "gpt-oss 20B MXFP4"
+          }
+        ],
+        "createdAtMs": 1797933600000,
+        "answers": 6,
+        "failed": 0,
+        "completionTokens": 1200,
+        "tokensPerSecond": 45.5,
+        "durationMs": 20400.0
+      }
+    ],
+    "elsewhere": 4
+  },
+  {
+    "summary": {
+      "answers": 0,
+      "measured": 0,
+      "failed": 0,
+      "cancelled": 0,
+      "promptReadMsMedian": null
+    },
+    "rule": {
+      "minAnswers": 3,
+      "window": 20,
+      "minTokens": 16
+    },
+    "models": [],
+    "conversations": [],
+    "elsewhere": 0
+  }
+]

@@ -1,0 +1,53 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.tsbuildinfo
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Rust / Tauri
+/src-tauri/target/
+
+# AI models
+*.gguf
+*.basalt
+*.safetensors
+*.onnx
+/models/
+/datasets/
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+
+# Local application data
+/data/
+/benchmarks/results/
+
+# Simulaciones locales
+sim-strata.html

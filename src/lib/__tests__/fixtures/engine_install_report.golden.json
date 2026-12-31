@@ -1,0 +1,14 @@
+{
+  "engineId": "basalt",
+  "version": "0.7.2",
+  "installationId": "app-basalt-0123456789abcdef",
+  "installDir": "C:\\ficticio\\instalaciones\\engines\\basalt\\0.7.2",
+  "exePath": "C:\\ficticio\\instalaciones\\engines\\basalt\\0.7.2\\bin\\basalt.exe",
+  "assetId": 853518959,
+  "assetName": "basalt-v0.7.2-windows-x64.zip",
+  "releaseTag": "v0.7.2",
+  "digest": "sha256:84a68012ab19099c46a8d4b9ece7dd3235dac1d29996aeb7c44b1468f2339285",
+  "sizeBytes": 80145993,
+  "installedAtMs": 1700000000000,
+  "preparation": null
+}

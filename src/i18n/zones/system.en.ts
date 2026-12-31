@@ -1,0 +1,126 @@
+/** System (T6, phase 3): Now, Diagnosis and Logs. English. */
+import type { system as es } from "./system.es";
+
+export const system: typeof es = {
+  description: "What the computer is using, whether something is wrong and how to ask for help.",
+  tabs: { now: "Now", diagnosis: "Diagnosis", logs: "Logs" },
+
+  /* Now */
+  roomTitle: "How much room is left",
+  roomDescription: "What is free for a model, and who is using the rest.",
+  workTitle: "What is working",
+  workDescription: "Now and over the last minute. Read every 2 seconds while you look at this tab.",
+  reading: "Reading…",
+  gpu: "Graphics card",
+  gpuNumber: (number) => `Graphics card ${number}`,
+  percent: (value) => `${value}%`,
+  temperature: "Temperature",
+  power: "Power draw",
+  cpu: "Processor",
+  memory: "Computer memory",
+  disk: (mount) => `Disk ${mount}`,
+  standing: "How it is",
+  lowMemory: (free) => `Only ${free} of memory free: the computer may stutter. Close a program.`,
+  lowDisk: (mount, free) => `Only ${free} free on ${mount}: another model may not fit.`,
+  freeOfTotal: (total) => `free of ${total}`,
+  roomLabel: (what, parts, free, total) =>
+    `${what}: ${parts === "" ? "" : `${parts}; `}${free} free of ${total}`,
+  inUse: "In use",
+  byEngine: "The engine",
+  byOthers: "Other programs",
+  diskSpeed: (read, written) => `Reads ${read} · writes ${written}`,
+  perSecond: (megabytes) => `${megabytes} MB/s`,
+  and: " and ",
+  diskUses: (uses) => (uses === "" ? "" : `Your ${uses} are here`),
+  diskUse: { engines: "engines", models: "models", conversations: "conversations" },
+  engine: "Running engine",
+  engineGpuMemory: "Card memory it uses",
+
+  /* Diagnosis */
+  /* Hacer sitio (T12) */
+  makeRoom: {
+    title: "Make room",
+    intro: "The open programs that take up the most memory. A model can use whatever they free.",
+    missing: (amount) => `${amount} of free memory are missing. These are the open programs that take up the most:`,
+    fits: "There is room now: try again.",
+    none: "No open program is taking up much memory.",
+    andCard: (card) => `and ${card} on the card`,
+    enough: "This one is enough.",
+    noWindow: "Close it from its icon, next to the clock",
+    close: "Close",
+    closeWindows: (windows) => `Close its ${windows} windows`,
+    closeOne: (name) => `Close ${name}`,
+    closeHint: "It asks the program, just like clicking its X. If something is not saved, it will ask you.",
+    closing: "Closing…",
+    closed: (name, free) =>
+      `“${name}” has closed.${free === null ? "" : ` ${free} of memory are free now.`}`,
+    asking: (name) => `“${name}” is still open. It may be asking you something: take a look.`,
+    background: (name) =>
+      `“${name}” has closed its window but is still running. To close it completely, use its icon next to the clock.`,
+    refused: (name) =>
+      `Windows does not allow asking “${name}”, because it was opened as administrator. Close it yourself.`,
+    system: "Windows and what it needs",
+    systemStays: "That cannot be freed",
+    again: "Look again",
+    looking: "Looking…",
+  },
+
+  statusTitle: "How everything is",
+  statusDescription: "The engine, the graphics card and the last time it was used, in a few sentences.",
+  verdict: {
+    ok: "We have not seen anything that needs fixing.",
+    warning: "There is something worth a look.",
+    error: "Something has failed: here is what.",
+  },
+  recheck: "Check again",
+  rechecking: "Checking…",
+  tone: { ok: "Fine", info: "Information", warning: "Warning", error: "Error" },
+  someEngine: "The engine",
+  engineStopped: "No engine is running.",
+  speedTest: "Speed test",
+  speedTesting: "The engine is doing a speed test and will stop at the end.",
+  engineStarting: (name) => `${name} is starting.`,
+  engineChecking: (name) => `${name} is running; checking that it answers.`,
+  engineReady: (name) => `${name} is ready.`,
+  engineReadySince: (name, since) => `${name} has been ready for ${since}.`,
+  engineStopping: (name) => `${name} is stopping.`,
+  engineFailed: "The last time an engine was started, it ended with a failure.",
+  engineFailedWith: (why) => `The last time an engine was started, it ended with a failure: ${why}`,
+  driverWorks: "The graphics card driver answers.",
+  noCard: "No graphics card with its own memory was found on this computer.",
+  driverSilent: "The graphics card driver could not be checked: it may not be installed or may not answer.",
+  externalEngine:
+    "Another engine that ForJalAI did not open is running. If you start one from here, the computer may run out of memory.",
+  externalEngineAt: (url) =>
+    `An external engine answers at ${url} (the configured port). If a managed one is started as well, the model may be loaded twice.`,
+  logsClean: "We found no known problem in what the engine wrote last time.",
+  logsIncomplete: "What the engine wrote last time is incomplete: no conclusion can be drawn.",
+  logFinding: {
+    PORT_IN_USE: "The engine could not start: another program is already using its connection.",
+    OUT_OF_MEMORY: "The engine ran out of memory. Try a smaller model or close other programs.",
+    CUDA_INIT_FAILED: "The engine could not use the graphics card. The NVIDIA driver may be missing or out of date.",
+    NO_CUDA_DEVICE: "The engine found no graphics card it can use; without one it is much slower.",
+    CARD_NOT_RESPONDING: "The graphics card does not respond. Restart the computer and try again.",
+    MODEL_NOT_FOUND: "The engine could not find the model file. Check that the drive it is on is still connected.",
+    PERMISSION_DENIED: "Windows did not let the engine open something it needed, such as a folder or a file.",
+    MODEL_FORMAT_INCOMPATIBLE: "The model file does not work with this engine version, or the download was left unfinished.",
+    UNRECOGNIZED_ARGUMENT: "The engine settings have an option this version does not understand.",
+    MODEL_LOAD_FAILED: "The engine could not load the model.",
+  },
+  logFindingHelp: "Advanced mode has the details and what to do. If you need help, copy the report for support.",
+  technical: "Technical details",
+  technicalSummary: "Process, counters, verified service and loaded models.",
+
+  report: {
+    title: "Report for support",
+    description:
+      "App version, computer details, engine state and the last things it wrote. It never includes your conversations.",
+    prepare: "Copy report for support…",
+    prepareAgain: "Prepare it again",
+    preparing: "Preparing…",
+    review:
+      "Check it before sending it. The name of your personal folder is already hidden, but if the engine wrote anything personal, it will show here.",
+    preview: "Report for support",
+    copy: "Copy the report",
+  },
+};

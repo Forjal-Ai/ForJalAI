@@ -1,0 +1,1703 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "family": "qwen",
+      "model": "Q2_0",
+      "label": "Qwen3.8-Flash-Next Q2_0",
+      "provider": "Qwen; cuantizaciones GSQ-RCO de ISTA-DASLab",
+      "downloadGb": 66.4,
+      "extraDownloadGb": 5.2,
+      "downloadTotalGb": 71.60000000000001,
+      "memoryCriterion": "ram-experts:34",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.qwenQ20",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.qwenQ2",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.expertsFits",
+          "params": {
+            "expertsGb": 34.0,
+            "headroomGb": 10.0,
+            "neededGb": 44.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 71.60000000000001
+          }
+        },
+        "downloadTotalGb": 71.60000000000001
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "qwen",
+      "model": "IQ2_XS",
+      "label": "Qwen3.8-Flash-Next IQ2_XS",
+      "provider": "Qwen; cuantizaciones GSQ-RCO de ISTA-DASLab",
+      "downloadGb": 68.0,
+      "extraDownloadGb": 5.2,
+      "downloadTotalGb": 73.2,
+      "memoryCriterion": "ram-experts:35.5",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.qwenIQ2XS",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.qwenIq2",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.expertsFits",
+          "params": {
+            "expertsGb": 35.5,
+            "headroomGb": 10.0,
+            "neededGb": 45.5,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 73.2
+          }
+        },
+        "downloadTotalGb": 73.2
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "qwen",
+      "model": "IQ3_XXS",
+      "label": "Qwen3.8-Flash-Next IQ3_XXS",
+      "provider": "Qwen; cuantizaciones GSQ-RCO de ISTA-DASLab",
+      "downloadGb": 75.8,
+      "extraDownloadGb": 5.2,
+      "downloadTotalGb": 81.0,
+      "memoryCriterion": "ram-experts:43",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.qwenIQ3XXS",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.qwenIq3Xxs",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.expertsFits",
+          "params": {
+            "expertsGb": 43.0,
+            "headroomGb": 10.0,
+            "neededGb": 53.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 81.0
+          }
+        },
+        "downloadTotalGb": 81.0
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "qwen",
+      "model": "IQ3_S",
+      "label": "Qwen3.8-Flash-Next IQ3_S",
+      "provider": "Qwen; cuantizaciones GSQ-RCO de ISTA-DASLab",
+      "downloadGb": 83.6,
+      "extraDownloadGb": 5.2,
+      "downloadTotalGb": 88.8,
+      "memoryCriterion": "ram-experts:50",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.qwenIQ3S",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.qwenIq3S",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.expertsFits",
+          "params": {
+            "expertsGb": 50.0,
+            "headroomGb": 10.0,
+            "neededGb": 60.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 88.8
+          }
+        },
+        "downloadTotalGb": 88.8
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "coder",
+      "model": "IQ1_M",
+      "label": "Qwen3.8-Flash-Next Coder IQ1_M",
+      "provider": "ISTA-DASLab (versión de código)",
+      "downloadGb": 58.4,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 58.4,
+      "memoryCriterion": "ram:32",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.coderIQ1M",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.coder",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramFits",
+          "params": {
+            "neededGb": 32.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 58.4
+          }
+        },
+        "downloadTotalGb": 58.4
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "swift",
+      "model": "IQ2_XS",
+      "label": "Swift 1.5 IQ2_XS",
+      "provider": "UkisAI (fine-tune de Qwen3.8-Flash-Next)",
+      "downloadGb": 68.0,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 68.0,
+      "memoryCriterion": "ram-experts:35.5",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.swiftIQ2XS",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.swift",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.expertsFits",
+          "params": {
+            "expertsGb": 35.5,
+            "headroomGb": 10.0,
+            "neededGb": 45.5,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 68.0
+          }
+        },
+        "downloadTotalGb": 68.0
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "unsloth",
+      "model": "UD-IQ4_XS",
+      "label": "Qwen3.8-Flash-Next (Unsloth) UD-IQ4_XS",
+      "provider": "Unsloth",
+      "downloadGb": 94.0,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 94.0,
+      "memoryCriterion": "ram:72",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.unslothUDIQ4XS",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.unslothIq4",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.ramLacks",
+          "params": {
+            "neededGb": 72.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 94.0
+          }
+        },
+        "downloadTotalGb": 94.0
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "unsloth",
+      "model": "UD-Q4_K_XL",
+      "label": "Qwen3.8-Flash-Next (Unsloth) UD-Q4_K_XL",
+      "provider": "Unsloth",
+      "downloadGb": 111.0,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 111.0,
+      "memoryCriterion": "ram:88",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.unslothUDQ4KXL",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.unslothQ4",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.ramLacks",
+          "params": {
+            "neededGb": 88.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 111.0
+          }
+        },
+        "downloadTotalGb": 111.0
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "unsloth",
+      "model": "UD-Q5_K_XL",
+      "label": "Qwen3.8-Flash-Next (Unsloth) UD-Q5_K_XL",
+      "provider": "Unsloth",
+      "downloadGb": 158.0,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 158.0,
+      "memoryCriterion": "ram:108",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.unslothUDQ5KXL",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.unslothQ5",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.ramLacks",
+          "params": {
+            "neededGb": 108.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 158.0
+          }
+        },
+        "downloadTotalGb": 158.0
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "unsloth",
+      "model": "UD-Q6_K_XL",
+      "label": "Qwen3.8-Flash-Next (Unsloth) UD-Q6_K_XL",
+      "provider": "Unsloth",
+      "downloadGb": 169.0,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 169.0,
+      "memoryCriterion": "ram:118",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.unslothUDQ6KXL",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.unslothQ6",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.ramLacks",
+          "params": {
+            "neededGb": 118.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 169.0
+          }
+        },
+        "downloadTotalGb": 169.0
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "unsloth",
+      "model": "Q8_0",
+      "label": "Qwen3.8-Flash-Next (Unsloth) Q8_0",
+      "provider": "Unsloth",
+      "downloadGb": 188.0,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 188.0,
+      "memoryCriterion": "ram:136",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.unslothQ80",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.unslothQ8",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.ramLacks",
+          "params": {
+            "neededGb": 136.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 188.0
+          }
+        },
+        "downloadTotalGb": 188.0
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "gyro",
+      "model": "Gyro-S",
+      "label": "Qwen3.8-Flash-Next (Gyro) Gyro-S",
+      "provider": "agentionai (cuantizaciones Gyro)",
+      "downloadGb": 58.5,
+      "extraDownloadGb": 1.2,
+      "downloadTotalGb": 59.7,
+      "memoryCriterion": "ram-plus-vram:27.6",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.gyroGyroS",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.gyroS",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramVramFits",
+          "params": {
+            "neededGb": 27.6,
+            "reserve": {
+              "code": "strata.reserve.assumed",
+              "params": {
+                "gb": 5.0
+              }
+            },
+            "totalGb": 96.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 59.7
+          }
+        },
+        "downloadTotalGb": 59.7
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "gyro",
+      "model": "Gyro-M",
+      "label": "Qwen3.8-Flash-Next (Gyro) Gyro-M",
+      "provider": "agentionai (cuantizaciones Gyro)",
+      "downloadGb": 92.0,
+      "extraDownloadGb": 1.2,
+      "downloadTotalGb": 93.2,
+      "memoryCriterion": "ram-plus-vram:35",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.gyroGyroM",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.gyroM",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramVramFits",
+          "params": {
+            "neededGb": 35.0,
+            "reserve": {
+              "code": "strata.reserve.assumed",
+              "params": {
+                "gb": 5.0
+              }
+            },
+            "totalGb": 96.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 93.2
+          }
+        },
+        "downloadTotalGb": 93.2
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "nvfp4",
+      "model": "NVFP4",
+      "label": "Qwen3.8-Flash-Next (NVFP4)",
+      "provider": "sergqwer (pack strata-nvfp4, conversión de Strata)",
+      "downloadGb": 128.0,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 128.0,
+      "memoryCriterion": "ram:80",
+      "nvidiaOnly": true,
+      "note": {
+        "code": "strata.note.nvfp4NVFP4",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.nvfp4",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.ramLacks",
+          "params": {
+            "neededGb": 80.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 128.0
+          }
+        },
+        "downloadTotalGb": 128.0
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "nvfp4",
+      "model": "NVFP4-NVIDIA",
+      "label": "Qwen3.8-Flash-Next (NVFP4, versión NVIDIA)",
+      "provider": "NVIDIA (checkpoint propio, convertido por sergqwer)",
+      "downloadGb": 128.0,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 128.0,
+      "memoryCriterion": "ram:80",
+      "nvidiaOnly": true,
+      "note": {
+        "code": "strata.note.nvfp4NVFP4NVIDIA",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.nvfp4Nvidia",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.ramLacks",
+          "params": {
+            "neededGb": 80.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 128.0
+          }
+        },
+        "downloadTotalGb": 128.0
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "nvfp4",
+      "model": "NVFP4-QAD",
+      "label": "Qwen3.8-Flash-Next (NVFP4-QAD)",
+      "provider": "NVIDIA (reentrenado para FP4)",
+      "downloadGb": 102.0,
+      "extraDownloadGb": 110.0,
+      "downloadTotalGb": 212.0,
+      "memoryCriterion": "ram:80",
+      "nvidiaOnly": true,
+      "note": {
+        "code": "strata.note.nvfp4NVFP4QAD",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.nvfp4Qad",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.ramLacks",
+          "params": {
+            "neededGb": 80.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 212.0
+          }
+        },
+        "downloadTotalGb": 212.0
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "qwen36",
+      "model": "UD-Q4_K_XL",
+      "label": "Qwen3.6-35B-A3B UD-Q4_K_XL",
+      "provider": "Qwen; GGUF con la capa MTP por Unsloth",
+      "downloadGb": 22.9,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 22.9,
+      "memoryCriterion": "ram:32",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.qwen36UDQ4KXL",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.qwen36Q4",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramFits",
+          "params": {
+            "neededGb": 32.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 22.9
+          }
+        },
+        "downloadTotalGb": 22.9
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "qwen36",
+      "model": "UD-Q6_K_XL",
+      "label": "Qwen3.6-35B-A3B UD-Q6_K_XL",
+      "provider": "Qwen; GGUF con la capa MTP por Unsloth",
+      "downloadGb": 32.6,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 32.6,
+      "memoryCriterion": "ram:44",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.qwen36UDQ6KXL",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.qwen36Q6",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramFits",
+          "params": {
+            "neededGb": 44.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 32.6
+          }
+        },
+        "downloadTotalGb": 32.6
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "qwen36",
+      "model": "Q8_0",
+      "label": "Qwen3.6-35B-A3B Q8_0",
+      "provider": "Qwen; GGUF con la capa MTP por Unsloth",
+      "downloadGb": 37.8,
+      "extraDownloadGb": null,
+      "downloadTotalGb": 37.8,
+      "memoryCriterion": "ram:52",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.qwen36Q80",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.qwen36Q8",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramFits",
+          "params": {
+            "neededGb": 52.0,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 37.8
+          }
+        },
+        "downloadTotalGb": 37.8
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "ornith",
+      "model": "Q4_K_M",
+      "label": "Ornith-1.5-35B-A3B Q4_K_M",
+      "provider": "Ornith AI; GGUF con la capa MTP",
+      "downloadGb": 21.7,
+      "extraDownloadGb": 0.9,
+      "downloadTotalGb": 22.599999999999998,
+      "memoryCriterion": "ram:21.7",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.ornithQ4KM",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.ornithQ4",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramFits",
+          "params": {
+            "neededGb": 21.7,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 22.599999999999998
+          }
+        },
+        "downloadTotalGb": 22.599999999999998
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "ornith",
+      "model": "Q5_K_M",
+      "label": "Ornith-1.5-35B-A3B Q5_K_M",
+      "provider": "Ornith AI; GGUF con la capa MTP",
+      "downloadGb": 25.3,
+      "extraDownloadGb": 0.9,
+      "downloadTotalGb": 26.2,
+      "memoryCriterion": "ram:25.3",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.ornithQ5KM",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.ornithQ5",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramFits",
+          "params": {
+            "neededGb": 25.3,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 26.2
+          }
+        },
+        "downloadTotalGb": 26.2
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "ornith",
+      "model": "Q6_K",
+      "label": "Ornith-1.5-35B-A3B Q6_K",
+      "provider": "Ornith AI; GGUF con la capa MTP",
+      "downloadGb": 29.2,
+      "extraDownloadGb": 0.9,
+      "downloadTotalGb": 30.099999999999998,
+      "memoryCriterion": "ram:29.2",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.ornithQ6K",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.ornithQ6",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramFits",
+          "params": {
+            "neededGb": 29.2,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 30.099999999999998
+          }
+        },
+        "downloadTotalGb": 30.099999999999998
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "ornith",
+      "model": "Q8_0",
+      "label": "Ornith-1.5-35B-A3B Q8_0",
+      "provider": "Ornith AI; GGUF con la capa MTP",
+      "downloadGb": 37.8,
+      "extraDownloadGb": 0.9,
+      "downloadTotalGb": 38.699999999999996,
+      "memoryCriterion": "ram:37.8",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.ornithQ80",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.ornithQ8",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramFits",
+          "params": {
+            "neededGb": 37.8,
+            "ramGb": 64.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 38.699999999999996
+          }
+        },
+        "downloadTotalGb": 38.699999999999996
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "hy4-flash",
+      "model": "SQ-64",
+      "label": "Tencent Hy4-Flash SQ-64",
+      "provider": "Strata (cuantización propia de Tencent, `.strata`)",
+      "downloadGb": 62.0,
+      "extraDownloadGb": 67.6,
+      "downloadTotalGb": 129.6,
+      "memoryCriterion": "ram-gpu:64+8",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.hy4FlashSQ64",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.hy4Sq64",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.ramGpuFits",
+          "params": {
+            "gpuNeededGb": 8.0,
+            "ramGb": 64.0,
+            "ramNeededGb": 64.0,
+            "vramGb": 32.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 129.6
+          }
+        },
+        "downloadTotalGb": 129.6
+      },
+      "cardPlan": {
+        "mode": "single",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": 8.0,
+        "reason": {
+          "code": "strata.cards.primary",
+          "params": {
+            "card": {
+              "code": "strata.card.named",
+              "params": {
+                "name": "RTX 5060 Ti",
+                "number": 2
+              }
+            },
+            "requirementGb": 8.0,
+            "vramGb": 16.0
+          }
+        },
+        "certainty": "machineFact"
+      }
+    },
+    {
+      "family": "hy4-flash",
+      "model": "SQ-96",
+      "label": "Tencent Hy4-Flash SQ-96",
+      "provider": "Strata (cuantización propia de Tencent, `.strata`)",
+      "downloadGb": 89.6,
+      "extraDownloadGb": 67.6,
+      "downloadTotalGb": 157.2,
+      "memoryCriterion": "ram-or-unified:96|128",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.hy4FlashSQ96",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.hy4Sq96",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.ramOrUnifiedLacksNoUnified",
+          "params": {
+            "ramGb": 64.0,
+            "ramNeededGb": 96.0,
+            "unifiedNeededGb": 128.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 157.2
+          }
+        },
+        "downloadTotalGb": 157.2
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "hy4-flash",
+      "model": "SQ-128",
+      "label": "Tencent Hy4-Flash SQ-128",
+      "provider": "Strata (cuantización propia de Tencent, `.strata`)",
+      "downloadGb": 113.7,
+      "extraDownloadGb": 67.6,
+      "downloadTotalGb": 181.3,
+      "memoryCriterion": "ram-or-unified:128|128",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.hy4FlashSQ128",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.hy4Sq128",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.ramOrUnifiedLacksNoUnified",
+          "params": {
+            "ramGb": 64.0,
+            "ramNeededGb": 128.0,
+            "unifiedNeededGb": 128.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 181.3
+          }
+        },
+        "downloadTotalGb": 181.3
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": null,
+        "reason": {
+          "code": "strata.cards.noRequirement",
+          "params": {}
+        },
+        "certainty": "documented"
+      }
+    },
+    {
+      "family": "inkling-2-mini",
+      "model": "SQ-20",
+      "label": "Inkling-2-Mini SQ-20",
+      "provider": "Thinking Machines; packs `.strata` de Strata",
+      "downloadGb": 19.4,
+      "extraDownloadGb": 1.19,
+      "downloadTotalGb": 20.59,
+      "memoryCriterion": "gpu-or-unified:24|32",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.inkling2MiniSQ20",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.inklingSq20",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.gpuFits",
+          "params": {
+            "requirement": {
+              "code": "strata.requirement.gpuOrUnified",
+              "params": {
+                "gpuGb": 24.0,
+                "unifiedGb": 32.0
+              }
+            },
+            "vramGb": 32.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 20.59
+          }
+        },
+        "downloadTotalGb": 20.59
+      },
+      "cardPlan": {
+        "mode": "multiple",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": 24.0,
+        "reason": {
+          "code": "strata.cards.tooBig",
+          "params": {
+            "maxVramGb": 16.0,
+            "requirementGb": 24.0
+          }
+        },
+        "certainty": "machineFact"
+      }
+    },
+    {
+      "family": "inkling-2-mini",
+      "model": "SQ-15",
+      "label": "Inkling-2-Mini SQ-15",
+      "provider": "Thinking Machines; packs `.strata` de Strata",
+      "downloadGb": 14.3,
+      "extraDownloadGb": 1.19,
+      "downloadTotalGb": 15.49,
+      "memoryCriterion": "gpu-or-unified:16|24",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.inkling2MiniSQ15",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.inklingSq15",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.gpuFits",
+          "params": {
+            "requirement": {
+              "code": "strata.requirement.gpuOrUnified",
+              "params": {
+                "gpuGb": 16.0,
+                "unifiedGb": 24.0
+              }
+            },
+            "vramGb": 32.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 15.49
+          }
+        },
+        "downloadTotalGb": 15.49
+      },
+      "cardPlan": {
+        "mode": "single",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": 16.0,
+        "reason": {
+          "code": "strata.cards.primary",
+          "params": {
+            "card": {
+              "code": "strata.card.named",
+              "params": {
+                "name": "RTX 5060 Ti",
+                "number": 2
+              }
+            },
+            "requirementGb": 16.0,
+            "vramGb": 16.0
+          }
+        },
+        "certainty": "machineFact"
+      }
+    },
+    {
+      "family": "inkling-2-mini",
+      "model": "SQ-10",
+      "label": "Inkling-2-Mini SQ-10",
+      "provider": "Thinking Machines; packs `.strata` de Strata",
+      "downloadGb": 10.5,
+      "extraDownloadGb": 1.19,
+      "downloadTotalGb": 11.69,
+      "memoryCriterion": "gpu-or-unified:12|16",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.inkling2MiniSQ10",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.inklingSq10",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.gpuFits",
+          "params": {
+            "requirement": {
+              "code": "strata.requirement.gpuOrUnified",
+              "params": {
+                "gpuGb": 12.0,
+                "unifiedGb": 16.0
+              }
+            },
+            "vramGb": 32.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 11.69
+          }
+        },
+        "downloadTotalGb": 11.69
+      },
+      "cardPlan": {
+        "mode": "single",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": 12.0,
+        "reason": {
+          "code": "strata.cards.primary",
+          "params": {
+            "card": {
+              "code": "strata.card.named",
+              "params": {
+                "name": "RTX 5060 Ti",
+                "number": 2
+              }
+            },
+            "requirementGb": 12.0,
+            "vramGb": 16.0
+          }
+        },
+        "certainty": "machineFact"
+      }
+    },
+    {
+      "family": "inkling-2-mini",
+      "model": "GSQ-RCO-IQ3_S",
+      "label": "Inkling-2-Mini GSQ-RCO-IQ3_S",
+      "provider": "ISTA-DASLab (GGUF GSQ-RCO)",
+      "downloadGb": 11.4,
+      "extraDownloadGb": 1.19,
+      "downloadTotalGb": 12.59,
+      "memoryCriterion": "gpu-or-unified:12|none",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.inkling2MiniGSQRCOIQ3S",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.inklingGsq",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.gpuFits",
+          "params": {
+            "requirement": {
+              "code": "strata.requirement.gpu",
+              "params": {
+                "gpuGb": 12.0
+              }
+            },
+            "vramGb": 32.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 12.59
+          }
+        },
+        "downloadTotalGb": 12.59
+      },
+      "cardPlan": {
+        "mode": "single",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": 12.0,
+        "reason": {
+          "code": "strata.cards.primary",
+          "params": {
+            "card": {
+              "code": "strata.card.named",
+              "params": {
+                "name": "RTX 5060 Ti",
+                "number": 2
+              }
+            },
+            "requirementGb": 12.0,
+            "vramGb": 16.0
+          }
+        },
+        "certainty": "machineFact"
+      }
+    },
+    {
+      "family": "inkling-2-mini",
+      "model": "UD-Q4_K_XL",
+      "label": "Inkling-2-Mini UD-Q4_K_XL",
+      "provider": "Unsloth (GGUF Dynamic)",
+      "downloadGb": 17.6,
+      "extraDownloadGb": 1.19,
+      "downloadTotalGb": 18.790000000000003,
+      "memoryCriterion": "gpu-or-unified:16|none",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.inkling2MiniUDQ4KXL",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.inklingUnsloth",
+        "params": {}
+      },
+      "fit": {
+        "fit": "fits",
+        "fitDetail": {
+          "code": "strata.fit.gpuFits",
+          "params": {
+            "requirement": {
+              "code": "strata.requirement.gpu",
+              "params": {
+                "gpuGb": 16.0
+              }
+            },
+            "vramGb": 32.0
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 500.0,
+            "totalGb": 18.790000000000003
+          }
+        },
+        "downloadTotalGb": 18.790000000000003
+      },
+      "cardPlan": {
+        "mode": "single",
+        "gpuIndex": 1,
+        "gpuName": "RTX 5060 Ti",
+        "gpuVramGb": 16.0,
+        "requirementGb": 16.0,
+        "reason": {
+          "code": "strata.cards.primary",
+          "params": {
+            "card": {
+              "code": "strata.card.named",
+              "params": {
+                "name": "RTX 5060 Ti",
+                "number": 2
+              }
+            },
+            "requirementGb": 16.0,
+            "vramGb": 16.0
+          }
+        },
+        "certainty": "machineFact"
+      }
+    }
+  ],
+  "facts": {
+    "ramTotalBytes": 64000000000,
+    "vramTotalBytes": 32000000000,
+    "unifiedTotalBytes": null,
+    "unifiedAvailable": false,
+    "nvidiaGpus": true,
+    "nvidiaDetectionConclusive": true,
+    "diskFreeBytes": 500000000000
+  },
+  "catalogAtMs": 1700000000000
+}

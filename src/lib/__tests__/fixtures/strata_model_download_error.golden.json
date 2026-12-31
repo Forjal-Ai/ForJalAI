@@ -1,0 +1,10 @@
+{
+  "code": "unknownModel",
+  "message": {
+    "code": "strataDownload.error.unknownModel",
+    "params": {
+      "family": "qwen",
+      "model": "NOEXISTE"
+    }
+  }
+}

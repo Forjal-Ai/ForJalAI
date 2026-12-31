@@ -1,0 +1,447 @@
+[
+  {
+    "config": {
+      "family": "inkling-2-mini",
+      "model": "SQ-10",
+      "label": "Inkling-2-Mini SQ-10",
+      "contextTokens": 32768,
+      "port": 8080
+    },
+    "tuning": [
+      {
+        "id": "maxContext",
+        "group": "context",
+        "control": {
+          "kind": "number",
+          "min": 8192.0,
+          "max": 524288.0,
+          "decimals": false,
+          "unit": "tokens"
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": 32768
+      },
+      {
+        "id": "kv",
+        "group": "context",
+        "control": {
+          "kind": "choice",
+          "options": [
+            "fp16",
+            "fp8",
+            "k8v8",
+            "k8v4"
+          ]
+        },
+        "changesAnswers": true,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "kvOffload",
+        "group": "context",
+        "control": {
+          "kind": "choice",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "expertStore",
+        "group": "experts",
+        "control": {
+          "kind": "choice",
+          "options": [
+            "ramSsd",
+            "gpuSsd"
+          ]
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "expertVramGb",
+        "group": "experts",
+        "control": {
+          "kind": "number",
+          "min": 0.0,
+          "max": 512.0,
+          "decimals": true,
+          "unit": "GB"
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": 6.38
+      },
+      {
+        "id": "expertRamGb",
+        "group": "experts",
+        "control": {
+          "kind": "number",
+          "min": 0.0,
+          "max": 2048.0,
+          "decimals": true,
+          "unit": "GB"
+        },
+        "changesAnswers": false,
+        "onlyWith": {
+          "id": "expertStore",
+          "options": [
+            "",
+            "ramSsd"
+          ]
+        },
+        "required": false,
+        "current": 2.5
+      },
+      {
+        "id": "cards",
+        "group": "hardware",
+        "control": {
+          "kind": "cards",
+          "max": 4
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": [
+          0
+        ]
+      },
+      {
+        "id": "vramReserveMib",
+        "group": "hardware",
+        "control": {
+          "kind": "number",
+          "min": 0.0,
+          "max": 65536.0,
+          "decimals": false,
+          "unit": "MiB"
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "cpuThreads",
+        "group": "hardware",
+        "control": {
+          "kind": "number",
+          "min": 1.0,
+          "max": 256.0,
+          "decimals": false,
+          "unit": ""
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "drafting",
+        "group": "speed",
+        "control": {
+          "kind": "choice",
+          "options": [
+            "dflash2",
+            "off"
+          ]
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": "auto"
+      },
+      {
+        "id": "parallel",
+        "group": "service",
+        "control": {
+          "kind": "number",
+          "min": 1.0,
+          "max": 64.0,
+          "decimals": false,
+          "unit": ""
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "idleUnloadS",
+        "group": "service",
+        "control": {
+          "kind": "number",
+          "min": 0.0,
+          "max": 86400.0,
+          "decimals": false,
+          "unit": "s"
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      }
+    ],
+    "issues": []
+  },
+  {
+    "config": null,
+    "tuning": [],
+    "issues": [
+      {
+        "field": "installRoot",
+        "code": "runtimeMissing",
+        "message": {
+          "code": "strataProfile.issue.notAnInstallation",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "field": "runConfig",
+        "code": "runConfigNoContext",
+        "message": {
+          "code": "strataProfile.issue.configNoContext",
+          "params": {}
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  {
+    "config": null,
+    "tuning": [],
+    "issues": [
+      {
+        "field": "runConfig",
+        "code": "runConfigUnreadable",
+        "message": {
+          "code": "strataProfile.issue.configUnreadable",
+          "params": {}
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  {
+    "config": {
+      "family": "inkling-2-mini",
+      "model": "GSQ-RCO-IQ3_S",
+      "label": "Inkling-2-Mini GSQ-RCO-IQ3_S",
+      "contextTokens": 32768,
+      "port": 8080
+    },
+    "tuning": [
+      {
+        "id": "maxContext",
+        "group": "context",
+        "control": {
+          "kind": "number",
+          "min": 8192.0,
+          "max": 524288.0,
+          "decimals": false,
+          "unit": "tokens"
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": 32768
+      },
+      {
+        "id": "kv",
+        "group": "context",
+        "control": {
+          "kind": "choice",
+          "options": [
+            "fp16",
+            "fp8",
+            "k8v8",
+            "k8v4"
+          ]
+        },
+        "changesAnswers": true,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "kvOffload",
+        "group": "context",
+        "control": {
+          "kind": "choice",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "expertStore",
+        "group": "experts",
+        "control": {
+          "kind": "choice",
+          "options": [
+            "ramSsd",
+            "gpuSsd"
+          ]
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": "gpuSsd"
+      },
+      {
+        "id": "expertVramGb",
+        "group": "experts",
+        "control": {
+          "kind": "number",
+          "min": 0.0,
+          "max": 512.0,
+          "decimals": true,
+          "unit": "GB"
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "expertRamGb",
+        "group": "experts",
+        "control": {
+          "kind": "number",
+          "min": 0.0,
+          "max": 2048.0,
+          "decimals": true,
+          "unit": "GB"
+        },
+        "changesAnswers": false,
+        "onlyWith": {
+          "id": "expertStore",
+          "options": [
+            "",
+            "ramSsd"
+          ]
+        },
+        "required": false,
+        "current": 0
+      },
+      {
+        "id": "cards",
+        "group": "hardware",
+        "control": {
+          "kind": "cards",
+          "max": 4
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "vramReserveMib",
+        "group": "hardware",
+        "control": {
+          "kind": "number",
+          "min": 0.0,
+          "max": 65536.0,
+          "decimals": false,
+          "unit": "MiB"
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "cpuThreads",
+        "group": "hardware",
+        "control": {
+          "kind": "number",
+          "min": 1.0,
+          "max": 256.0,
+          "decimals": false,
+          "unit": ""
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "drafting",
+        "group": "speed",
+        "control": {
+          "kind": "choice",
+          "options": [
+            "dflash2",
+            "off"
+          ]
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": "auto"
+      },
+      {
+        "id": "parallel",
+        "group": "service",
+        "control": {
+          "kind": "number",
+          "min": 1.0,
+          "max": 64.0,
+          "decimals": false,
+          "unit": ""
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      },
+      {
+        "id": "idleUnloadS",
+        "group": "service",
+        "control": {
+          "kind": "number",
+          "min": 0.0,
+          "max": 86400.0,
+          "decimals": false,
+          "unit": "s"
+        },
+        "changesAnswers": false,
+        "onlyWith": null,
+        "required": false,
+        "current": null
+      }
+    ],
+    "issues": [
+      {
+        "field": "runConfig",
+        "code": "slowStart",
+        "message": {
+          "code": "strataServe.slow.allOnDisk",
+          "params": {}
+        },
+        "severity": "warning"
+      }
+    ]
+  }
+]

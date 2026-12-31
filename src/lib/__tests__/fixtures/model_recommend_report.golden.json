@@ -1,0 +1,2229 @@
+{
+  "knowledgeVersion": "t12-2026-12-26",
+  "knowledgeGatheredOn": "2026-12-13",
+  "answers": {
+    "uses": [
+      "coding",
+      "documents"
+    ],
+    "preference": "balanced"
+  },
+  "effectiveUses": [
+    "coding",
+    "documents"
+  ],
+  "recommended": {
+    "variantId": "basalt:Qwen4-35B-A3B-NVFP4",
+    "engineId": "basalt",
+    "engineName": "Basalt",
+    "baseId": "qwen4-35b-a3b",
+    "modelName": "Qwen4 35B A3B",
+    "label": "Qwen4 35B A3B NVFP4",
+    "action": {
+      "kind": "basaltPack",
+      "packId": "Qwen4-35B-A3B-NVFP4"
+    },
+    "downloadBytes": 34384266513,
+    "extraDownloadBytes": null,
+    "present": false,
+    "presentPath": null,
+    "presentNote": null,
+    "engineInstalled": false,
+    "engineStatus": "compatible",
+    "licenseName": "Apache 2.0",
+    "licenseUrl": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/blob/main/LICENSE",
+    "licenseStandardOpen": true,
+    "modelCard": "Qwen/Qwen4-35B-A3B@c93e56b88723",
+    "eligible": true,
+    "exclusion": null,
+    "speedTier": "allInCards",
+    "speedPlain": {
+      "code": "recommender.speed.allInCards",
+      "params": {}
+    },
+    "measured": null,
+    "published": {
+      "tokensPerSecond": 445.0,
+      "test": {
+        "code": "recommender.publishedTest.conversationDflash2Default",
+        "params": {}
+      },
+      "hardware": {
+        "code": "recommender.publishedHardware.rtx5090At400W",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.basalt.speedQwen4",
+        "params": {}
+      },
+      "applies": true,
+      "notAppliedReason": null
+    },
+    "engineForCard": true,
+    "declaredBillions": 35.0,
+    "answersHere": 0,
+    "fitComplete": true,
+    "rank": 1,
+    "usesScore": 4,
+    "reasons": [
+      {
+        "code": "recommender.speed.allInCards",
+        "params": {}
+      },
+      {
+        "code": "recommender.reason.topPublished",
+        "params": {}
+      },
+      {
+        "code": "recommender.reason.coding",
+        "params": {}
+      },
+      {
+        "code": "recommender.reason.longDocuments",
+        "params": {
+          "pages": 1638
+        }
+      },
+      {
+        "code": "recommender.reason.tableFromDisk",
+        "params": {}
+      },
+      {
+        "code": "recommender.reason.downloadSize",
+        "params": {
+          "gb": 34.4
+        }
+      },
+      {
+        "code": "recommender.reason.engineForCard",
+        "params": {
+          "engine": "Basalt"
+        }
+      }
+    ],
+    "cautions": [],
+    "memoryPlain": {
+      "code": "recommender.memory.cards",
+      "params": {
+        "cardsGb": 27.5
+      }
+    },
+    "contextTokens": 524288,
+    "contextPages": 819,
+    "difference": null,
+    "evidence": [
+      {
+        "criterion": {
+          "code": "recommender.criterion.engineCompatible",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.compatible",
+          "params": {}
+        },
+        "source": {
+          "code": "recommender.source.requirementsMet",
+          "params": {}
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.memoryFit",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.basaltFit",
+          "params": {
+            "estimate": {
+              "code": "guided.estimate.plan",
+              "params": {
+                "cache": [
+                  {
+                    "code": "guided.estimate.perCell",
+                    "params": {
+                      "cellBytes": 1056.0,
+                      "layers": 10,
+                      "positionBytes": 10560.0
+                    }
+                  },
+                  {
+                    "code": "guided.estimate.draft",
+                    "params": {
+                      "bytes": 1200.0
+                    }
+                  }
+                ],
+                "cacheBytes": 6165626880,
+                "context": 524288,
+                "notes": [
+                  {
+                    "code": "guided.estimate.cacheOnCards",
+                    "params": {
+                      "bytes": 6165626880
+                    }
+                  },
+                  {
+                    "code": "guided.estimate.sections",
+                    "params": {
+                      "coreBytes": 2439598253,
+                      "drafterBytes": 820331615,
+                      "expertsBytes": 18119558377,
+                      "ngramBytes": 12060602368,
+                      "unclassifiedBytes": 0,
+                      "visionBytes": 918928992
+                    }
+                  },
+                  {
+                    "code": "guided.estimate.policyAllOnCards",
+                    "params": {}
+                  },
+                  {
+                    "code": "guided.estimate.ngramOnDisk",
+                    "params": {
+                      "bytes": 12060602368
+                    }
+                  },
+                  {
+                    "code": "guided.estimate.alternative",
+                    "params": {
+                      "context": 1048576,
+                      "expertsBytes": 714152437
+                    }
+                  }
+                ],
+                "peerReserveMib": 600,
+                "poolMib": 4096,
+                "positionBytes": 11760.0,
+                "ramBytes": 58411555225,
+                "ramReserveMib": 2048,
+                "vramBytes": 34359738368,
+                "vramReserveMib": 700,
+                "weightsBytes": 34384266513
+              }
+            },
+            "verdict": "CardsRamDisk"
+          }
+        },
+        "source": {
+          "code": "recommender.source.basaltFit",
+          "params": {}
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.coding",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.yes",
+          "params": {}
+        },
+        "source": {
+          "code": "cite.card.line",
+          "params": {
+            "commit": "c93e56b88723",
+            "line": "34",
+            "quote": "stronger performance in coding for visual and creative deliverables",
+            "repo": "Qwen/Qwen4-35B-A3B"
+          }
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.codeSpecialist",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.noData",
+          "params": {}
+        },
+        "source": {
+          "code": "cite.noData.noSpecialist",
+          "params": {}
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.maxContext",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.tokens",
+          "params": {
+            "tokens": 1048576
+          }
+        },
+        "source": {
+          "code": "cite.basalt.at",
+          "params": {
+            "ref": "docs/models/models.json (maxContext 1048576)"
+          }
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.licence",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.text",
+          "params": {
+            "text": "Apache 2.0"
+          }
+        },
+        "source": {
+          "code": "cite.hf.packLicence",
+          "params": {}
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.documentedQuality",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.documentedOrder",
+          "params": {
+            "rank": 0,
+            "scale": "basalt-qwen4"
+          }
+        },
+        "source": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "Basalt 0.7.2 docs/models/qwen4-35b-a3b.md: MXFP8 «closer to BF16 (KLD 0.0390 against 0.0711) and slower»"
+          }
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.documentedSpeed",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.documentedOrder",
+          "params": {
+            "rank": 1,
+            "scale": "basalt-qwen4"
+          }
+        },
+        "source": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "Basalt 0.7.2 docs/models/qwen4-35b-a3b.md: MXFP8 «closer to BF16 (KLD 0.0390 against 0.0711) and slower»"
+          }
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.imagesInApp",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.no",
+          "params": {}
+        },
+        "source": {
+          "code": "cite.app.noImagesBasalt",
+          "params": {}
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.fitChecked",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.fitBasaltComplete",
+          "params": {}
+        },
+        "source": {
+          "code": "recommender.source.basaltFit",
+          "params": {}
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.engineForCard",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.yes",
+          "params": {}
+        },
+        "source": {
+          "code": "recommender.source.engineForCard",
+          "params": {
+            "capability": "12.0",
+            "source": {
+              "code": "manifest.basaltSource.cudaWindowsX64",
+              "params": {}
+            }
+          }
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.publishedSpeed",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.publishedApplies",
+          "params": {
+            "hardware": {
+              "code": "recommender.publishedHardware.rtx5090At400W",
+              "params": {}
+            },
+            "test": {
+              "code": "recommender.publishedTest.conversationDflash2Default",
+              "params": {}
+            },
+            "tokensPerSecond": 445.0
+          }
+        },
+        "source": {
+          "code": "cite.basalt.speedQwen4",
+          "params": {}
+        }
+      },
+      {
+        "criterion": {
+          "code": "recommender.criterion.declaredSize",
+          "params": {}
+        },
+        "value": {
+          "code": "recommender.value.declaredSize",
+          "params": {
+            "billions": 35.0
+          }
+        },
+        "source": {
+          "code": "cite.size.officialName",
+          "params": {
+            "model": "Qwen/Qwen4-35B-A3B",
+            "size": "35B"
+          }
+        }
+      }
+    ]
+  },
+  "alternatives": [
+    {
+      "variantId": "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "engineId": "basalt",
+      "engineName": "Basalt",
+      "baseId": "inkling2",
+      "modelName": "Inkling 2 Mini",
+      "label": "Inkling 2 Mini NVFP4-MX8",
+      "action": {
+        "kind": "basaltPack",
+        "packId": "Inkling-2-Mini-NVFP4-MX8"
+      },
+      "downloadBytes": 19606374189,
+      "extraDownloadBytes": null,
+      "present": false,
+      "presentPath": null,
+      "presentNote": null,
+      "engineInstalled": false,
+      "engineStatus": "compatible",
+      "licenseName": "Apache 2.0",
+      "licenseUrl": "https://huggingface.co/jesdga/Inkling-2-Mini-Basalt/blob/main/LICENSE",
+      "licenseStandardOpen": true,
+      "modelCard": "thinkingmachines/Inkling-2-Mini@5703cc202c34",
+      "eligible": true,
+      "exclusion": null,
+      "speedTier": "allInCards",
+      "speedPlain": {
+        "code": "recommender.speed.allInCards",
+        "params": {}
+      },
+      "measured": null,
+      "published": {
+        "tokensPerSecond": 347.0,
+        "test": {
+          "code": "recommender.publishedTest.conversationDrafting",
+          "params": {}
+        },
+        "hardware": {
+          "code": "recommender.publishedHardware.rtx5090At400W",
+          "params": {}
+        },
+        "source": {
+          "code": "cite.basalt.at",
+          "params": {
+            "ref": "docs/models/inkling2.md §Speed («Decode: conversation | 347 tok/s», basalt-bench, RTX 5090 alone at 400 W, the pack above, drafting on)"
+          }
+        },
+        "applies": true,
+        "notAppliedReason": null
+      },
+      "engineForCard": true,
+      "declaredBillions": null,
+      "answersHere": 0,
+      "fitComplete": true,
+      "rank": 2,
+      "usesScore": 4,
+      "reasons": [
+        {
+          "code": "recommender.speed.allInCards",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.topPublished",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.coding",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.longDocuments",
+          "params": {
+            "pages": 1638
+          }
+        },
+        {
+          "code": "recommender.reason.downloadSize",
+          "params": {
+            "gb": 19.6
+          }
+        },
+        {
+          "code": "recommender.reason.engineForCard",
+          "params": {
+            "engine": "Basalt"
+          }
+        }
+      ],
+      "cautions": [],
+      "memoryPlain": {
+        "code": "recommender.memory.cards",
+        "params": {
+          "cardsGb": 29.3
+        }
+      },
+      "contextTokens": 262144,
+      "contextPages": 409,
+      "difference": [
+        {
+          "code": "recommender.difference.slowerByAuthor",
+          "params": {}
+        },
+        {
+          "code": "recommender.difference.smallerDownload",
+          "params": {
+            "gb": 19.6,
+            "recommendedGb": 34.4
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "criterion": {
+            "code": "recommender.criterion.engineCompatible",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.compatible",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.requirementsMet",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.memoryFit",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.basaltFit",
+            "params": {
+              "estimate": {
+                "code": "guided.estimate.plan",
+                "params": {
+                  "cache": [
+                    {
+                      "code": "guided.estimate.perPosition",
+                      "params": {
+                        "bytes": 32768.0
+                      }
+                    },
+                    {
+                      "code": "guided.estimate.draft",
+                      "params": {
+                        "bytes": 4096.0
+                      }
+                    }
+                  ],
+                  "cacheBytes": 9663676416,
+                  "context": 262144,
+                  "notes": [
+                    {
+                      "code": "guided.estimate.cacheOnCards",
+                      "params": {
+                        "bytes": 9663676416
+                      }
+                    },
+                    {
+                      "code": "guided.estimate.noSections",
+                      "params": {}
+                    }
+                  ],
+                  "peerReserveMib": 600,
+                  "poolMib": 4096,
+                  "positionBytes": 36864.0,
+                  "ramBytes": 58411555225,
+                  "ramReserveMib": 2048,
+                  "vramBytes": 34359738368,
+                  "vramReserveMib": 700,
+                  "weightsBytes": 19606374189
+                }
+              },
+              "verdict": "Cards"
+            }
+          },
+          "source": {
+            "code": "recommender.source.basaltFit",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.coding",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.yes",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.card.line",
+            "params": {
+              "commit": "5703cc202c34",
+              "line": "25",
+              "quote": "designed to be used by developers building … coding assistants",
+              "repo": "thinkingmachines/Inkling-2-Mini"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.codeSpecialist",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.noData",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.noData.noSpecialist",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.maxContext",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.tokens",
+            "params": {
+              "tokens": 1048576
+            }
+          },
+          "source": {
+            "code": "cite.basalt.at",
+            "params": {
+              "ref": "docs/models/models.json (maxContext 1048576)"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.licence",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.text",
+            "params": {
+              "text": "Apache 2.0"
+            }
+          },
+          "source": {
+            "code": "cite.hf.packLicence",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.imagesInApp",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.no",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.app.noImagesBasalt",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.fitChecked",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.fitBasaltComplete",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.basaltFit",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.engineForCard",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.yes",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.engineForCard",
+            "params": {
+              "capability": "12.0",
+              "source": {
+                "code": "manifest.basaltSource.cudaWindowsX64",
+                "params": {}
+              }
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.publishedSpeed",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.publishedApplies",
+            "params": {
+              "hardware": {
+                "code": "recommender.publishedHardware.rtx5090At400W",
+                "params": {}
+              },
+              "test": {
+                "code": "recommender.publishedTest.conversationDrafting",
+                "params": {}
+              },
+              "tokensPerSecond": 347.0
+            }
+          },
+          "source": {
+            "code": "cite.basalt.at",
+            "params": {
+              "ref": "docs/models/inkling2.md §Speed («Decode: conversation | 347 tok/s», basalt-bench, RTX 5090 alone at 400 W, the pack above, drafting on)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variantId": "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "engineId": "basalt",
+      "engineName": "Basalt",
+      "baseId": "qwen38-27b",
+      "modelName": "Qwen3.8 27B",
+      "label": "Qwen3.8 27B QUASAR-NVFP4",
+      "action": {
+        "kind": "basaltPack",
+        "packId": "Qwen3.8-27B-QUASAR-NVFP4"
+      },
+      "downloadBytes": 21149505930,
+      "extraDownloadBytes": null,
+      "present": false,
+      "presentPath": null,
+      "presentNote": null,
+      "engineInstalled": false,
+      "engineStatus": "compatible",
+      "licenseName": "Apache 2.0",
+      "licenseUrl": "https://huggingface.co/jesdga/Qwen3.8-27B-Basalt/blob/main/LICENSE",
+      "licenseStandardOpen": true,
+      "modelCard": "Qwen/Qwen3.8-27B@37561816e66b",
+      "eligible": true,
+      "exclusion": null,
+      "speedTier": "allInCards",
+      "speedPlain": {
+        "code": "recommender.speed.allInCards",
+        "params": {}
+      },
+      "measured": null,
+      "published": {
+        "tokensPerSecond": 262.0,
+        "test": {
+          "code": "recommender.publishedTest.conversationDrafted",
+          "params": {}
+        },
+        "hardware": {
+          "code": "recommender.publishedHardware.rtx5090At400W",
+          "params": {}
+        },
+        "source": {
+          "code": "cite.basalt.at",
+          "params": {
+            "ref": "docs/models/qwen38-27b.md §Speed («Decode, drafted (conversation, struct, prose) | 262, 776, 194 tok/s», basalt-bench, RTX 5090 at 400 W, one card)"
+          }
+        },
+        "applies": true,
+        "notAppliedReason": null
+      },
+      "engineForCard": true,
+      "declaredBillions": 27.0,
+      "answersHere": 0,
+      "fitComplete": true,
+      "rank": 3,
+      "usesScore": 4,
+      "reasons": [
+        {
+          "code": "recommender.speed.allInCards",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.topPublished",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.coding",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.longDocuments",
+          "params": {
+            "pages": 409
+          }
+        },
+        {
+          "code": "recommender.reason.downloadSize",
+          "params": {
+            "gb": 21.1
+          }
+        },
+        {
+          "code": "recommender.reason.engineForCard",
+          "params": {
+            "engine": "Basalt"
+          }
+        }
+      ],
+      "cautions": [],
+      "memoryPlain": {
+        "code": "recommender.memory.cards",
+        "params": {
+          "cardsGb": 29.7
+        }
+      },
+      "contextTokens": 131072,
+      "contextPages": 204,
+      "difference": [
+        {
+          "code": "recommender.difference.slowerByAuthor",
+          "params": {}
+        },
+        {
+          "code": "recommender.difference.smallerDownload",
+          "params": {
+            "gb": 21.1,
+            "recommendedGb": 34.4
+          }
+        }
+      ],
+      "evidence": [
+        {
+          "criterion": {
+            "code": "recommender.criterion.engineCompatible",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.compatible",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.requirementsMet",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.memoryFit",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.basaltFit",
+            "params": {
+              "estimate": {
+                "code": "guided.estimate.plan",
+                "params": {
+                  "cache": [
+                    {
+                      "code": "guided.estimate.perPosition",
+                      "params": {
+                        "bytes": 65536.0
+                      }
+                    }
+                  ],
+                  "cacheBytes": 8589934592,
+                  "context": 131072,
+                  "notes": [
+                    {
+                      "code": "guided.estimate.cacheOnCards",
+                      "params": {
+                        "bytes": 8589934592
+                      }
+                    },
+                    {
+                      "code": "guided.estimate.noSections",
+                      "params": {}
+                    }
+                  ],
+                  "peerReserveMib": 600,
+                  "poolMib": 4096,
+                  "positionBytes": 65536.0,
+                  "ramBytes": 58411555225,
+                  "ramReserveMib": 2048,
+                  "vramBytes": 34359738368,
+                  "vramReserveMib": 700,
+                  "weightsBytes": 21149505930
+                }
+              },
+              "verdict": "Cards"
+            }
+          },
+          "source": {
+            "code": "recommender.source.basaltFit",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.coding",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.yes",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.card.line",
+            "params": {
+              "commit": "37561816e66b",
+              "line": "25",
+              "quote": "Comprehensive improvements across coding, professional work, research, and long-horizon agentic tasks",
+              "repo": "Qwen/Qwen3.8-27B"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.codeSpecialist",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.noData",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.noData.noSpecialist",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.maxContext",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.tokens",
+            "params": {
+              "tokens": 262144
+            }
+          },
+          "source": {
+            "code": "cite.basalt.at",
+            "params": {
+              "ref": "docs/models/models.json (maxContext 262144)"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.licence",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.text",
+            "params": {
+              "text": "Apache 2.0"
+            }
+          },
+          "source": {
+            "code": "cite.hf.packLicence",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.imagesInApp",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.no",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.app.noImagesBasalt",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.fitChecked",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.fitBasaltComplete",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.basaltFit",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.engineForCard",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.yes",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.engineForCard",
+            "params": {
+              "capability": "12.0",
+              "source": {
+                "code": "manifest.basaltSource.cudaWindowsX64",
+                "params": {}
+              }
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.publishedSpeed",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.publishedApplies",
+            "params": {
+              "hardware": {
+                "code": "recommender.publishedHardware.rtx5090At400W",
+                "params": {}
+              },
+              "test": {
+                "code": "recommender.publishedTest.conversationDrafted",
+                "params": {}
+              },
+              "tokensPerSecond": 262.0
+            }
+          },
+          "source": {
+            "code": "cite.basalt.at",
+            "params": {
+              "ref": "docs/models/qwen38-27b.md §Speed («Decode, drafted (conversation, struct, prose) | 262, 776, 194 tok/s», basalt-bench, RTX 5090 at 400 W, one card)"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.declaredSize",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.declaredSize",
+            "params": {
+              "billions": 27.0
+            }
+          },
+          "source": {
+            "code": "cite.size.officialName",
+            "params": {
+              "model": "Qwen/Qwen3.8-27B",
+              "size": "27B"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "noneReason": null,
+  "ranking": [
+    {
+      "variantId": "basalt:Qwen4-35B-A3B-NVFP4",
+      "engineId": "basalt",
+      "engineName": "Basalt",
+      "baseId": "qwen4-35b-a3b",
+      "modelName": "Qwen4 35B A3B",
+      "label": "Qwen4 35B A3B NVFP4",
+      "action": {
+        "kind": "basaltPack",
+        "packId": "Qwen4-35B-A3B-NVFP4"
+      },
+      "downloadBytes": 34384266513,
+      "extraDownloadBytes": null,
+      "present": false,
+      "presentPath": null,
+      "presentNote": null,
+      "engineInstalled": false,
+      "engineStatus": "compatible",
+      "licenseName": "Apache 2.0",
+      "licenseUrl": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/blob/main/LICENSE",
+      "licenseStandardOpen": true,
+      "modelCard": "Qwen/Qwen4-35B-A3B@c93e56b88723",
+      "eligible": true,
+      "exclusion": null,
+      "speedTier": "allInCards",
+      "speedPlain": {
+        "code": "recommender.speed.allInCards",
+        "params": {}
+      },
+      "measured": null,
+      "published": {
+        "tokensPerSecond": 445.0,
+        "test": {
+          "code": "recommender.publishedTest.conversationDflash2Default",
+          "params": {}
+        },
+        "hardware": {
+          "code": "recommender.publishedHardware.rtx5090At400W",
+          "params": {}
+        },
+        "source": {
+          "code": "cite.basalt.speedQwen4",
+          "params": {}
+        },
+        "applies": true,
+        "notAppliedReason": null
+      },
+      "engineForCard": true,
+      "declaredBillions": 35.0,
+      "answersHere": 0,
+      "fitComplete": true,
+      "rank": 1,
+      "usesScore": 4,
+      "reasons": [
+        {
+          "code": "recommender.speed.allInCards",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.topPublished",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.coding",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.longDocuments",
+          "params": {
+            "pages": 1638
+          }
+        },
+        {
+          "code": "recommender.reason.tableFromDisk",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.downloadSize",
+          "params": {
+            "gb": 34.4
+          }
+        },
+        {
+          "code": "recommender.reason.engineForCard",
+          "params": {
+            "engine": "Basalt"
+          }
+        }
+      ],
+      "cautions": [],
+      "memoryPlain": {
+        "code": "recommender.memory.cards",
+        "params": {
+          "cardsGb": 27.5
+        }
+      },
+      "contextTokens": 524288,
+      "contextPages": 819,
+      "difference": null,
+      "evidence": [
+        {
+          "criterion": {
+            "code": "recommender.criterion.engineCompatible",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.compatible",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.requirementsMet",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.memoryFit",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.basaltFit",
+            "params": {
+              "estimate": {
+                "code": "guided.estimate.plan",
+                "params": {
+                  "cache": [
+                    {
+                      "code": "guided.estimate.perCell",
+                      "params": {
+                        "cellBytes": 1056.0,
+                        "layers": 10,
+                        "positionBytes": 10560.0
+                      }
+                    },
+                    {
+                      "code": "guided.estimate.draft",
+                      "params": {
+                        "bytes": 1200.0
+                      }
+                    }
+                  ],
+                  "cacheBytes": 6165626880,
+                  "context": 524288,
+                  "notes": [
+                    {
+                      "code": "guided.estimate.cacheOnCards",
+                      "params": {
+                        "bytes": 6165626880
+                      }
+                    },
+                    {
+                      "code": "guided.estimate.sections",
+                      "params": {
+                        "coreBytes": 2439598253,
+                        "drafterBytes": 820331615,
+                        "expertsBytes": 18119558377,
+                        "ngramBytes": 12060602368,
+                        "unclassifiedBytes": 0,
+                        "visionBytes": 918928992
+                      }
+                    },
+                    {
+                      "code": "guided.estimate.policyAllOnCards",
+                      "params": {}
+                    },
+                    {
+                      "code": "guided.estimate.ngramOnDisk",
+                      "params": {
+                        "bytes": 12060602368
+                      }
+                    },
+                    {
+                      "code": "guided.estimate.alternative",
+                      "params": {
+                        "context": 1048576,
+                        "expertsBytes": 714152437
+                      }
+                    }
+                  ],
+                  "peerReserveMib": 600,
+                  "poolMib": 4096,
+                  "positionBytes": 11760.0,
+                  "ramBytes": 58411555225,
+                  "ramReserveMib": 2048,
+                  "vramBytes": 34359738368,
+                  "vramReserveMib": 700,
+                  "weightsBytes": 34384266513
+                }
+              },
+              "verdict": "CardsRamDisk"
+            }
+          },
+          "source": {
+            "code": "recommender.source.basaltFit",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.coding",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.yes",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.card.line",
+            "params": {
+              "commit": "c93e56b88723",
+              "line": "34",
+              "quote": "stronger performance in coding for visual and creative deliverables",
+              "repo": "Qwen/Qwen4-35B-A3B"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.codeSpecialist",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.noData",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.noData.noSpecialist",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.maxContext",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.tokens",
+            "params": {
+              "tokens": 1048576
+            }
+          },
+          "source": {
+            "code": "cite.basalt.at",
+            "params": {
+              "ref": "docs/models/models.json (maxContext 1048576)"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.licence",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.text",
+            "params": {
+              "text": "Apache 2.0"
+            }
+          },
+          "source": {
+            "code": "cite.hf.packLicence",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.documentedQuality",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.documentedOrder",
+            "params": {
+              "rank": 0,
+              "scale": "basalt-qwen4"
+            }
+          },
+          "source": {
+            "code": "common.data.literal",
+            "params": {
+              "text": "Basalt 0.7.2 docs/models/qwen4-35b-a3b.md: MXFP8 «closer to BF16 (KLD 0.0390 against 0.0711) and slower»"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.documentedSpeed",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.documentedOrder",
+            "params": {
+              "rank": 1,
+              "scale": "basalt-qwen4"
+            }
+          },
+          "source": {
+            "code": "common.data.literal",
+            "params": {
+              "text": "Basalt 0.7.2 docs/models/qwen4-35b-a3b.md: MXFP8 «closer to BF16 (KLD 0.0390 against 0.0711) and slower»"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.imagesInApp",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.no",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.app.noImagesBasalt",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.fitChecked",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.fitBasaltComplete",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.basaltFit",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.engineForCard",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.yes",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.engineForCard",
+            "params": {
+              "capability": "12.0",
+              "source": {
+                "code": "manifest.basaltSource.cudaWindowsX64",
+                "params": {}
+              }
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.publishedSpeed",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.publishedApplies",
+            "params": {
+              "hardware": {
+                "code": "recommender.publishedHardware.rtx5090At400W",
+                "params": {}
+              },
+              "test": {
+                "code": "recommender.publishedTest.conversationDflash2Default",
+                "params": {}
+              },
+              "tokensPerSecond": 445.0
+            }
+          },
+          "source": {
+            "code": "cite.basalt.speedQwen4",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.declaredSize",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.declaredSize",
+            "params": {
+              "billions": 35.0
+            }
+          },
+          "source": {
+            "code": "cite.size.officialName",
+            "params": {
+              "model": "Qwen/Qwen4-35B-A3B",
+              "size": "35B"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variantId": "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "engineId": "basalt",
+      "engineName": "Basalt",
+      "baseId": "inkling2",
+      "modelName": "Inkling 2 Mini",
+      "label": "Inkling 2 Mini NVFP4-MX8",
+      "action": {
+        "kind": "basaltPack",
+        "packId": "Inkling-2-Mini-NVFP4-MX8"
+      },
+      "downloadBytes": 19606374189,
+      "extraDownloadBytes": null,
+      "present": false,
+      "presentPath": null,
+      "presentNote": null,
+      "engineInstalled": false,
+      "engineStatus": "compatible",
+      "licenseName": "Apache 2.0",
+      "licenseUrl": "https://huggingface.co/jesdga/Inkling-2-Mini-Basalt/blob/main/LICENSE",
+      "licenseStandardOpen": true,
+      "modelCard": "thinkingmachines/Inkling-2-Mini@5703cc202c34",
+      "eligible": true,
+      "exclusion": null,
+      "speedTier": "allInCards",
+      "speedPlain": {
+        "code": "recommender.speed.allInCards",
+        "params": {}
+      },
+      "measured": null,
+      "published": {
+        "tokensPerSecond": 347.0,
+        "test": {
+          "code": "recommender.publishedTest.conversationDrafting",
+          "params": {}
+        },
+        "hardware": {
+          "code": "recommender.publishedHardware.rtx5090At400W",
+          "params": {}
+        },
+        "source": {
+          "code": "cite.basalt.at",
+          "params": {
+            "ref": "docs/models/inkling2.md §Speed («Decode: conversation | 347 tok/s», basalt-bench, RTX 5090 alone at 400 W, the pack above, drafting on)"
+          }
+        },
+        "applies": true,
+        "notAppliedReason": null
+      },
+      "engineForCard": true,
+      "declaredBillions": null,
+      "answersHere": 0,
+      "fitComplete": true,
+      "rank": 2,
+      "usesScore": 4,
+      "reasons": [
+        {
+          "code": "recommender.speed.allInCards",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.topPublished",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.coding",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.longDocuments",
+          "params": {
+            "pages": 1638
+          }
+        },
+        {
+          "code": "recommender.reason.downloadSize",
+          "params": {
+            "gb": 19.6
+          }
+        },
+        {
+          "code": "recommender.reason.engineForCard",
+          "params": {
+            "engine": "Basalt"
+          }
+        }
+      ],
+      "cautions": [],
+      "memoryPlain": {
+        "code": "recommender.memory.cards",
+        "params": {
+          "cardsGb": 29.3
+        }
+      },
+      "contextTokens": 262144,
+      "contextPages": 409,
+      "difference": null,
+      "evidence": [
+        {
+          "criterion": {
+            "code": "recommender.criterion.engineCompatible",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.compatible",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.requirementsMet",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.memoryFit",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.basaltFit",
+            "params": {
+              "estimate": {
+                "code": "guided.estimate.plan",
+                "params": {
+                  "cache": [
+                    {
+                      "code": "guided.estimate.perPosition",
+                      "params": {
+                        "bytes": 32768.0
+                      }
+                    },
+                    {
+                      "code": "guided.estimate.draft",
+                      "params": {
+                        "bytes": 4096.0
+                      }
+                    }
+                  ],
+                  "cacheBytes": 9663676416,
+                  "context": 262144,
+                  "notes": [
+                    {
+                      "code": "guided.estimate.cacheOnCards",
+                      "params": {
+                        "bytes": 9663676416
+                      }
+                    },
+                    {
+                      "code": "guided.estimate.noSections",
+                      "params": {}
+                    }
+                  ],
+                  "peerReserveMib": 600,
+                  "poolMib": 4096,
+                  "positionBytes": 36864.0,
+                  "ramBytes": 58411555225,
+                  "ramReserveMib": 2048,
+                  "vramBytes": 34359738368,
+                  "vramReserveMib": 700,
+                  "weightsBytes": 19606374189
+                }
+              },
+              "verdict": "Cards"
+            }
+          },
+          "source": {
+            "code": "recommender.source.basaltFit",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.coding",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.yes",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.card.line",
+            "params": {
+              "commit": "5703cc202c34",
+              "line": "25",
+              "quote": "designed to be used by developers building … coding assistants",
+              "repo": "thinkingmachines/Inkling-2-Mini"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.codeSpecialist",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.noData",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.noData.noSpecialist",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.maxContext",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.tokens",
+            "params": {
+              "tokens": 1048576
+            }
+          },
+          "source": {
+            "code": "cite.basalt.at",
+            "params": {
+              "ref": "docs/models/models.json (maxContext 1048576)"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.licence",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.text",
+            "params": {
+              "text": "Apache 2.0"
+            }
+          },
+          "source": {
+            "code": "cite.hf.packLicence",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.imagesInApp",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.no",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.app.noImagesBasalt",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.fitChecked",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.fitBasaltComplete",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.basaltFit",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.engineForCard",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.yes",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.engineForCard",
+            "params": {
+              "capability": "12.0",
+              "source": {
+                "code": "manifest.basaltSource.cudaWindowsX64",
+                "params": {}
+              }
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.publishedSpeed",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.publishedApplies",
+            "params": {
+              "hardware": {
+                "code": "recommender.publishedHardware.rtx5090At400W",
+                "params": {}
+              },
+              "test": {
+                "code": "recommender.publishedTest.conversationDrafting",
+                "params": {}
+              },
+              "tokensPerSecond": 347.0
+            }
+          },
+          "source": {
+            "code": "cite.basalt.at",
+            "params": {
+              "ref": "docs/models/inkling2.md §Speed («Decode: conversation | 347 tok/s», basalt-bench, RTX 5090 alone at 400 W, the pack above, drafting on)"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variantId": "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "engineId": "basalt",
+      "engineName": "Basalt",
+      "baseId": "qwen38-27b",
+      "modelName": "Qwen3.8 27B",
+      "label": "Qwen3.8 27B QUASAR-NVFP4",
+      "action": {
+        "kind": "basaltPack",
+        "packId": "Qwen3.8-27B-QUASAR-NVFP4"
+      },
+      "downloadBytes": 21149505930,
+      "extraDownloadBytes": null,
+      "present": false,
+      "presentPath": null,
+      "presentNote": null,
+      "engineInstalled": false,
+      "engineStatus": "compatible",
+      "licenseName": "Apache 2.0",
+      "licenseUrl": "https://huggingface.co/jesdga/Qwen3.8-27B-Basalt/blob/main/LICENSE",
+      "licenseStandardOpen": true,
+      "modelCard": "Qwen/Qwen3.8-27B@37561816e66b",
+      "eligible": true,
+      "exclusion": null,
+      "speedTier": "allInCards",
+      "speedPlain": {
+        "code": "recommender.speed.allInCards",
+        "params": {}
+      },
+      "measured": null,
+      "published": {
+        "tokensPerSecond": 262.0,
+        "test": {
+          "code": "recommender.publishedTest.conversationDrafted",
+          "params": {}
+        },
+        "hardware": {
+          "code": "recommender.publishedHardware.rtx5090At400W",
+          "params": {}
+        },
+        "source": {
+          "code": "cite.basalt.at",
+          "params": {
+            "ref": "docs/models/qwen38-27b.md §Speed («Decode, drafted (conversation, struct, prose) | 262, 776, 194 tok/s», basalt-bench, RTX 5090 at 400 W, one card)"
+          }
+        },
+        "applies": true,
+        "notAppliedReason": null
+      },
+      "engineForCard": true,
+      "declaredBillions": 27.0,
+      "answersHere": 0,
+      "fitComplete": true,
+      "rank": 3,
+      "usesScore": 4,
+      "reasons": [
+        {
+          "code": "recommender.speed.allInCards",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.topPublished",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.coding",
+          "params": {}
+        },
+        {
+          "code": "recommender.reason.longDocuments",
+          "params": {
+            "pages": 409
+          }
+        },
+        {
+          "code": "recommender.reason.downloadSize",
+          "params": {
+            "gb": 21.1
+          }
+        },
+        {
+          "code": "recommender.reason.engineForCard",
+          "params": {
+            "engine": "Basalt"
+          }
+        }
+      ],
+      "cautions": [],
+      "memoryPlain": {
+        "code": "recommender.memory.cards",
+        "params": {
+          "cardsGb": 29.7
+        }
+      },
+      "contextTokens": 131072,
+      "contextPages": 204,
+      "difference": null,
+      "evidence": [
+        {
+          "criterion": {
+            "code": "recommender.criterion.engineCompatible",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.compatible",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.requirementsMet",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.memoryFit",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.basaltFit",
+            "params": {
+              "estimate": {
+                "code": "guided.estimate.plan",
+                "params": {
+                  "cache": [
+                    {
+                      "code": "guided.estimate.perPosition",
+                      "params": {
+                        "bytes": 65536.0
+                      }
+                    }
+                  ],
+                  "cacheBytes": 8589934592,
+                  "context": 131072,
+                  "notes": [
+                    {
+                      "code": "guided.estimate.cacheOnCards",
+                      "params": {
+                        "bytes": 8589934592
+                      }
+                    },
+                    {
+                      "code": "guided.estimate.noSections",
+                      "params": {}
+                    }
+                  ],
+                  "peerReserveMib": 600,
+                  "poolMib": 4096,
+                  "positionBytes": 65536.0,
+                  "ramBytes": 58411555225,
+                  "ramReserveMib": 2048,
+                  "vramBytes": 34359738368,
+                  "vramReserveMib": 700,
+                  "weightsBytes": 21149505930
+                }
+              },
+              "verdict": "Cards"
+            }
+          },
+          "source": {
+            "code": "recommender.source.basaltFit",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.coding",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.yes",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.card.line",
+            "params": {
+              "commit": "37561816e66b",
+              "line": "25",
+              "quote": "Comprehensive improvements across coding, professional work, research, and long-horizon agentic tasks",
+              "repo": "Qwen/Qwen3.8-27B"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.codeSpecialist",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.noData",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.noData.noSpecialist",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.maxContext",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.tokens",
+            "params": {
+              "tokens": 262144
+            }
+          },
+          "source": {
+            "code": "cite.basalt.at",
+            "params": {
+              "ref": "docs/models/models.json (maxContext 262144)"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.licence",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.text",
+            "params": {
+              "text": "Apache 2.0"
+            }
+          },
+          "source": {
+            "code": "cite.hf.packLicence",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.imagesInApp",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.no",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.app.noImagesBasalt",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.fitChecked",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.fitBasaltComplete",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.basaltFit",
+            "params": {}
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.engineForCard",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.yes",
+            "params": {}
+          },
+          "source": {
+            "code": "recommender.source.engineForCard",
+            "params": {
+              "capability": "12.0",
+              "source": {
+                "code": "manifest.basaltSource.cudaWindowsX64",
+                "params": {}
+              }
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.publishedSpeed",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.publishedApplies",
+            "params": {
+              "hardware": {
+                "code": "recommender.publishedHardware.rtx5090At400W",
+                "params": {}
+              },
+              "test": {
+                "code": "recommender.publishedTest.conversationDrafted",
+                "params": {}
+              },
+              "tokensPerSecond": 262.0
+            }
+          },
+          "source": {
+            "code": "cite.basalt.at",
+            "params": {
+              "ref": "docs/models/qwen38-27b.md §Speed («Decode, drafted (conversation, struct, prose) | 262, 776, 194 tok/s», basalt-bench, RTX 5090 at 400 W, one card)"
+            }
+          }
+        },
+        {
+          "criterion": {
+            "code": "recommender.criterion.declaredSize",
+            "params": {}
+          },
+          "value": {
+            "code": "recommender.value.declaredSize",
+            "params": {
+              "billions": 27.0
+            }
+          },
+          "source": {
+            "code": "cite.size.officialName",
+            "params": {
+              "model": "Qwen/Qwen3.8-27B",
+              "size": "27B"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "code": "recommender.rule.filters",
+      "params": {}
+    },
+    {
+      "code": "recommender.rule.uses",
+      "params": {}
+    },
+    {
+      "code": "recommender.rule.speed",
+      "params": {}
+    },
+    {
+      "code": "recommender.rule.quality",
+      "params": {}
+    },
+    {
+      "code": "recommender.rule.variant",
+      "params": {}
+    },
+    {
+      "code": "recommender.rule.order",
+      "params": {}
+    },
+    {
+      "code": "recommender.rule.alternatives",
+      "params": {}
+    }
+  ],
+  "excludedModels": [
+    {
+      "what": "GLM-5.3-Flash (GLM5.3-Flash-UD-IQ1_S, GLM5.3-Flash-UD-IQ2_XXS) — Basalt",
+      "reason": {
+        "code": "recommender.excluded.glmFlash",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.basalt.at",
+        "params": {
+          "ref": "docs/models/index.md §Packs + docs/models/models.json (pack: null)"
+        }
+      }
+    },
+    {
+      "what": "Inkling-2-Mini-NVFP4-DQ8 — Basalt",
+      "reason": {
+        "code": "recommender.excluded.inklingNvfp4",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.hf.apiOn",
+        "params": {
+          "date": "2026-12-22",
+          "repo": "jesdga/Inkling-2-Mini-Basalt"
+        }
+      }
+    },
+    {
+      "what": "Qwen3.8-FN-NVFP4-DQ8, -Q8_0, -UD-IQ1_S, -UD-IQ1_M, -UD-IQ2_XS, -UD-IQ3_XXS, -UD-IQ4_XS, -UD-Q4_K_XL, -UD-Q5_K_XL, -UD-Q6_K_XL — Basalt",
+      "reason": {
+        "code": "recommender.excluded.qwen38Variants",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.basalt.packsQwen38",
+        "params": {}
+      }
+    },
+    {
+      "what": "DeepSeek-V4.1-Flash-1017-NVFP4 — Basalt",
+      "reason": {
+        "code": "recommender.excluded.deepseekFlash",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.basalt.at",
+        "params": {
+          "ref": "docs/models/deepseek41.md §Pack («meant for machines whose RAM holds most of its experts (about 320 GB or more)»)"
+        }
+      }
+    },
+    {
+      "what": "DeepSeek STQ, Hy4-flash Hybrid, EXL3 — Basalt",
+      "reason": {
+        "code": "recommender.excluded.basaltCommunity",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.basalt.at",
+        "params": {
+          "ref": "docs/models/deepseek41.md §Community STQ packs + docs/models/hy4-flash.md §Community hybrid packs"
+        }
+      }
+    },
+    {
+      "what": "ling-3.2-air, qwen4-35b-a3b, OrcaRouter Uncensored — Strata",
+      "reason": {
+        "code": "recommender.excluded.strataUndocumented",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strata.orcaRouter",
+        "params": {}
+      }
+    },
+    {
+      "what": "Qwen4-35B-A3B (GGUF) — llama.cpp",
+      "reason": {
+        "code": "recommender.excluded.splitGguf",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.hf.apiOn",
+        "params": {
+          "date": "2026-12-22",
+          "repo": "unsloth/Qwen4-35B-A3B-GGUF"
+        }
+      }
+    }
+  ]
+}

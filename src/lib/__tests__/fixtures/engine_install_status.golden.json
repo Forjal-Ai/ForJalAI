@@ -1,0 +1,22 @@
+[
+  {
+    "inProgress": true,
+    "engineId": "basalt",
+    "version": "0.7.2",
+    "startedAtMs": 1700000000000,
+    "progress": {
+      "phase": "downloading",
+      "receivedBytes": 47185920,
+      "totalBytes": 79691776,
+      "packagesCollected": null,
+      "packagesTotal": null
+    }
+  },
+  {
+    "inProgress": false,
+    "engineId": null,
+    "version": null,
+    "startedAtMs": null,
+    "progress": null
+  }
+]

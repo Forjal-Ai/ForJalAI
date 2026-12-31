@@ -1,0 +1,385 @@
+/* Los archivos adjuntos que lee ForJalAI (T13): su ficha y la ventana con lo leído. */
+
+.law-file {
+  position: relative;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.law-file > .law-attach__remove {
+  flex-shrink: 0;
+  margin-right: 5px;
+}
+.law-file__open {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  min-height: 28px;
+  padding: 0 var(--law-space-2);
+  color: inherit;
+  font: inherit;
+  transition: background-color var(--law-duration-fast) var(--law-ease);
+}
+.law-file__open:hover {
+  background: var(--law-surface-hover);
+}
+/* El anillo del foco, por dentro: la ficha recorta lo que se sale. */
+.law-file__open:focus-visible {
+  outline-offset: -2px;
+}
+.law-file__icon,
+.law-file__warning {
+  flex-shrink: 0;
+  color: var(--law-text-muted);
+}
+.law-file__warning {
+  color: var(--law-warning-text);
+}
+.law-attach__sent .law-file {
+  border-color: var(--law-control-border);
+  background: var(--law-bg);
+}
+
+/* Leyéndose. */
+.law-file--reading {
+  gap: 6px;
+  padding-left: var(--law-space-2);
+}
+.law-file--reading .law-attach__size {
+  font-variant-numeric: tabular-nums;
+}
+.law-file__bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+}
+.law-file__bar > span {
+  display: block;
+  height: 100%;
+  background: var(--law-neon-line);
+  transform-origin: left;
+  transition: transform var(--law-duration-base) linear;
+}
+
+/* En la lista de modelos, los que ven. */
+.law-picker__sees {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0 var(--law-space-2) 0 6px;
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-pill);
+  color: var(--law-text);
+  font-size: var(--law-text-xs);
+  white-space: nowrap;
+}
+
+/* El aviso de una descarga, con su barra abajo. */
+.law-chat__notice--download {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Las imágenes, en pequeño. */
+.law-shots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--law-space-2);
+}
+.law-shot {
+  position: relative;
+  display: inline-flex;
+  max-width: 100%;
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background: var(--law-bg);
+  overflow: hidden;
+}
+.law-shot__open {
+  display: block;
+  padding: 0;
+  cursor: zoom-in;
+}
+.law-shot__open:focus-visible {
+  outline-offset: -3px;
+}
+.law-shot img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 20rem;
+  object-fit: contain;
+}
+.law-attach__list .law-shot img {
+  width: auto;
+  min-width: 3rem;
+  max-width: 10rem;
+  height: 4.75rem;
+  object-fit: cover;
+  object-position: top left;
+}
+.law-shot__gone {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--law-space-2) var(--law-space-3);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-shot > .law-attach__remove {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  width: 24px;
+  height: 24px;
+  border: 1px solid var(--law-on-scrim-border);
+  background: var(--law-scrim-strong);
+  color: var(--law-on-scrim);
+}
+.law-shot > .law-attach__remove:hover:not(:disabled) {
+  background: var(--law-danger-button);
+  color: var(--law-on-danger);
+}
+
+/* Y enteras, sobre todo lo demás. */
+.law-look {
+  width: 100vw;
+  max-width: none;
+  height: 100vh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--law-scrim-strong);
+  color: var(--law-on-scrim);
+}
+.law-look[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  animation: law-fade var(--law-duration-fast) var(--law-ease-out);
+}
+.law-look::backdrop {
+  background: transparent;
+}
+.law-look__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-3);
+  padding: 14px 18px;
+  font-size: var(--law-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.law-look__bar h2 {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--law-text-md);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.law-look__bar button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border: 1px solid var(--law-on-scrim-border);
+  border-radius: 50%;
+  color: inherit;
+}
+.law-look__bar button:hover {
+  background: var(--law-on-scrim-hover);
+}
+.law-look__picture {
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  padding: 0 var(--law-space-5) var(--law-space-5);
+  cursor: zoom-out;
+}
+.law-look__picture img {
+  max-width: 100%;
+  max-height: 100%;
+  min-height: 0;
+  border-radius: 6px;
+  box-shadow: var(--law-shadow-lg);
+}
+
+/* Lo que se ha leído. */
+.law-file-view {
+  width: min(60rem, calc(100vw - 3rem));
+  max-width: none;
+  height: min(46rem, calc(100vh - 3rem));
+  max-height: none;
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-lg);
+  background: var(--law-surface);
+  color: var(--law-text);
+  box-shadow: var(--law-shadow-lg);
+  overflow: hidden;
+}
+.law-file-view[open] {
+  animation: law-pop var(--law-duration-base) var(--law-ease-out);
+}
+.law-file-view::backdrop {
+  background: var(--law-scrim);
+}
+.law-file-view__panel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.law-file-view__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--law-space-3);
+  padding: var(--law-space-4) var(--law-space-4) var(--law-space-3) var(--law-space-5);
+}
+.law-file-view__header > div {
+  min-width: 0;
+}
+.law-file-view__header h2 {
+  margin: 0;
+  font-size: var(--law-text-lg);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.law-file-view__header p {
+  margin: 2px 0 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-file-view__warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  padding: 0 var(--law-space-5) var(--law-space-3);
+  color: var(--law-warning-text);
+  font-size: var(--law-text-sm);
+  list-style: none;
+}
+.law-file-view__warnings li {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+}
+.law-file-view__warnings svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+.law-file-view__documents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-height: 6.5rem;
+  overflow-y: auto;
+  padding: 2px var(--law-space-5) var(--law-space-3);
+}
+.law-file-view__documents button {
+  max-width: 100%;
+  min-height: 28px;
+  padding: 2px var(--law-space-3);
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-pill);
+  color: var(--law-text);
+  font-size: var(--law-text-sm);
+  overflow-wrap: anywhere;
+}
+.law-file-view__documents button:hover {
+  background: var(--law-surface-hover);
+}
+.law-file-view__documents button[aria-pressed="true"] {
+  border-color: var(--law-primary-text);
+  background: var(--law-primary-soft);
+  color: var(--law-primary-text);
+}
+.law-file-view__body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--law-space-4) var(--law-space-5) var(--law-space-5);
+  border-top: 1px solid var(--law-border);
+  background: var(--law-bg);
+}
+.law-file-view__body:focus-visible {
+  outline-offset: -2px;
+}
+.law-file-view__body h3 {
+  margin: 0 0 var(--law-space-2);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  font-weight: 600;
+}
+.law-file-view__body section + section {
+  margin-top: var(--law-space-5);
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+}
+.law-file-view__page {
+  /* De un documento largo solo se pinta lo que se ve. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 30rem;
+}
+.law-file-view__page pre {
+  margin: 0;
+  font-family: inherit;
+  font-size: var(--law-text-sm);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  user-select: text;
+}
+.law-file-view__note {
+  margin: 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-file-view__table > div {
+  width: fit-content;
+  max-width: 100%;
+  max-height: 60vh;
+  overflow: auto;
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-sm);
+}
+.law-file-view__table table {
+  border-collapse: collapse;
+  font-size: var(--law-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.law-file-view__table th,
+.law-file-view__table td {
+  max-width: 26rem;
+  padding: 5px var(--law-space-3);
+  border-bottom: 1px solid var(--law-border);
+  overflow: hidden;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.law-file-view__table th {
+  position: sticky;
+  top: 0;
+  background: var(--law-surface-raised);
+  font-weight: 600;
+}
+.law-file-view__table .law-file-view__number {
+  text-align: right;
+}
+.law-file-view__table tbody tr:last-child td {
+  border-bottom: 0;
+}
+.law-file-view__table + .law-file-view__note,
+.law-file-view__table > .law-file-view__note {
+  margin-top: var(--law-space-2);
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "places": [
+    {
+      "path": "C:\\ficticio\\Strata\\install",
+      "source": "app",
+      "configCount": 1
+    }
+  ],
+  "runConfigs": [
+    {
+      "tag": "qwen-3.8-flash-next-q2_0",
+      "path": "C:\\ficticio\\Strata\\install\\strata-qwen-3.8-flash-next-q2_0.json",
+      "placeSource": "app",
+      "modelName": "Qwen3.8-Flash-Next-Q2_0",
+      "arch": "qwen35",
+      "port": 8090,
+      "gpu": [
+        0,
+        1
+      ]
+    }
+  ],
+  "mainInstall": {
+    "path": "C:\\ficticio\\Strata\\install",
+    "source": "app",
+    "configCount": 1
+  },
+  "dataFolder": {
+    "path": "C:\\ficticio\\Strata-data",
+    "source": "default"
+  },
+  "warnings": [],
+  "scannedAtMs": 1700000000000
+}

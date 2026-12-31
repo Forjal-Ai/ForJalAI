@@ -1,0 +1,586 @@
+/* Programar (T8, fase 2) — usa exclusivamente tokens de styles/tokens.css. Lo que
+   comparte con el Chat está en workspace.css. */
+
+/* ═══════════════ Barra del proyecto ═══════════════ */
+
+.law-chat__sidebar.law-coding__sidebar {
+  /* El menú de proyectos es más ancho que la barra: se abre por encima. */
+  position: relative;
+  z-index: 6;
+  gap: 0;
+  overflow: visible;
+  padding: 0;
+}
+.law-coding__head {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-1);
+  min-height: 56px;
+  padding: 0 var(--law-space-2) 0 var(--law-space-3);
+}
+.law-coding__sidebar .law-tabs {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.law-coding__sidebar .law-tabs__list {
+  padding: 0 var(--law-space-3);
+}
+.law-coding__sidebar .law-tabs__panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+}
+/* Las conversaciones, la misma lista que en el Chat. */
+.law-chat__list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  min-height: 0;
+  overflow-y: auto;
+  padding: 0 var(--law-space-3) var(--law-space-3);
+}
+.law-chat__list .law-chat__sidebar-top {
+  padding-top: var(--law-space-3);
+}
+
+/* ═══════════════ Qué proyecto ═══════════════ */
+
+.law-projects {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+.law-projects__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  max-width: 100%;
+  min-height: 36px;
+  padding: 0 var(--law-space-2);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  color: var(--law-text);
+  font-weight: 600;
+}
+.law-projects__toggle:hover,
+.law-projects__toggle[aria-expanded="true"] {
+  background: var(--law-surface-hover);
+}
+.law-projects__toggle > svg {
+  flex: none;
+}
+.law-projects__current {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.law-projects__panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: 20rem;
+  max-height: calc(100vh - 7rem);
+  overflow-y: auto;
+  padding: var(--law-space-1);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+  box-shadow: var(--law-shadow-lg);
+}
+.law-projects__panel[hidden] {
+  display: none;
+}
+.law-projects__title,
+.law-projects__note {
+  padding: var(--law-space-1) var(--law-space-2);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-projects__title {
+  font-weight: 600;
+}
+.law-projects__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+/* Abrirlo es toda la fila; la «×» lo quita de la lista. */
+.law-projects__row {
+  display: flex;
+  align-items: center;
+  border-radius: var(--law-radius-sm);
+}
+.law-projects__row:hover {
+  background: var(--law-surface-hover);
+}
+.law-projects__row > .law-projects__item {
+  flex: 1;
+  min-width: 0;
+}
+.law-projects__unlist {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  margin-right: var(--law-space-1);
+  border-radius: var(--law-radius-sm);
+  color: var(--law-text-muted);
+}
+.law-projects__unlist:hover:not(:disabled) {
+  background: var(--law-surface-raised);
+  color: var(--law-text);
+}
+.law-projects__panel > :is(.law-projects__row, .law-projects__note) + .law-projects__actions {
+  margin-top: var(--law-space-1);
+  padding-top: var(--law-space-1);
+  border-top: 1px solid var(--law-border);
+}
+.law-projects__item {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--law-space-2);
+  min-height: 36px;
+  padding: var(--law-space-1) var(--law-space-2);
+  border-radius: var(--law-radius-sm);
+  color: var(--law-text);
+  text-align: left;
+}
+.law-projects__item:hover:not(:disabled) {
+  background: var(--law-surface-hover);
+}
+.law-projects__item:disabled {
+  opacity: 0.55;
+}
+.law-projects__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.law-projects__path {
+  grid-column: 2;
+  overflow: hidden;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ═══════════════ Árbol de archivos ═══════════════ */
+
+.law-tree {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+.law-tree__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--law-space-2);
+}
+.law-tree__level {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.law-tree__level .law-tree__level,
+.law-tree__level .law-tree__note {
+  margin-left: 13px;
+  padding-left: var(--law-space-2);
+  border-left: 1px solid var(--law-border);
+}
+.law-tree__row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 28px;
+  padding: 0 var(--law-space-2) 0 var(--law-space-1);
+  border-radius: var(--law-radius-sm);
+  color: var(--law-text);
+  font-size: var(--law-text-sm);
+  text-align: left;
+}
+button.law-tree__row:hover:not(:disabled) {
+  background: var(--law-surface-hover);
+}
+.law-tree__row > svg {
+  flex: none;
+  color: var(--law-text-muted);
+}
+/* A la altura de los nombres de las carpetas, que llevan flecha. */
+.law-tree__row--file {
+  padding-left: 24px;
+}
+.law-tree__row--locked .law-tree__name {
+  color: var(--law-text-muted);
+}
+.law-tree__arrow {
+  transition: transform var(--law-duration-fast) var(--law-ease);
+}
+[aria-expanded="true"] > .law-tree__arrow {
+  transform: rotate(90deg);
+}
+.law-tree__name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.law-tree__lock,
+.law-tree__shown {
+  display: inline-flex;
+  flex: none;
+  color: var(--law-text-muted);
+}
+/* Lo ha leído el modelo: azul, porque es un hecho y no algo que pase ahora. */
+.law-tree__read {
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: var(--law-radius-pill);
+  background: var(--law-primary-text);
+}
+/* Propone cambiarlo: azul, porque espera al usuario. Aplicado: verde. */
+.law-tree__change {
+  display: inline-flex;
+  flex: none;
+  color: var(--law-primary-text);
+}
+.law-tree__change--applied {
+  color: var(--law-success-text);
+}
+.law-tree__show {
+  flex: none;
+  margin-left: auto;
+  padding: 2px var(--law-space-2);
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-sm);
+  color: var(--law-text);
+  font-size: var(--law-text-xs);
+}
+.law-tree__show:hover {
+  background: var(--law-surface-hover);
+}
+.law-tree__note {
+  padding: var(--law-space-1) var(--law-space-2);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-tree__note--error {
+  color: var(--law-danger-text);
+}
+.law-tree__foot {
+  padding: var(--law-space-2) var(--law-space-3);
+  border-top: 1px solid var(--law-border);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-tree__foot-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--law-space-2);
+}
+.law-tree__hint {
+  margin-bottom: var(--law-space-2);
+}
+.law-tree__link {
+  color: var(--law-primary-text);
+  font-size: var(--law-text-sm);
+}
+.law-tree__link:hover {
+  text-decoration: underline;
+}
+.law-tree__refresh {
+  margin-left: auto;
+}
+
+/* ═══════════════ Pasos de una respuesta ═══════════════ */
+
+.law-steps {
+  margin-bottom: var(--law-space-3);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-steps > summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  border-radius: var(--law-radius-sm);
+  cursor: pointer;
+  list-style: none;
+}
+.law-steps > summary::-webkit-details-marker {
+  display: none;
+}
+.law-steps > summary::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  margin: 0 3px 1px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+  transition: transform var(--law-duration-fast) var(--law-ease);
+}
+.law-steps[open] > summary::before {
+  transform: rotate(45deg);
+}
+.law-steps > summary:hover {
+  color: var(--law-text);
+}
+.law-steps__list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+details.law-steps > .law-steps__list {
+  margin-top: var(--law-space-2);
+  padding-left: var(--law-space-3);
+  border-left: 2px solid var(--law-border);
+}
+.law-steps__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  min-height: 24px;
+}
+.law-steps__item > svg {
+  flex: none;
+  margin-top: 3px;
+}
+.law-steps__item--running,
+.law-steps__item--waiting {
+  color: var(--law-neon-text);
+}
+/* El usuario dijo que no: se ve sin tener que leer la respuesta. */
+.law-steps__item--denied > svg {
+  color: var(--law-warning-text);
+}
+.law-steps__text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.law-steps__problem {
+  color: var(--law-warning-text);
+}
+.law-steps__tag {
+  flex: none;
+  padding: 0 6px;
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-pill);
+  font-size: var(--law-text-xs);
+}
+.law-steps__spin {
+  animation: law-steps-spin 1s steps(12) infinite;
+}
+@keyframes law-steps-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ═══════════════ Elegir un proyecto ═══════════════ */
+
+.law-coding__choose {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--law-space-4);
+  min-height: 0;
+  overflow-y: auto;
+  padding: var(--law-space-6) var(--law-space-4);
+}
+.law-coding__choose::before,
+.law-coding__choose::after {
+  content: "";
+  flex: 1;
+}
+.law-coding__lead {
+  max-width: 34rem;
+  color: var(--law-text-muted);
+  text-align: center;
+}
+.law-coding__open {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--law-space-3);
+}
+/* Un proyecto nuevo: su nombre, y dónde quedará (T10, fase 1). */
+.law-coding__new {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  width: min(26rem, 100%);
+  text-align: left;
+}
+.law-coding__new > label {
+  color: var(--law-text);
+  font-size: var(--law-text-sm);
+  font-weight: 600;
+}
+.law-coding__new > div {
+  display: flex;
+  gap: var(--law-space-2);
+}
+.law-coding__new input {
+  flex: 1;
+  min-width: 0;
+  min-height: 36px;
+  padding: 0 var(--law-space-3);
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+  color: var(--law-text);
+  font-size: 0.875rem;
+}
+.law-coding__new > p {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-projects__actions .law-coding__new {
+  padding: var(--law-space-2);
+}
+/* Dónde se va a crear: la ruta, por el final si no cabe. */
+.law-coding__new > .law-coding__place {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-1) var(--law-space-2);
+}
+.law-coding__place > p {
+  display: grid;
+  flex: 1 1 100%;
+  min-width: 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-coding__place code {
+  overflow: hidden;
+  color: var(--law-text);
+  direction: rtl;
+  font-family: var(--law-font-mono);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Lo que puede hacer sin preguntar (T10, fase 1). El interruptor, con su título. */
+.law-powers__row {
+  align-items: start;
+}
+.law-powers__text {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-powers__with {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  font-weight: 600;
+}
+.law-powers__language {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--law-space-2);
+  min-height: 34px;
+  font-size: var(--law-text-sm);
+}
+.law-powers__state,
+.law-powers__ready {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-powers__ready {
+  color: var(--law-success-text);
+}
+.law-powers__problem {
+  color: var(--law-danger-text);
+  font-size: var(--law-text-sm);
+}
+
+/* Los paquetes del proyecto: en los permisos, y junto a su cambio. */
+.law-packages {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--law-space-2) var(--law-space-3);
+  padding: var(--law-space-2) var(--law-space-3);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface);
+}
+.law-skills-menu__foot .law-packages {
+  margin-top: var(--law-space-3);
+}
+.law-packages__icon {
+  color: var(--law-text-muted);
+}
+.law-packages__text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+.law-packages__title {
+  font-size: var(--law-text-sm);
+  font-weight: 600;
+}
+.law-packages__names {
+  overflow: hidden;
+  color: var(--law-text);
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* La orden que ha escrito el modelo, dentro de su paso. */
+.law-run__command {
+  display: inline-block;
+  overflow: hidden;
+  max-width: min(100%, 32rem);
+  color: var(--law-text);
+  font-family: var(--law-font-mono);
+  text-overflow: ellipsis;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.law-coding__status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  color: var(--law-neon-text);
+}
+.law-coding__status--side {
+  padding: 0 var(--law-space-3) var(--law-space-2);
+  font-size: var(--law-text-sm);
+}
+.law-coding__recent {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: min(30rem, 100%);
+  margin-top: var(--law-space-3);
+  padding: var(--law-space-2);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-lg);
+  background: var(--law-surface);
+}

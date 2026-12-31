@@ -1,0 +1,174 @@
+/* Ajustes (T3b): Apariencia y «Acerca de». Solo tokens. */
+
+.law-settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-4);
+}
+
+.law-settings__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--law-space-4);
+  flex-wrap: wrap;
+}
+
+.law-settings__row + .law-settings__row {
+  margin-top: var(--law-space-4);
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+}
+
+.law-settings__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--law-space-2);
+}
+
+/* El fallo de un botón, en su propia línea. */
+.law-settings__problem {
+  flex: 1 0 100%;
+  margin: 0;
+}
+
+/* El texto cede el sitio al control: una frase larga no lo baja de línea. */
+.law-settings__label {
+  display: flex;
+  flex: 1 1 16rem;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.law-settings__name {
+  font-weight: 600;
+}
+
+.law-settings__hint,
+.law-settings__version {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+
+.law-settings__about {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-4);
+}
+
+.law-settings__about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.law-settings__wordmark {
+  font-family: var(--law-font-display);
+  font-size: var(--law-text-xl);
+  line-height: 1.2;
+}
+
+.law-settings__rows {
+  margin-top: var(--law-space-4);
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+}
+
+/* El interruptor de las versiones nuevas va con su fila. */
+.law-settings__rows > .law-toggle {
+  margin-top: var(--law-space-3);
+}
+.law-settings__rows > .law-toggle + .law-settings__row {
+  margin-top: var(--law-space-4);
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+}
+
+/* Licencias de terceros */
+.law-licenses {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  margin-top: var(--law-space-4);
+}
+
+.law-licenses__search {
+  min-height: 36px;
+  padding: 0 var(--law-space-3);
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-md);
+  background: var(--law-bg);
+  color: var(--law-text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+
+.law-licenses__search:focus-visible,
+.law-licenses__toggle:focus-visible {
+  outline: 2px solid var(--law-focus);
+  outline-offset: -2px;
+}
+
+.law-licenses__list {
+  max-height: 24rem;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-sm);
+  list-style: none;
+}
+
+.law-licenses__list > li + li {
+  border-top: 1px solid var(--law-border);
+}
+
+.law-licenses__toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  width: 100%;
+  padding: 10px var(--law-space-3);
+  border: none;
+  background: transparent;
+  color: var(--law-text);
+  font: inherit;
+  font-size: 0.875rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.law-licenses__toggle:hover {
+  background: var(--law-surface-hover);
+}
+
+.law-licenses__id {
+  margin-left: auto;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+  text-align: right;
+}
+
+.law-licenses__detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  padding: 0 var(--law-space-3) var(--law-space-3);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+
+.law-licenses__address {
+  overflow-wrap: anywhere;
+}
+
+.law-licenses__text {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: var(--law-text-xs);
+}

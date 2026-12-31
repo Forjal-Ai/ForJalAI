@@ -1,0 +1,397 @@
+/* AppShell: menú lateral, cabecera contextual y área de contenido. */
+
+.law-shell {
+  display: grid;
+  grid-template-columns: var(--law-sidebar-width) minmax(0, 1fr);
+  height: 100%;
+  transition: grid-template-columns var(--law-duration-base) var(--law-ease);
+}
+.law-shell--collapsed {
+  grid-template-columns: var(--law-sidebar-collapsed-width) minmax(0, 1fr);
+}
+
+/* En ventanas estrechas, `AppShell.tsx` lo pliega a iconos por su cuenta. */
+
+/* ─────────────── Menú lateral ─────────────── */
+.law-sidebar {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--law-border);
+  /* Un resplandor quieto detrás del logo. */
+  background: radial-gradient(240px 180px at 0 0, var(--law-halo-wide), transparent) var(--law-surface);
+  min-width: 0;
+  /* Ítem de grid: igual que .law-shell__main, evita que la fila implícita
+     crezca por el min-height:auto del contenido. */
+  min-height: 0;
+  /* Al plegarse, los textos no asoman sobre la página. */
+  overflow: hidden;
+}
+
+.law-sidebar__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-3);
+  padding: 0 var(--law-space-4);
+  height: var(--law-header-height);
+  min-width: 0;
+}
+.law-shell--collapsed .law-sidebar__brand {
+  justify-content: center;
+  padding: 0;
+}
+.law-shell--collapsed .law-sidebar__brand-text {
+  display: none;
+}
+/* T3b: el nombre junto al logo (menú desplegado). */
+.law-sidebar__brand-text {
+  min-width: 0;
+  font-family: var(--law-font-display);
+  font-size: 1.25rem;
+  line-height: 1;
+  /* El letrero se enciende al abrir la app. */
+  text-shadow: var(--law-neon-glow);
+  animation: law-ignite 700ms 150ms backwards;
+}
+
+.law-sidebar__nav {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  padding: var(--law-space-2);
+}
+/* T3: plegado, las burbujas de ayuda (ocultas, más anchas que la columna)
+   desbordaban en horizontal y el `overflow-y: auto` mostraba una barra de
+   desplazamiento abajo. Solo se corta el eje horizontal. */
+.law-shell--collapsed .law-sidebar__nav {
+  overflow-x: hidden;
+}
+.law-sidebar__nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+/* T6: Ajustes, al pie del menú. Con poco alto, va tras el resto (la lista
+   entera se desplaza). */
+.law-sidebar__nav .law-sidebar__foot {
+  margin-top: auto;
+  padding-top: var(--law-space-2);
+}
+.law-nav-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-3);
+  width: 100%;
+  min-height: 38px;
+  padding: 0 var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  color: var(--law-text-muted);
+  font-weight: 600;
+  font-size: 0.875rem;
+  min-width: 0;
+  transition:
+    background-color var(--law-duration-fast) var(--law-ease),
+    color var(--law-duration-fast) var(--law-ease);
+}
+.law-nav-item:hover {
+  background-color: var(--law-surface-hover);
+  color: var(--law-text);
+}
+.law-nav-item--active,
+.law-nav-item--active:hover {
+  background: linear-gradient(90deg, var(--law-primary-soft), transparent 140%);
+  color: var(--law-text);
+}
+/* Marca de la sección abierta: un tubo de neón que se enciende al entrar. No
+   depende solo del color del fondo. */
+.law-nav-item--active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 20px;
+  border-radius: var(--law-radius-pill);
+  background-color: var(--law-neon);
+  box-shadow: var(--law-neon-glow);
+  animation: law-ignite 420ms;
+}
+.law-nav-item--active .law-nav-item__icon {
+  color: var(--law-neon-text);
+}
+.law-nav-item__icon {
+  flex-shrink: 0;
+  transition: transform var(--law-duration-base) var(--law-ease-out);
+}
+.law-nav-item:hover .law-nav-item__icon {
+  transform: scale(1.12);
+}
+.law-nav-item__label {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Plegado, la burbuja ocupa toda la fila: el botón, también. */
+.law-shell--collapsed .law-sidebar__nav .law-tooltip {
+  display: flex;
+}
+.law-shell--collapsed .law-nav-item {
+  justify-content: center;
+}
+.law-shell--collapsed .law-nav-item__label {
+  display: none;
+}
+
+.law-sidebar__footer {
+  border-top: 1px solid var(--law-border);
+  padding: var(--law-space-2);
+}
+.law-sidebar__collapse {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-3);
+  width: 100%;
+  min-height: 36px;
+  padding: 0 var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+  transition: background-color var(--law-duration-fast) var(--law-ease);
+}
+.law-shell--collapsed .law-sidebar__collapse {
+  justify-content: center;
+}
+.law-sidebar__collapse:hover {
+  background-color: var(--law-surface-hover);
+  color: var(--law-text);
+}
+
+/* ─────────────── Columna principal ─────────────── */
+.law-shell__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  /* El ítem de grid tiene min-height:auto, que resuelve al tamaño mínimo
+     de su contenido: sin esto, la fila implícita del grid crece más que la
+     ventana y recorta el pie del contenido (body tiene overflow:hidden). */
+  min-height: 0;
+  height: 100%;
+}
+
+/* Cabecera y contenido comparten margen: el título y lo de debajo quedan en
+   la misma línea, y en ventanas anchas la página se centra. */
+.law-header,
+.law-content {
+  --law-page-inset: max(var(--law-page-margin), calc((100% - var(--law-page-width)) / 2));
+}
+@media (max-width: 900px) {
+  .law-header,
+  .law-content {
+    --law-page-margin: 20px;
+  }
+}
+
+.law-header {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--law-space-4);
+  flex-shrink: 0;
+  height: var(--law-header-height);
+  /* 10 px más a la derecha: el sitio de la barra de desplazamiento. */
+  padding: 0 calc(var(--law-page-inset) + 10px) 0 var(--law-page-inset);
+  background: radial-gradient(520px 100% at 22% 0, var(--law-halo-wide), transparent) var(--law-bg);
+}
+/* El icono de la sección, encendido, y su línea. */
+.law-header__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border: 1px solid color-mix(in srgb, var(--law-neon) 35%, transparent);
+  border-radius: var(--law-radius-md);
+  background: var(--law-neon-soft);
+  color: var(--law-neon-text);
+  animation: law-ignite 420ms;
+}
+.law-header__line {
+  position: absolute;
+  bottom: 4px;
+  left: var(--law-page-inset);
+  width: 180px;
+  height: 2px;
+  border-radius: var(--law-radius-pill);
+  background: linear-gradient(90deg, var(--law-neon), var(--law-primary) 45%, transparent);
+  transform-origin: left;
+  animation: law-draw 520ms var(--law-ease-out);
+}
+/* Lo que se desplaza se desvanece al llegar a la cabecera (sin raya). */
+.law-header:not(.law-header--focus)::after {
+  content: "";
+  position: absolute;
+  inset: 100% 10px auto 0;
+  height: var(--law-space-3);
+  background: linear-gradient(var(--law-bg), transparent);
+  pointer-events: none;
+}
+.law-header__title {
+  flex: 1;
+  min-width: 0;
+  font-size: var(--law-text-xl);
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.law-header__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  flex-shrink: 0;
+}
+
+/* Segmentado Sencillo / Avanzado */
+.law-segmented {
+  display: inline-flex;
+  padding: 2px;
+  gap: 2px;
+  background-color: var(--law-surface-raised);
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-pill);
+}
+/* Opciones con icono (tema): icono y texto alineados. */
+.law-segmented__option {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 var(--law-space-3);
+  border-radius: var(--law-radius-pill);
+  font-size: var(--law-text-xs);
+  font-weight: 600;
+  color: var(--law-text-muted);
+  transition:
+    background-color var(--law-duration-fast) var(--law-ease),
+    color var(--law-duration-fast) var(--law-ease);
+}
+.law-segmented__option[aria-pressed="true"] {
+  background-color: var(--law-text);
+  color: var(--law-bg);
+}
+.law-segmented__option:not([aria-pressed="true"]):hover {
+  background-color: var(--law-surface-hover);
+  color: var(--law-text);
+}
+/* Solo iconos (cabecera): botones cuadrados. */
+.law-segmented--icons .law-segmented__option {
+  width: 28px;
+  padding: 0;
+  justify-content: center;
+}
+
+@media (max-width: 900px) {
+  .law-segmented__option {
+    padding: 0 var(--law-space-2);
+  }
+}
+
+/* Área de contenido: único scroll vertical. */
+.law-content {
+  flex: 1;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  padding: var(--law-space-1) var(--law-page-inset) var(--law-space-8);
+  min-width: 0;
+}
+
+/* T3: página a alto completo con su propio desplazamiento (chat). */
+.law-content--fill {
+  padding: 0;
+  overflow: hidden;
+  scrollbar-gutter: auto;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* T3 · modo enfoque: el título queda solo para lectores de pantalla. */
+.law-header__title--hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* T3b · enfoque: la cabecera de la app no ocupa sitio (la página trae su
+   cabecera única); el título sigue en el documento para lectores de pantalla. */
+.law-header--focus {
+  height: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+}
+
+/* Pregunta única con las animaciones del sistema apagadas. */
+/* Arriba: abajo a la derecha está «Enviar». */
+/* Los avisos de la esquina, de uno en uno: al quitarlo sale el siguiente. */
+.law-offers {
+  position: fixed;
+  top: calc(var(--law-header-height) + var(--law-space-2));
+  right: var(--law-space-5);
+  z-index: 20;
+  width: min(340px, calc(100vw - 2 * var(--law-space-5)));
+}
+.law-offers > :not(:first-child) {
+  display: none;
+}
+.law-offer {
+  padding: var(--law-space-4);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-lg);
+  background: linear-gradient(var(--law-neon-soft), transparent) var(--law-surface-raised);
+  box-shadow: var(--law-shadow-lg);
+  font-size: 0.875rem;
+}
+.law-offer p {
+  margin-top: var(--law-space-1);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-offer .law-offer__detail {
+  overflow-wrap: anywhere;
+  color: var(--law-text);
+}
+.law-offer__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-2);
+  margin-top: var(--law-space-3);
+}
+/* Algo espera ahí al usuario (T9, fase 2c): un punto junto al icono, y su nombre lo dice.
+   Quieto: no gasta nada. */
+.law-nav-item--alert::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 28px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--law-neon);
+  box-shadow: var(--law-neon-glow);
+}
+.law-nav-item--alert {
+  color: var(--law-neon-text);
+}
+.law-shell--collapsed .law-nav-item--alert::after {
+  right: 9px;
+  left: auto;
+}

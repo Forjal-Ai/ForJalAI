@@ -1,0 +1,1027 @@
+{
+  "results": [
+    {
+      "a": {
+        "args": [
+          "--model",
+          "D:\\modelos\\m.gguf"
+        ],
+        "cache": "cold",
+        "contextTokens": 32768,
+        "freeRamBytes": 9000000000,
+        "freeVramBytes": 11500000000,
+        "rewrites": [
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 10000.0,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9803.922,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9615.385,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9900.99,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9708.738,
+            "writtenTokens": 200
+          }
+        ],
+        "rounds": [
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 10000.0,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9803.922,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9615.385,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9900.99,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9708.738,
+            "writtenTokens": 200
+          }
+        ],
+        "tuning": {
+          "gpuLayers": 1,
+          "moeStore": "allRam"
+        }
+      },
+      "b": {
+        "args": [
+          "--model",
+          "D:\\modelos\\m.gguf"
+        ],
+        "cache": "cold",
+        "contextTokens": 32768,
+        "freeRamBytes": 9000000000,
+        "freeVramBytes": 11500000000,
+        "rewrites": [
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 1333.333,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 1324.503,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 1315.789,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 1328.904,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 1320.132,
+            "writtenTokens": 200
+          }
+        ],
+        "rounds": [
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 3636.364,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 3610.108,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 3584.229,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 3623.188,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 3597.122,
+            "writtenTokens": 200
+          }
+        ],
+        "tuning": {}
+      },
+      "currentMethod": true,
+      "engine": {
+        "build": "b13368-0abc123",
+        "id": "llama-cpp",
+        "version": "1.2.0"
+      },
+      "figuresA": {
+        "read": {
+          "max": 300.0,
+          "median": 300.0,
+          "min": 300.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": {
+          "max": 20.8,
+          "median": 20.4,
+          "min": 20.0,
+          "variationPercent": 2.0
+        },
+        "write": {
+          "max": 20.8,
+          "median": 20.4,
+          "min": 20.0,
+          "variationPercent": 2.0
+        }
+      },
+      "figuresB": {
+        "read": {
+          "max": 900.0,
+          "median": 900.0,
+          "min": 900.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": {
+          "max": 152.0,
+          "median": 151.0,
+          "min": 150.0,
+          "variationPercent": 0.7
+        },
+        "write": {
+          "max": 55.8,
+          "median": 55.4,
+          "min": 55.0,
+          "variationPercent": 0.7
+        }
+      },
+      "finishedAtMs": 1798000000000,
+      "id": "test-1",
+      "method": 2,
+      "model": {
+        "architecture": "gpt-oss",
+        "file": "gpt-oss-20b-MXFP4.gguf",
+        "name": "Gpt Oss 20b",
+        "quantization": "MXFP4",
+        "sizeBytes": 12100000000
+      },
+      "profile": {
+        "id": "llama_mio",
+        "name": "gpt-oss con una capa"
+      },
+      "system": {
+        "cards": [
+          {
+            "driver": "999.99",
+            "memoryTotalBytes": 12884901888,
+            "name": "NVIDIA GeForce RTX 3060"
+          }
+        ],
+        "cpu": "Procesador de prueba",
+        "ramTotalBytes": 17000000000
+      },
+      "verdict": {
+        "by": "write",
+        "gainPercent": 171.6,
+        "slower": [],
+        "winner": "b"
+      }
+    },
+    {
+      "a": {
+        "args": [
+          "--model",
+          "D:\\modelos\\m.gguf"
+        ],
+        "cache": "cold",
+        "contextTokens": 32768,
+        "freeRamBytes": 9000000000,
+        "freeVramBytes": 11500000000,
+        "rewrites": [
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 10000.0,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9803.922,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9615.385,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9900.99,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9708.738,
+            "writtenTokens": 200
+          }
+        ],
+        "rounds": [
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 10000.0,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9803.922,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9615.385,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9900.99,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9708.738,
+            "writtenTokens": 200
+          }
+        ],
+        "tuning": {
+          "gpuLayers": 1,
+          "moeStore": "allRam"
+        }
+      },
+      "b": {
+        "args": [
+          "--model",
+          "D:\\modelos\\m.gguf"
+        ],
+        "cache": "cold",
+        "contextTokens": 32768,
+        "freeRamBytes": 9000000000,
+        "freeVramBytes": 11500000000,
+        "rounds": [
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9950.249,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9803.922,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9661.836,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9852.217,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9756.098,
+            "writtenTokens": 200
+          }
+        ],
+        "tuning": {}
+      },
+      "currentMethod": true,
+      "engine": {
+        "build": "b13368-0abc123",
+        "id": "llama-cpp",
+        "version": "1.2.0"
+      },
+      "figuresA": {
+        "read": {
+          "max": 300.0,
+          "median": 300.0,
+          "min": 300.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": {
+          "max": 20.8,
+          "median": 20.4,
+          "min": 20.0,
+          "variationPercent": 2.0
+        },
+        "write": {
+          "max": 20.8,
+          "median": 20.4,
+          "min": 20.0,
+          "variationPercent": 2.0
+        }
+      },
+      "figuresB": {
+        "read": {
+          "max": 300.0,
+          "median": 300.0,
+          "min": 300.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": null,
+        "write": {
+          "max": 20.7,
+          "median": 20.4,
+          "min": 20.1,
+          "variationPercent": 1.5
+        }
+      },
+      "finishedAtMs": 1798000000000,
+      "id": "test-2",
+      "method": 2,
+      "model": {
+        "architecture": "gpt-oss",
+        "file": "gpt-oss-20b-MXFP4.gguf",
+        "name": "Gpt Oss 20b",
+        "quantization": "MXFP4",
+        "sizeBytes": 12100000000
+      },
+      "profile": {
+        "id": "llama_mio",
+        "name": "gpt-oss con una capa"
+      },
+      "system": {
+        "cards": [
+          {
+            "driver": "999.99",
+            "memoryTotalBytes": 12884901888,
+            "name": "NVIDIA GeForce RTX 3060"
+          }
+        ],
+        "cpu": "Procesador de prueba",
+        "ramTotalBytes": 17000000000
+      },
+      "verdict": {
+        "by": null,
+        "gainPercent": null,
+        "slower": [],
+        "winner": null
+      }
+    },
+    {
+      "a": {
+        "args": [
+          "--model",
+          "D:\\modelos\\m.gguf"
+        ],
+        "cache": "warm",
+        "contextTokens": null,
+        "freeRamBytes": null,
+        "freeVramBytes": null,
+        "rounds": [
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 3636.364,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 3610.108,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 3584.229,
+            "writtenTokens": 200
+          }
+        ],
+        "tuning": {}
+      },
+      "b": null,
+      "currentMethod": true,
+      "engine": {
+        "build": null,
+        "id": "llama-cpp",
+        "version": null
+      },
+      "figuresA": {
+        "read": null,
+        "rewrite": null,
+        "write": {
+          "max": 55.8,
+          "median": 55.4,
+          "min": 55.0,
+          "variationPercent": 0.7
+        }
+      },
+      "figuresB": null,
+      "finishedAtMs": 1798000000000,
+      "id": "test-3",
+      "method": 2,
+      "model": {
+        "architecture": "gpt-oss",
+        "file": "gpt-oss-20b-MXFP4.gguf",
+        "name": "Gpt Oss 20b",
+        "quantization": "MXFP4",
+        "sizeBytes": 12100000000
+      },
+      "profile": {
+        "id": "llama_mio",
+        "name": "gpt-oss con una capa"
+      },
+      "system": {
+        "cards": [
+          {
+            "driver": "999.99",
+            "memoryTotalBytes": 12884901888,
+            "name": "NVIDIA GeForce RTX 3060"
+          }
+        ],
+        "cpu": "Procesador de prueba",
+        "ramTotalBytes": 17000000000
+      },
+      "verdict": null
+    },
+    {
+      "a": {
+        "args": [
+          "--model",
+          "D:\\modelos\\m.gguf"
+        ],
+        "cache": "cold",
+        "contextTokens": 32768,
+        "freeRamBytes": 9000000000,
+        "freeVramBytes": 11500000000,
+        "rounds": [
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 10000.0,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9803.922,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9615.385,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9900.99,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 4000.0,
+            "promptTokens": 1200,
+            "writtenMs": 9708.738,
+            "writtenTokens": 200
+          }
+        ],
+        "tuning": {}
+      },
+      "b": {
+        "args": [
+          "--model",
+          "D:\\modelos\\m.gguf"
+        ],
+        "cache": "cold",
+        "contextTokens": 32768,
+        "freeRamBytes": 9000000000,
+        "freeVramBytes": 11500000000,
+        "rounds": [
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 10526.316,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 10471.204,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 10416.667,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 10526.316,
+            "writtenTokens": 200
+          },
+          {
+            "cachedTokens": 0,
+            "promptMs": 1333.333,
+            "promptTokens": 1200,
+            "writtenMs": 10471.204,
+            "writtenTokens": 200
+          }
+        ],
+        "tuning": {}
+      },
+      "currentMethod": false,
+      "engine": {
+        "build": "b13368-0abc123",
+        "id": "llama-cpp",
+        "version": "1.2.0"
+      },
+      "figuresA": {
+        "read": {
+          "max": 300.0,
+          "median": 300.0,
+          "min": 300.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": null,
+        "write": {
+          "max": 20.8,
+          "median": 20.4,
+          "min": 20.0,
+          "variationPercent": 2.0
+        }
+      },
+      "figuresB": {
+        "read": {
+          "max": 900.0,
+          "median": 900.0,
+          "min": 900.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": null,
+        "write": {
+          "max": 19.2,
+          "median": 19.1,
+          "min": 19.0,
+          "variationPercent": 0.5
+        }
+      },
+      "finishedAtMs": 1798000000000,
+      "id": "test-4",
+      "method": 1,
+      "model": {
+        "architecture": "gpt-oss",
+        "file": "gpt-oss-20b-MXFP4.gguf",
+        "name": "Gpt Oss 20b",
+        "quantization": "MXFP4",
+        "sizeBytes": 12100000000
+      },
+      "profile": {
+        "id": "llama_mio",
+        "name": "gpt-oss con una capa"
+      },
+      "system": {
+        "cards": [
+          {
+            "driver": "999.99",
+            "memoryTotalBytes": 12884901888,
+            "name": "NVIDIA GeForce RTX 3060"
+          }
+        ],
+        "cpu": "Procesador de prueba",
+        "ramTotalBytes": 17000000000
+      },
+      "verdict": {
+        "by": "write",
+        "gainPercent": 6.8,
+        "slower": [
+          "read"
+        ],
+        "winner": "a"
+      }
+    }
+  ],
+  "status": {
+    "cancelled": {
+      "last": {
+        "finishedAtMs": 1798000000000,
+        "message": null,
+        "outcome": "cancelled",
+        "profileName": "Mi modelo",
+        "result": null,
+        "saved": false,
+        "tuneUp": null,
+        "tuning": false
+      },
+      "running": null
+    },
+    "completed": {
+      "last": {
+        "finishedAtMs": 1798000000000,
+        "message": null,
+        "outcome": "completed",
+        "profileName": "Mi modelo",
+        "result": {
+          "a": {
+            "args": [
+              "--model",
+              "D:\\modelos\\m.gguf"
+            ],
+            "cache": "cold",
+            "contextTokens": 32768,
+            "freeRamBytes": 9000000000,
+            "freeVramBytes": 11500000000,
+            "rewrites": [
+              {
+                "cachedTokens": 0,
+                "promptMs": 4000.0,
+                "promptTokens": 1200,
+                "writtenMs": 10000.0,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 4000.0,
+                "promptTokens": 1200,
+                "writtenMs": 9803.922,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 4000.0,
+                "promptTokens": 1200,
+                "writtenMs": 9615.385,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 4000.0,
+                "promptTokens": 1200,
+                "writtenMs": 9900.99,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 4000.0,
+                "promptTokens": 1200,
+                "writtenMs": 9708.738,
+                "writtenTokens": 200
+              }
+            ],
+            "rounds": [
+              {
+                "cachedTokens": 0,
+                "promptMs": 4000.0,
+                "promptTokens": 1200,
+                "writtenMs": 10000.0,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 4000.0,
+                "promptTokens": 1200,
+                "writtenMs": 9803.922,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 4000.0,
+                "promptTokens": 1200,
+                "writtenMs": 9615.385,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 4000.0,
+                "promptTokens": 1200,
+                "writtenMs": 9900.99,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 4000.0,
+                "promptTokens": 1200,
+                "writtenMs": 9708.738,
+                "writtenTokens": 200
+              }
+            ],
+            "tuning": {
+              "gpuLayers": 1,
+              "moeStore": "allRam"
+            }
+          },
+          "b": {
+            "args": [
+              "--model",
+              "D:\\modelos\\m.gguf"
+            ],
+            "cache": "cold",
+            "contextTokens": 32768,
+            "freeRamBytes": 9000000000,
+            "freeVramBytes": 11500000000,
+            "rewrites": [
+              {
+                "cachedTokens": 0,
+                "promptMs": 1333.333,
+                "promptTokens": 1200,
+                "writtenMs": 1333.333,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 1333.333,
+                "promptTokens": 1200,
+                "writtenMs": 1324.503,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 1333.333,
+                "promptTokens": 1200,
+                "writtenMs": 1315.789,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 1333.333,
+                "promptTokens": 1200,
+                "writtenMs": 1328.904,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 1333.333,
+                "promptTokens": 1200,
+                "writtenMs": 1320.132,
+                "writtenTokens": 200
+              }
+            ],
+            "rounds": [
+              {
+                "cachedTokens": 0,
+                "promptMs": 1333.333,
+                "promptTokens": 1200,
+                "writtenMs": 3636.364,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 1333.333,
+                "promptTokens": 1200,
+                "writtenMs": 3610.108,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 1333.333,
+                "promptTokens": 1200,
+                "writtenMs": 3584.229,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 1333.333,
+                "promptTokens": 1200,
+                "writtenMs": 3623.188,
+                "writtenTokens": 200
+              },
+              {
+                "cachedTokens": 0,
+                "promptMs": 1333.333,
+                "promptTokens": 1200,
+                "writtenMs": 3597.122,
+                "writtenTokens": 200
+              }
+            ],
+            "tuning": {}
+          },
+          "currentMethod": true,
+          "engine": {
+            "build": "b13368-0abc123",
+            "id": "llama-cpp",
+            "version": "1.2.0"
+          },
+          "figuresA": {
+            "read": {
+              "max": 300.0,
+              "median": 300.0,
+              "min": 300.0,
+              "variationPercent": 0.0
+            },
+            "rewrite": {
+              "max": 20.8,
+              "median": 20.4,
+              "min": 20.0,
+              "variationPercent": 2.0
+            },
+            "write": {
+              "max": 20.8,
+              "median": 20.4,
+              "min": 20.0,
+              "variationPercent": 2.0
+            }
+          },
+          "figuresB": {
+            "read": {
+              "max": 900.0,
+              "median": 900.0,
+              "min": 900.0,
+              "variationPercent": 0.0
+            },
+            "rewrite": {
+              "max": 152.0,
+              "median": 151.0,
+              "min": 150.0,
+              "variationPercent": 0.7
+            },
+            "write": {
+              "max": 55.8,
+              "median": 55.4,
+              "min": 55.0,
+              "variationPercent": 0.7
+            }
+          },
+          "finishedAtMs": 1798000000000,
+          "id": "test-1",
+          "method": 2,
+          "model": {
+            "architecture": "gpt-oss",
+            "file": "gpt-oss-20b-MXFP4.gguf",
+            "name": "Gpt Oss 20b",
+            "quantization": "MXFP4",
+            "sizeBytes": 12100000000
+          },
+          "profile": {
+            "id": "llama_mio",
+            "name": "gpt-oss con una capa"
+          },
+          "system": {
+            "cards": [
+              {
+                "driver": "999.99",
+                "memoryTotalBytes": 12884901888,
+                "name": "NVIDIA GeForce RTX 3060"
+              }
+            ],
+            "cpu": "Procesador de prueba",
+            "ramTotalBytes": 17000000000
+          },
+          "verdict": {
+            "by": "write",
+            "gainPercent": 171.6,
+            "slower": [],
+            "winner": "b"
+          }
+        },
+        "saved": true,
+        "tuneUp": null,
+        "tuning": false
+      },
+      "running": null
+    },
+    "failed": {
+      "last": {
+        "finishedAtMs": 1798000000000,
+        "message": {
+          "code": "speedTest.error.engineStopped",
+          "params": {}
+        },
+        "outcome": "failed",
+        "profileName": "Mi modelo",
+        "result": null,
+        "saved": false,
+        "tuneUp": null,
+        "tuning": false
+      },
+      "running": null
+    },
+    "idle": {
+      "last": null,
+      "running": null
+    },
+    "running": {
+      "last": null,
+      "running": {
+        "cancelling": false,
+        "comparing": true,
+        "profileId": "llama_mio",
+        "profileName": "Mi modelo",
+        "round": 3,
+        "rounds": 5,
+        "side": "b",
+        "startedAtMs": 1798000000000,
+        "step": "measuring",
+        "tune": null
+      }
+    }
+  }
+}

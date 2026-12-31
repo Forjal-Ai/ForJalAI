@@ -1,0 +1,294 @@
+{
+  "schemaVersion": 1,
+  "engineId": "llama-cpp",
+  "appliesTo": {
+    "minVersion": "1.2.0"
+  },
+  "packages": [
+    {
+      "namePattern": "llama-*-bin-win-cuda-13.*-x64.zip",
+      "os": "windows",
+      "arch": "x64",
+      "accelerator": {
+        "vendor": "nvidia",
+        "minComputeCapability": "8.6",
+        "maxComputeCapability": "12.1",
+        "minCudaDriverApi": 13,
+        "evidence": {
+          "source": ".github/workflows/release.yml de ggml-org/llama.cpp en la etiqueta b13368 (trabajo windows-cuda, 13.5): el paquete lleva solo el código para GPU y las bibliotecas CUDA van en cudart-llama-bin-win-cuda-13.5-x64.zip («extract next to the binaries»). ggml/src/ggml-cuda/CMakeLists.txt en la misma etiqueta: compila código nativo («real») para 8.6, 8.9, 10.3, 12.0 y 12.1. Para 7.5 y 8.0 solo lleva código intermedio, que exige un driver tan nuevo como el propio CUDA 13.5: esas tarjetas van al paquete de CUDA 12. API CUDA 13 del driver: la serie de bibliotecas que trae el paquete",
+          "verifiedAt": "2026-12-22"
+        }
+      },
+      "entrypoint": "llama-server.exe",
+      "archiveKind": "zip",
+      "companions": [
+        "cudart-llama-bin-win-cuda-13.*-x64.zip"
+      ]
+    },
+    {
+      "namePattern": "llama-*-bin-win-cuda-12.*-x64.zip",
+      "os": "windows",
+      "arch": "x64",
+      "accelerator": {
+        "vendor": "nvidia",
+        "minComputeCapability": "5.0",
+        "maxComputeCapability": "9.0",
+        "minCudaDriverApi": 12,
+        "evidence": {
+          "source": ".github/workflows/release.yml de ggml-org/llama.cpp en la etiqueta b13368 (trabajo windows-cuda, 12.4), con las bibliotecas CUDA en cudart-llama-bin-win-cuda-12.4-x64.zip. ggml/src/ggml-cuda/CMakeLists.txt en la misma etiqueta: con CUDA anterior a la 13 compila desde Maxwell (5.0) hasta Hopper (9.0); Blackwell (12.0) no aparece hasta CUDA 12.8. API CUDA 12 del driver: la serie de bibliotecas que trae el paquete",
+          "verifiedAt": "2026-12-22"
+        }
+      },
+      "entrypoint": "llama-server.exe",
+      "archiveKind": "zip",
+      "companions": [
+        "cudart-llama-bin-win-cuda-12.*-x64.zip"
+      ]
+    },
+    {
+      "namePattern": "llama-*-bin-win-rocm-10.0-x64.zip",
+      "os": "windows",
+      "arch": "x64",
+      "accelerator": {
+        "vendor": "amd",
+        "architectures": [
+          "gfx1010",
+          "gfx1011",
+          "gfx1012",
+          "gfx1030",
+          "gfx1031",
+          "gfx1032",
+          "gfx1034",
+          "gfx1100",
+          "gfx1101",
+          "gfx1102",
+          "gfx1200",
+          "gfx1201"
+        ],
+        "evidence": {
+          "source": ".github/workflows/release.yml de ggml-org/llama.cpp en la etiqueta b13368 (trabajo windows-rocm, 10.0.0): compila el código de CUDA para AMD con HIP, para gfx1010 a gfx1201, y no incluye hipBLAS ni rocBLAS («resolve fine via PATH and are not copied»). Sin ellas el motor no ve la tarjeta y trabaja con el procesador: comprobado en una RX 6650 XT. Son las de AMD para ROCm 10.0.0 (stable.repo.amd.com), que no publica su firma: la fijada aquí es la de los archivos bajados ese día. Aquí solo están las arquitecturas de tarjetas con memoria propia; probada, gfx1032",
+          "verifiedAt": "2026-12-26"
+        }
+      },
+      "entrypoint": "llama-server.exe",
+      "archiveKind": "zip",
+      "libraries": [
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-libraries/rocm_sdk_libraries-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "bfc7a1bd3b6050fb4d36d8ac2eea80d3afd70c5604a29142463d6cb890fc73bf",
+          "sizeBytes": 116831755,
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/hipblas.dll",
+            "bin/rocblas.dll",
+            "bin/rocsolver.dll",
+            "bin/libhipblaslt.dll",
+            "bin/origami.dll"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1010/rocm_sdk_device_gfx1010-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "2b6da925376de9689ab9f22ce7cc55b6d476722d9458fbd1ec52d4aa066d3e6c",
+          "sizeBytes": 47525108,
+          "architecture": "gfx1010",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            ".kpack/blas_lib_gfx1010.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1011/rocm_sdk_device_gfx1011-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "1a6de3efe7bc92b1e55367a767eecf0468231b03d9319494d1e4b077571b6757",
+          "sizeBytes": 47190349,
+          "architecture": "gfx1011",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            ".kpack/blas_lib_gfx1011.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1012/rocm_sdk_device_gfx1012-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "51f2998d2f33164e4a14594107e6c33db54da1d9867fa6947ea993997c4ae06e",
+          "sizeBytes": 47187798,
+          "architecture": "gfx1012",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            ".kpack/blas_lib_gfx1012.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1030/rocm_sdk_device_gfx1030-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "19ada0359b499c19c1ecb1cba21b067fce89b4f0b0de6f0f7b76cbef85dcb85b",
+          "sizeBytes": 52153384,
+          "architecture": "gfx1030",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            ".kpack/blas_lib_gfx1030.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1031/rocm_sdk_device_gfx1031-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "ab7cbfb41e1ada00fb7254c974f7386303cdd1139a170fb022e84e6f10d9f5f2",
+          "sizeBytes": 52179193,
+          "architecture": "gfx1031",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            ".kpack/blas_lib_gfx1031.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1032/rocm_sdk_device_gfx1032-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "5d0581e077cc1a482e70430539c63e60c4b4d7b9b82be0ac0bab6d62c3feb4de",
+          "sizeBytes": 52182885,
+          "architecture": "gfx1032",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            ".kpack/blas_lib_gfx1032.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1034/rocm_sdk_device_gfx1034-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "8d527c2f127d42ecb098e0abc45c15ca28689b6317f01b99d455e6d3562a3b52",
+          "sizeBytes": 52183796,
+          "architecture": "gfx1034",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            ".kpack/blas_lib_gfx1034.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1100/rocm_sdk_device_gfx1100-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "db39cbc5aae7a67c73d76692899a6a89bbc10eafc92f856f48e9c03247a91f8e",
+          "sizeBytes": 189830160,
+          "architecture": "gfx1100",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            "bin/hipblaslt/library",
+            ".kpack/blas_lib_gfx1100.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1101/rocm_sdk_device_gfx1101-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "7b8edd82943a11c29c80f84c95822e36ddd794b7024878e9660170d050a29243",
+          "sizeBytes": 185030273,
+          "architecture": "gfx1101",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            "bin/hipblaslt/library",
+            ".kpack/blas_lib_gfx1101.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1102/rocm_sdk_device_gfx1102-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "b9e0f3fa492f0a05a5c4f479b80915477911f8402956c0e2c593b593d6214531",
+          "sizeBytes": 183114327,
+          "architecture": "gfx1102",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            "bin/hipblaslt/library",
+            ".kpack/blas_lib_gfx1102.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1200/rocm_sdk_device_gfx1200-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "f33226078932ee2200f5595c521895edf5d7abf3170975d8c6f72a2a3949f516",
+          "sizeBytes": 377648520,
+          "architecture": "gfx1200",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            "bin/hipblaslt/library",
+            ".kpack/blas_lib_gfx1200.kpack"
+          ]
+        },
+        {
+          "url": "https://stable.repo.amd.com/rocm/core/whl-next/rocm-sdk-device-gfx1201/rocm_sdk_device_gfx1201-10.0.0-py3-none-win_amd64.whl",
+          "sha256": "c6e4c5a0da941230bed975765e644597570081c9a41654d5a052c277167f4576",
+          "sizeBytes": 312303802,
+          "architecture": "gfx1201",
+          "from": "_rocm_sdk_libraries",
+          "into": "rocm",
+          "only": [
+            "bin/rocblas/library",
+            "bin/hipblaslt/library",
+            ".kpack/blas_lib_gfx1201.kpack"
+          ]
+        }
+      ]
+    },
+    {
+      "namePattern": "llama-*-bin-win-vulkan-x64.zip",
+      "os": "windows",
+      "arch": "x64",
+      "entrypoint": "llama-server.exe",
+      "archiveKind": "zip"
+    },
+    {
+      "namePattern": "llama-*-bin-win-cpu-x64.zip",
+      "os": "windows",
+      "arch": "x64",
+      "entrypoint": "llama-server.exe",
+      "archiveKind": "zip"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "windows-10",
+      "kind": "osVersion",
+      "minVersion": "10.0",
+      "scope": {
+        "os": "windows"
+      },
+      "note": "llama.cpp no publica una tabla de versiones de Windows: el mínimo sale de cómo se compila. Tampoco publica un mínimo de procesador; sus paquetes llevan varias versiones del código y usan la que admite el equipo.",
+      "evidence": {
+        "source": "docs/build.md de ggml-org/llama.cpp en la etiqueta b13368: el programa se compila con «_WIN32_WINNT=0x0A00», que es Windows 10",
+        "verifiedAt": "2026-12-22"
+      }
+    },
+    {
+      "id": "visual-cpp-runtime-windows",
+      "kind": "runtimeDependency",
+      "name": "Bibliotecas de Microsoft Visual C++ (x64)",
+      "scope": {
+        "os": "windows"
+      },
+      "check": {
+        "type": "sharedLibrary",
+        "os": "windows",
+        "patterns": [
+          "msvcp140.dll",
+          "vcruntime140.dll",
+          "vcruntime140_1.dll"
+        ]
+      },
+      "provision": "userAction",
+      "note": "Comprobado en los paquetes de CUDA 13.5 y de AMD (ROCm 10.0) de b13368: ninguno lleva esas bibliotecas, y la documentación de llama.cpp no lo menciona. Medido: con las 14.30 y anteriores el motor se cierra al arrancar; con las 14.40 y posteriores funciona. El instalador de ForJalAI trae las de Microsoft y las deja junto al motor si las de Windows faltan o son más viejas.",
+      "evidence": {
+        "source": "llama-server.exe, llama.dll, ggml-base.dll y ggml-cuda.dll de llama-b13368-bin-win-cuda-13.5-x64.zip: nombran MSVCP140.dll, VCRUNTIME140.dll y VCRUNTIME140_1.dll",
+        "verifiedAt": "2026-12-29"
+      }
+    }
+  ]
+}

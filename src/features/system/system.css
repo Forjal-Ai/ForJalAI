@@ -1,0 +1,322 @@
+/* Sistema (T6): datos en vivo, diagnóstico en frases e informe. */
+
+.law-system__tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-4);
+}
+
+/* ── Ahora ── */
+/* Cómo está el motor y si falta sitio, con lo que se puede hacer. */
+.law-now {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-3) var(--law-space-5);
+  padding: var(--law-space-4) 20px;
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-lg);
+  background: linear-gradient(var(--law-edge), transparent 60%) var(--law-surface-raised);
+}
+.law-now > .law-findings {
+  flex: 1 1 20rem;
+}
+.law-now__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-2);
+}
+.law-now > .law-engine__error {
+  flex: 1 1 100%;
+  margin: 0;
+}
+
+/* Los aparatos de cada bloque, en columnas iguales: lo mismo de cada uno, a la misma altura. */
+.law-devices {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: var(--law-space-5) var(--law-space-6);
+}
+.law-device {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.law-device__head {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.law-device__head > svg {
+  flex: none;
+  color: var(--law-text-muted);
+}
+.law-device__head > span {
+  overflow: hidden;
+  min-width: 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  font-weight: 400;
+  text-overflow: ellipsis;
+}
+
+/* Lo que queda libre, en grande; debajo, quién usa lo demás. */
+.law-room__free {
+  margin: var(--law-space-2) 0 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-room__free > strong {
+  color: var(--law-text);
+  font-family: var(--law-font-display);
+  font-size: 1.875rem;
+  font-weight: 650;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+/* Un hueco entre las partes, para que no dependa solo del color. */
+.law-room__bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  margin: var(--law-space-2) 0 0;
+  overflow: hidden;
+  border-radius: var(--law-radius-pill);
+}
+.law-room__bar > span {
+  flex-basis: 0;
+  min-width: 3px;
+}
+[data-part="engine"] {
+  background: var(--law-neon);
+}
+[data-part="others"],
+[data-part="used"] {
+  background: var(--law-primary);
+}
+[data-part="free"] {
+  background: var(--law-surface-hover);
+}
+.law-room__parts {
+  display: grid;
+  gap: 6px;
+  margin: var(--law-space-3) 0 0;
+  font-size: var(--law-text-sm);
+}
+.law-room__part {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--law-space-3);
+}
+.law-room__part > dt {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  color: var(--law-text-muted);
+}
+.law-room__part > dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.law-room__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.law-device > .law-live__reason {
+  margin-top: var(--law-space-3);
+}
+
+/* Lo que se puede hacer con lo de arriba, en el mismo bloque. */
+.law-card__more {
+  margin-top: var(--law-space-5);
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+}
+
+/* Cuánto trabaja: la cifra de ahora y, en su hueco, el último minuto. */
+.law-working__now {
+  margin: var(--law-space-1) 0 0;
+  font-size: var(--law-text-sm);
+}
+.law-working__now > strong {
+  font-family: var(--law-font-display);
+  font-size: var(--law-text-xl);
+  font-weight: 650;
+  line-height: 1.3;
+  font-variant-numeric: tabular-nums;
+}
+.law-spark {
+  display: block;
+  width: 100%;
+  height: 44px;
+  margin: var(--law-space-1) 0 0;
+  border-bottom: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-sm) var(--law-radius-sm) 0 0;
+  background: var(--law-surface-raised);
+}
+.law-spark__line {
+  fill: none;
+  stroke: var(--law-neon);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.law-spark__area {
+  fill: var(--law-neon-soft);
+}
+.law-working__extras {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-1) var(--law-space-4);
+  margin: var(--law-space-3) 0 0;
+  font-size: var(--law-text-xs);
+}
+.law-working__extra {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.law-working__extra > dt {
+  color: var(--law-text-muted);
+}
+.law-working__extra > dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.law-live__none {
+  color: var(--law-text-muted);
+  font-weight: 400;
+}
+.law-live__reason {
+  display: block;
+  margin: var(--law-space-1) 0 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  font-weight: 400;
+}
+
+/* Este equipo */
+.law-machine__when {
+  margin-left: var(--law-space-2);
+}
+/* Lo que no cambia, en una fila si cabe. */
+.law-engine__this-machine .law-engine__status {
+  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+}
+.law-machine__sentence {
+  margin: 0;
+}
+.law-machine__notes {
+  margin: 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-engine__this-machine .law-engine__warnings {
+  padding-top: var(--law-space-3);
+  border-top: 1px solid var(--law-border);
+}
+
+/* ── Diagnóstico ── */
+.law-findings {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.law-findings__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-3);
+  overflow-wrap: anywhere;
+}
+.law-findings__item > span {
+  min-width: 0;
+}
+
+.law-findings__item svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--law-text-muted);
+}
+
+.law-findings__item--ok svg {
+  color: var(--law-success-text);
+}
+
+.law-findings__item--warning svg {
+  color: var(--law-warning-text);
+}
+
+.law-findings__item--error svg {
+  color: var(--law-danger-text);
+}
+/* En su pestaña, cada frase en su fila. */
+.law-diagnosis .law-findings {
+  gap: var(--law-space-2);
+}
+.law-diagnosis .law-findings__item {
+  padding: var(--law-space-3) var(--law-space-4);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+}
+.law-diagnosis .law-findings__item--warning {
+  border-color: color-mix(in srgb, var(--law-warning) 40%, transparent);
+  background: var(--law-warning-soft);
+}
+.law-diagnosis .law-findings__item--error {
+  border-color: color-mix(in srgb, var(--law-danger) 45%, transparent);
+  background: var(--law-danger-soft);
+}
+
+/* ── Informe y registros ── */
+.law-report__copy {
+  min-height: 30px;
+  padding: 0 var(--law-space-3);
+  border: 1px solid var(--law-control-border);
+  color: var(--law-text);
+  font-size: var(--law-text-sm);
+  font-weight: 600;
+}
+
+.law-report__text {
+  max-height: 360px;
+  margin: var(--law-space-3) 0 0;
+  padding: var(--law-space-3) var(--law-space-4);
+  overflow: auto;
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-bg);
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-xs);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+
+/* Lo que escribió el motor: en su hueco, con desplazamiento propio. */
+.law-guided__detail .law-run-logs__lines {
+  max-height: 460px;
+  overflow: auto;
+  padding: var(--law-space-3) var(--law-space-4);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-bg);
+}
+.law-guided__detail + .law-guided__detail {
+  margin-top: var(--law-space-4);
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "phase": "downloading",
+    "receivedBytes": 47185920,
+    "totalBytes": 79691776,
+    "packagesCollected": null,
+    "packagesTotal": null
+  },
+  {
+    "phase": "extracting",
+    "receivedBytes": null,
+    "totalBytes": null,
+    "packagesCollected": null,
+    "packagesTotal": null
+  },
+  {
+    "phase": "verifying",
+    "receivedBytes": null,
+    "totalBytes": null,
+    "packagesCollected": null,
+    "packagesTotal": null
+  },
+  {
+    "phase": "creatingEnvironment",
+    "receivedBytes": null,
+    "totalBytes": null,
+    "packagesCollected": null,
+    "packagesTotal": null
+  },
+  {
+    "phase": "installingPackages",
+    "receivedBytes": null,
+    "totalBytes": null,
+    "packagesCollected": 5,
+    "packagesTotal": 9
+  },
+  {
+    "phase": "verifyingEnvironment",
+    "receivedBytes": null,
+    "totalBytes": null,
+    "packagesCollected": null,
+    "packagesTotal": null
+  }
+]

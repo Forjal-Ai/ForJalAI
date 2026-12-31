@@ -1,0 +1,81 @@
+{
+  "errors": [
+    {
+      "code": "cancelled",
+      "message": {
+        "code": "update.problem.cancelled",
+        "params": {}
+      }
+    },
+    {
+      "code": "changed",
+      "message": {
+        "code": "update.problem.changed",
+        "params": {}
+      }
+    },
+    {
+      "code": "noConnection",
+      "message": {
+        "code": "update.problem.noConnection",
+        "params": {}
+      }
+    },
+    {
+      "code": "notDownloaded",
+      "message": {
+        "code": "update.problem.notDownloaded",
+        "params": {
+          "reason": {
+            "code": "download.error.httpStatus",
+            "params": {
+              "code": 500
+            }
+          }
+        }
+      }
+    }
+  ],
+  "newer": {
+    "askedAtMs": 1767100000000,
+    "current": "0.1.0",
+    "enabled": true,
+    "newer": {
+      "publishedAtMs": 1767100000000,
+      "setupBytes": 8000000,
+      "version": "0.2.0"
+    },
+    "outdated": false,
+    "problem": null
+  },
+  "problems": [
+    {
+      "code": "update.problem.noConnection",
+      "params": {}
+    },
+    {
+      "code": "update.problem.limitedUntil",
+      "params": {
+        "untilMs": 1767100000000
+      }
+    },
+    {
+      "code": "update.problem.noAnswer",
+      "params": {
+        "code": "httpStatus"
+      }
+    }
+  ],
+  "progress": {
+    "receivedBytes": 1,
+    "totalBytes": 2
+  },
+  "quiet": {
+    "askedAtMs": null,
+    "current": "0.1.0",
+    "enabled": true,
+    "newer": null,
+    "outdated": true,
+    "problem": null
+  }
+}

@@ -1,0 +1,557 @@
+/* Habilidades (T9, fase 1) — usa exclusivamente tokens de styles/tokens.css. El azul
+   es para lo que se elige; el ámbar, para lo que conviene mirar; el neón, solo para la
+   que el modelo tiene cargada ahora. */
+
+/* ═══════════════ La sección ═══════════════ */
+
+.law-skill-list {
+  display: flex;
+  flex-direction: column;
+}
+.law-skill-list--own {
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-lg);
+  background: linear-gradient(var(--law-sheen), transparent 140px) var(--law-surface);
+}
+/* Nombre y acciones arriba; debajo, para qué es y de dónde sale. */
+.law-skill-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px var(--law-space-3);
+  padding: var(--law-space-3) var(--law-space-4);
+}
+.law-skill-row + .law-skill-row {
+  border-top: 1px solid var(--law-border);
+}
+.law-skill-row__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-1) var(--law-space-2);
+  min-height: 32px;
+}
+.law-skill-row__name {
+  overflow-wrap: anywhere;
+  font-size: var(--law-text-md);
+  font-weight: 600;
+}
+.law-skill-row__actions {
+  display: flex;
+  grid-row: 1;
+  grid-column: 2;
+  align-items: flex-start;
+  gap: var(--law-space-1);
+}
+.law-skill-row__when,
+.law-skill-row__facts {
+  grid-column: 1 / -1;
+  overflow-wrap: anywhere;
+  color: var(--law-text-muted);
+}
+.law-skill-row__when {
+  max-width: 96ch;
+  font-size: 0.875rem;
+}
+.law-skill-row__facts {
+  font-size: var(--law-text-xs);
+}
+.law-skill-row__more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: var(--law-radius-sm);
+  color: var(--law-text-muted);
+}
+.law-skill-row__more:hover,
+.law-skill-row__more[aria-expanded="true"] {
+  background: var(--law-surface-hover);
+  color: var(--law-text);
+}
+.law-skill-row__confirm {
+  display: flex;
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-2);
+  margin-top: var(--law-space-2);
+  padding: var(--law-space-3);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+  font-size: var(--law-text-sm);
+}
+.law-skill-row__confirm > span {
+  flex: 1 1 18rem;
+}
+
+.law-skill-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 1px 9px;
+  border-radius: var(--law-radius-pill);
+  background: var(--law-notice-soft);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-skill-tag--warning {
+  background: var(--law-warning-soft);
+  color: var(--law-warning-text);
+}
+
+.law-skill-said {
+  color: var(--law-text);
+  font-size: 0.875rem;
+}
+
+.law-skill-menu {
+  position: relative;
+  display: inline-flex;
+}
+.law-skill-menu__panel {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  width: max-content;
+  min-width: 11rem;
+  max-width: min(19rem, calc(100vw - 6rem));
+  padding: var(--law-space-1);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+  box-shadow: var(--law-shadow-lg);
+  transform-origin: right top;
+  animation: law-pop var(--law-duration-base) var(--law-ease-out);
+}
+.law-skill-menu__panel[hidden] {
+  display: none;
+}
+.law-skill-menu__item {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  padding: 7px var(--law-space-2);
+  border-radius: var(--law-radius-sm);
+  font-size: var(--law-text-sm);
+  text-align: left;
+}
+.law-skill-menu__item:hover {
+  background: var(--law-surface-hover);
+}
+.law-skill-menu__item > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--law-text-muted);
+}
+.law-skill-menu__hint {
+  display: block;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+
+/* ═══════════════ Una por dentro ═══════════════ */
+
+.law-skill-view {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+}
+.law-skill-view__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--law-space-1) var(--law-space-4);
+}
+.law-skill-view__title {
+  overflow-wrap: anywhere;
+  font-size: var(--law-text-lg);
+  font-weight: 600;
+}
+.law-skill-view__from {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-skill-view__when {
+  max-width: 96ch;
+  overflow-wrap: anywhere;
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+}
+.law-skill-view__note {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-skill-view__loading {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+}
+.law-skill-view__error {
+  color: var(--law-danger-text);
+  font-size: 0.875rem;
+}
+.law-skill-view__touched {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  color: var(--law-warning-text);
+  font-size: 0.875rem;
+}
+.law-skill-view__touched > svg {
+  flex: none;
+  margin-top: 3px;
+}
+.law-skill-view__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--law-space-2);
+}
+/* Lo que se dice, a la izquierda; los botones, siempre a la derecha. */
+.law-skill-view__foot > :is(.law-skill-view__note, .law-skill-form__fit):first-child {
+  flex: 1 1 16rem;
+}
+
+.law-skill-warnings {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  background: var(--law-warning-soft);
+  font-size: var(--law-text-sm);
+}
+.law-skill-warnings > li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+}
+.law-skill-warnings svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--law-warning-text);
+}
+
+.law-skill-text {
+  max-height: min(28rem, 55vh);
+  margin: 0;
+  overflow: auto;
+  padding: var(--law-space-3);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.law-skill-text__hidden {
+  padding: 0 4px;
+  border-radius: 4px;
+  background: var(--law-warning-soft);
+  color: var(--law-warning-text);
+  font-size: 0.85em;
+}
+.law-skill-files {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.law-skill-files summary {
+  padding: 6px var(--law-space-2);
+  border-radius: var(--law-radius-sm);
+  cursor: pointer;
+  font-size: var(--law-text-sm);
+}
+.law-skill-files summary:hover {
+  background: var(--law-surface-hover);
+}
+.law-skill-files__path {
+  overflow-wrap: anywhere;
+  font-family: var(--law-font-mono);
+}
+.law-skill-files__size {
+  margin-left: var(--law-space-2);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-skill-files details > :not(summary) {
+  margin: var(--law-space-1) 0 var(--law-space-2);
+}
+
+/* ═══════════════ Escribir una ═══════════════ */
+
+.law-skill-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-4);
+}
+.law-skill-form__field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.law-skill-form__field > label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.law-skill-form__field > p,
+.law-skill-form__fit {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-skill-form__field > .law-skill-form__over {
+  color: var(--law-danger-text);
+}
+.law-skill-form :is(input, textarea) {
+  width: 100%;
+  padding: 8px 11px;
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-sm);
+  background: var(--law-surface-raised);
+  color: var(--law-text);
+  font: inherit;
+  font-size: 0.875rem;
+}
+.law-skill-form :is(input, textarea):focus-visible {
+  border-color: var(--law-neon);
+  outline: 2px solid var(--law-neon-soft);
+  outline-offset: 0;
+}
+.law-skill-form input:disabled {
+  border-color: var(--law-border-strong);
+  color: var(--law-text-muted);
+}
+.law-skill-form textarea {
+  resize: vertical;
+  line-height: 1.5;
+}
+.law-skill-form .law-skill-form__name {
+  max-width: 22rem;
+}
+.law-skill-form .law-skill-form__body {
+  min-height: 9rem;
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  line-height: 1.55;
+}
+
+/* ═══════════════ En el cuadro de escribir ═══════════════ */
+
+/* Con las dos clases, gana a los estilos comunes de los menús cargue quien cargue
+   antes. */
+.law-chip-menu__panel.law-skills-menu__panel {
+  /* Al abrirlo se pone el sitio que hay encima. */
+  --law-skills-room: 58vh;
+  width: min(27rem, calc(100vw - 6rem));
+  max-height: min(30rem, var(--law-skills-room));
+  overflow-y: auto;
+  padding: 0;
+}
+.law-skills-menu__head {
+  padding: var(--law-space-3) var(--law-space-3) var(--law-space-1);
+}
+.law-skills-menu__title {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.law-skills-menu__hint {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-skills-menu__alert {
+  padding: 0 var(--law-space-3) var(--law-space-1);
+  color: var(--law-danger-text);
+  font-size: var(--law-text-sm);
+}
+.law-skills-menu__row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0 var(--law-space-3);
+  padding: var(--law-space-2) var(--law-space-3);
+}
+.law-skills-menu__name {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--law-space-2);
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.law-skills-menu__when {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-skills-menu__row--off .law-skills-menu__name {
+  color: var(--law-text-muted);
+}
+.law-skills-menu__loaded,
+.law-skills-menu__called {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--law-text-xs);
+  font-weight: 600;
+}
+.law-skills-menu__loaded {
+  color: var(--law-neon-text);
+}
+.law-skills-menu__loaded::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--law-neon);
+  box-shadow: var(--law-neon-glow);
+}
+.law-skills-menu__called {
+  color: var(--law-primary-text);
+}
+.law-skills-menu__touched {
+  color: var(--law-warning-text);
+  font-size: var(--law-text-xs);
+}
+.law-skills-menu__foot {
+  position: sticky;
+  bottom: 0;
+  padding: var(--law-space-2) var(--law-space-3);
+  border-top: 1px solid var(--law-border-strong);
+  background: var(--law-surface-raised);
+}
+.law-skills-menu__link {
+  color: var(--law-primary-text);
+  font-size: var(--law-text-sm);
+}
+.law-skills-menu__link:hover {
+  text-decoration: underline;
+}
+.law-skills-menu__look {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  padding: var(--law-space-3);
+}
+.law-skills-menu__look .law-skill-text {
+  max-height: 13rem;
+}
+
+/* La que se llama en esta pregunta, encima de lo escrito. */
+.law-skill-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 var(--law-space-1) var(--law-space-1);
+}
+.law-skill-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 0 4px 0 10px;
+  border-radius: var(--law-radius-pill);
+  background: var(--law-primary-soft);
+  color: var(--law-primary-text);
+  font-size: var(--law-text-sm);
+  animation: law-pop var(--law-duration-base) var(--law-ease-out);
+}
+.law-skill-chip > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.law-skill-chip > button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+}
+.law-skill-chip > button:hover {
+  background: var(--law-primary-soft);
+}
+
+/* Al escribir «/». Encima del cuadro, a todo su ancho. */
+.law-slash {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--law-space-2));
+  left: 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  max-height: min(20rem, 45vh);
+  overflow-y: auto;
+  padding: var(--law-space-1);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+  box-shadow: var(--law-shadow-lg);
+  transform-origin: left bottom;
+  animation: law-pop var(--law-duration-base) var(--law-ease-out);
+}
+.law-slash__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--law-space-3);
+  padding: 7px var(--law-space-3);
+  border-radius: var(--law-radius-sm);
+  cursor: pointer;
+  font-size: var(--law-text-sm);
+}
+.law-slash__item[aria-selected="true"] {
+  background: var(--law-primary-soft);
+}
+.law-slash__name {
+  flex: none;
+  max-width: 45%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.law-slash__when {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--law-text-muted);
+}
+
+/* Debajo de una respuesta, si la habilidad pedía ejecutar algo. */
+.law-skill-ran {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  margin-top: var(--law-space-3);
+  padding: var(--law-space-2) var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  background: var(--law-warning-soft);
+  font-size: var(--law-text-sm);
+}
+.law-skill-ran > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--law-warning-text);
+}

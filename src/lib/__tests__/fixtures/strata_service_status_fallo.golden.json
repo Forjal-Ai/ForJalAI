@@ -1,0 +1,31 @@
+{
+  "state": "error",
+  "generation": 2,
+  "engine": "strata",
+  "profileId": "strata-golden-fallo",
+  "pid": null,
+  "exitCode": 6,
+  "uptimeMs": null,
+  "lastError": null,
+  "lifecycle": {
+    "events": [
+      {
+        "event": "failed",
+        "phase": "startup",
+        "exitCode": 6,
+        "message": null
+      }
+    ],
+    "garbageLines": 0,
+    "truncatedLines": 0
+  },
+  "failure": {
+    "phase": "startup",
+    "exitCode": 6,
+    "phrase": {
+      "code": "strataServe.exit.startFailed",
+      "params": {}
+    }
+  },
+  "startingDetail": null
+}

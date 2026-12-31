@@ -1,0 +1,305 @@
+{
+  "takenAtMs": 1765000000000,
+  "sections": [
+    {
+      "title": {
+        "code": "report.title.app",
+        "params": {}
+      },
+      "lines": [
+        {
+          "code": "report.app.version",
+          "params": {
+            "version": "0.6.0"
+          }
+        },
+        {
+          "code": "report.app.system",
+          "params": {
+            "name": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "Windows"
+              }
+            },
+            "version": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "10.0.26100"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "code": "report.title.machine",
+        "params": {}
+      },
+      "lines": [
+        {
+          "code": "report.machine.cpu",
+          "params": {
+            "logical": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "16"
+              }
+            },
+            "name": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "AMD Ryzen 7 5800X 8-Core Processor"
+              }
+            },
+            "physical": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "8"
+              }
+            }
+          }
+        },
+        {
+          "code": "report.machine.ram",
+          "params": {
+            "available": {
+              "code": "report.data.size",
+              "params": {
+                "bytes": 17179869184
+              }
+            },
+            "total": {
+              "code": "report.data.size",
+              "params": {
+                "bytes": 34359738368
+              }
+            }
+          }
+        },
+        {
+          "code": "report.machine.disk",
+          "params": {
+            "free": {
+              "code": "report.data.unknown",
+              "params": {}
+            }
+          }
+        },
+        {
+          "code": "report.machine.gpu",
+          "params": {
+            "capability": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "8.6"
+              }
+            },
+            "cuda": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "12"
+              }
+            },
+            "driver": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "581.42"
+              }
+            },
+            "memory": {
+              "code": "report.data.size",
+              "params": {
+                "bytes": 12884901888
+              }
+            },
+            "name": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "NVIDIA GeForce RTX 3060"
+              }
+            }
+          }
+        },
+        {
+          "code": "probe.volume.notMounted",
+          "params": {
+            "path": "%USERPROFILE%\\AppData\\Roaming\\forjal"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "code": "report.title.engines",
+        "params": {}
+      },
+      "lines": [
+        {
+          "code": "report.engine.none",
+          "params": {}
+        },
+        {
+          "code": "install.receipt.rootNotRead",
+          "params": {
+            "error": "Acceso denegado",
+            "path": "%USERPROFILE%\\AppData\\Local\\forjal"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "code": "report.title.run",
+        "params": {}
+      },
+      "lines": [
+        {
+          "code": "report.run.state",
+          "params": {
+            "state": "error"
+          }
+        },
+        {
+          "code": "report.run.counters",
+          "params": {
+            "ready": 1,
+            "restarts": 0,
+            "starts": 3,
+            "stops": 1,
+            "unexpected": 1
+          }
+        },
+        {
+          "code": "report.run.uptime",
+          "params": {
+            "seconds": 42
+          }
+        },
+        {
+          "code": "report.run.exitCode",
+          "params": {
+            "code": 1
+          }
+        },
+        {
+          "code": "report.run.lastError",
+          "params": {
+            "error": {
+              "code": "supervisor.last.endedStarting",
+              "params": {
+                "code": 1,
+                "pid": 4242
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "code": "report.title.checks",
+        "params": {}
+      },
+      "lines": [
+        {
+          "code": "diagnosis.title.outOfMemory",
+          "params": {}
+        },
+        {
+          "code": "diagnosis.observation.records",
+          "params": {
+            "fact": {
+              "code": "diagnosis.observation.outOfMemory",
+              "params": {}
+            },
+            "matches": 1,
+            "notes": [],
+            "sequences": "2"
+          }
+        },
+        {
+          "code": "diagnosis.recommendation.outOfMemory",
+          "params": {}
+        },
+        {
+          "code": "report.checks.incomplete",
+          "params": {}
+        }
+      ]
+    },
+    {
+      "title": {
+        "code": "report.title.closings",
+        "params": {}
+      },
+      "lines": [
+        {
+          "code": "report.closing.detailed",
+          "params": {
+            "atMs": 1764900000000,
+            "detail": {
+              "code": "closing.detail.own",
+              "params": {
+                "message": "index out of bounds: the len is 3 but the index is 7",
+                "place": "%USERPROFILE%\\forjal\\src\\lib.rs:3:1"
+              }
+            },
+            "reason": {
+              "code": "closing.reason.own",
+              "params": {}
+            },
+            "version": "0.5.0"
+          }
+        },
+        {
+          "code": "report.closing.plain",
+          "params": {
+            "atMs": 1764000000000,
+            "reason": {
+              "code": "closing.reason.unknown",
+              "params": {}
+            },
+            "version": "0.5.0"
+          }
+        }
+      ]
+    },
+    {
+      "title": {
+        "code": "report.title.logs",
+        "params": {}
+      },
+      "lines": [
+        {
+          "code": "report.logs.withheld",
+          "params": {
+            "count": 12
+          }
+        },
+        {
+          "code": "report.logs.line",
+          "params": {
+            "message": "loading %USERPROFILE%\\modelos\\qwen.basalt",
+            "source": "stdout"
+          }
+        },
+        {
+          "code": "report.logs.line",
+          "params": {
+            "message": "{\"path\":\"%USERPROFILE%\\\\modelos\",\"error\":\"out of memory\"}",
+            "source": "stderr"
+          }
+        },
+        {
+          "code": "report.logs.line",
+          "params": {
+            "message": "proceso terminado",
+            "source": "supervisor"
+          }
+        }
+      ]
+    }
+  ]
+}

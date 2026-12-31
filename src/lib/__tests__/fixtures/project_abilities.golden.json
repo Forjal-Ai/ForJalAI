@@ -1,0 +1,51 @@
+[
+  {
+    "write": true,
+    "run": false,
+    "canWrite": true,
+    "languages": [
+      {
+        "id": "node",
+        "ready": true,
+        "canRemove": true,
+        "downloadBytes": 37000000
+      },
+      {
+        "id": "python",
+        "ready": false,
+        "canRemove": false,
+        "downloadBytes": 37000000
+      }
+    ],
+    "adding": {
+      "id": "python",
+      "received": 23,
+      "total": 46
+    },
+    "problem": null
+  },
+  {
+    "write": true,
+    "run": false,
+    "canWrite": true,
+    "languages": [
+      {
+        "id": "node",
+        "ready": true,
+        "canRemove": true,
+        "downloadBytes": 37000000
+      },
+      {
+        "id": "python",
+        "ready": false,
+        "canRemove": false,
+        "downloadBytes": 37000000
+      }
+    ],
+    "adding": null,
+    "problem": {
+      "code": "app.error.noSpace",
+      "params": {}
+    }
+  }
+]

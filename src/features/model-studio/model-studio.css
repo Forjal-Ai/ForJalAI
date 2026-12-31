@@ -1,0 +1,410 @@
+/* Model Studio (T5): «Mis modelos» y la tarjeta de carpetas. */
+
+.law-models {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+}
+
+.law-models__bar {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  flex-wrap: wrap;
+}
+
+.law-models__count {
+  margin-right: auto;
+  color: var(--law-text-muted);
+}
+
+.law-models__status {
+  margin: 0;
+  color: var(--law-text-muted);
+}
+
+.law-models__notice {
+  padding: var(--law-space-3) var(--law-space-4);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+  font-size: 0.875rem;
+}
+
+.law-models__notice p {
+  margin: 0;
+}
+
+.law-models__notice p + p {
+  margin-top: var(--law-space-1);
+}
+
+.law-models__notice--error {
+  border-color: color-mix(in srgb, var(--law-danger) 35%, transparent);
+  background-color: var(--law-danger-soft);
+}
+
+.law-models__warnings :is(ul, ol) {
+  margin: 0;
+  padding-left: var(--law-space-5);
+  list-style: revert;
+  font-size: 0.875rem;
+}
+
+.law-model__title {
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.law-model__badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.law-model__facts,
+.law-model__reason {
+  margin: 2px 0 0;
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+}
+
+/* Mis modelos: a la izquierda qué es; a la derecha, qué se puede hacer. */
+.law-model:not(.law-catalog__row) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: var(--law-space-5);
+  align-items: center;
+  padding-block: var(--law-space-4);
+}
+.law-model:not(.law-catalog__row) > * {
+  grid-column: 1;
+}
+.law-model:not(.law-catalog__row) > :is(.law-model__actions, .law-model__progress) {
+  grid-column: 2;
+  grid-row: 1 / span 5;
+  justify-content: flex-end;
+  max-width: 28rem;
+}
+.law-model > :is(.law-model__confirm, .law-model__details) {
+  grid-column: 1 / -1;
+}
+.law-model > .law-model__details {
+  margin-top: var(--law-space-4);
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+}
+.law-model__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px var(--law-space-3);
+}
+.law-catalog__what {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.law-model--hidden .law-model__title {
+  color: var(--law-text-muted);
+}
+
+.law-model__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-2);
+}
+
+.law-model__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-3);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.law-model__confirm {
+  margin-top: var(--law-space-4);
+  padding: var(--law-space-4);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+  font-size: 0.875rem;
+}
+
+.law-model__confirm p {
+  margin: 0 0 var(--law-space-2);
+}
+
+.law-model__confirm .law-model__actions,
+.law-model-studio__assistant .law-model__actions {
+  margin-top: var(--law-space-3);
+}
+
+.law-model__check {
+  display: flex;
+  gap: var(--law-space-2);
+  align-items: center;
+  font-size: 0.875rem;
+}
+
+.law-model__details {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px var(--law-space-5);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.law-model__details dt {
+  color: var(--law-text-muted);
+}
+
+.law-model__details dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.law-model-folders__app {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-1) var(--law-space-3);
+  margin: 0 0 var(--law-space-3);
+  font-size: 0.875rem;
+}
+
+.law-model-folders__app dt {
+  color: var(--law-text-muted);
+}
+
+.law-model-folders__app dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.law-model-folders__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+}
+
+.law-model-folders__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-2) var(--law-space-3);
+  padding: 6px 6px 6px var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+}
+
+.law-model-folders__item code {
+  margin-right: auto;
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.law-model-folders__reason,
+.law-model-folders__hint,
+.law-model-folders__empty {
+  color: var(--law-text-muted);
+}
+
+.law-model-folders__hint,
+.law-model-folders__empty {
+  margin: var(--law-space-2) 0;
+}
+
+.law-model-folders__error {
+  margin: var(--law-space-2) 0;
+  color: var(--law-danger-text);
+}
+
+/* Catálogo (T5, fase 3): la lista crece con la página (sin tope de altura ni
+   desplazamiento propio: ver el fallo de la «tarjeta vacía» de T3b). */
+.law-catalog__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  max-height: none;
+  overflow: visible;
+}
+
+.law-catalog__variant {
+  margin: 0;
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+}
+
+.law-catalog__cells .law-badge {
+  white-space: nowrap;
+}
+
+.law-catalog__filters {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+}
+
+.law-catalog__filter {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding-left: 5.5rem;
+}
+
+.law-catalog__filter-label {
+  position: absolute;
+  top: 4px;
+  left: 0;
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+}
+
+.law-catalog__filter .law-button {
+  min-height: 28px;
+  border-radius: var(--law-radius-pill);
+}
+
+/* Fila: qué es y la acción; debajo, a todo el ancho, encaje, rapidez, usos y
+   descarga. */
+.law-catalog__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--law-space-4);
+  align-items: start;
+}
+
+.law-catalog__row--best {
+  border-color: var(--law-primary);
+}
+
+.law-catalog__row .law-model__actions {
+  justify-content: flex-end;
+}
+
+.law-catalog__cells {
+  grid-column: 1 / -1;
+  grid-row: 2;
+  display: grid;
+  grid-template-columns: 10rem minmax(0, 1.3fr) minmax(0, 1.6fr) 6rem;
+  gap: var(--law-space-3) var(--law-space-5);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.law-catalog__cells dt {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+
+.law-catalog__cells dd {
+  margin: 2px 0 0;
+}
+
+.law-catalog__cells dd::first-letter {
+  text-transform: uppercase;
+}
+
+.law-catalog__cells small {
+  display: block;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+
+.law-catalog__evidence {
+  grid-column: 1 / -1;
+}
+
+/* Ventanas estrechas: las acciones, debajo. */
+@media (max-width: 1000px) {
+  .law-model:not(.law-catalog__row) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .law-model:not(.law-catalog__row) > :is(.law-model__actions, .law-model__progress) {
+    grid-column: 1;
+    grid-row: auto;
+    justify-content: flex-start;
+    max-width: none;
+    margin-top: var(--law-space-3);
+  }
+}
+@media (max-width: 760px) {
+  .law-catalog__cells {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.law-catalog__evidence dl {
+  display: grid;
+  gap: var(--law-space-1);
+  margin: var(--law-space-2) 0 0;
+}
+
+.law-catalog__evidence dl > div {
+  display: grid;
+  grid-template-columns: minmax(7rem, 12rem) minmax(0, 1fr);
+  gap: 0 var(--law-space-4);
+  font-size: var(--law-text-sm);
+}
+
+.law-catalog__evidence dt {
+  grid-row: 1;
+}
+
+.law-catalog__evidence dd {
+  grid-column: 2;
+  overflow-wrap: anywhere;
+}
+
+.law-catalog__evidence code {
+  overflow-wrap: anywhere;
+}
+
+.law-catalog__evidence dt {
+  font-weight: 600;
+}
+
+.law-catalog__evidence dd {
+  margin: 0;
+  color: var(--law-text-muted);
+}
+
+/* Descargas a medias y espacio libre (T6, fase 2). */
+.law-pending {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.law-pending__item {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--law-space-2) var(--law-space-4);
+}
+.law-pending__item + .law-pending__item {
+  padding-top: var(--law-space-3);
+  border-top: 1px solid var(--law-border);
+}
+.law-pending__item > .law-model__confirm {
+  flex-basis: 100%;
+  margin-top: 0;
+}
+
+.law-pending__space {
+  display: contents;
+}

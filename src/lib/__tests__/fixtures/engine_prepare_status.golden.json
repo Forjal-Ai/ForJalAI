@@ -1,0 +1,18 @@
+[
+  {
+    "inProgress": true,
+    "installationId": "app-basalt-0123456789abcdef",
+    "startedAtMs": 1700000000000,
+    "progress": {
+      "phase": "installingPackages",
+      "packagesCollected": 5,
+      "packagesTotal": 9
+    }
+  },
+  {
+    "inProgress": false,
+    "installationId": null,
+    "startedAtMs": null,
+    "progress": null
+  }
+]

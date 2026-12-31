@@ -1,0 +1,114 @@
+{
+  "installationId": "app-basalt-0123456789abcdef",
+  "engineId": "basalt",
+  "version": "0.7.2",
+  "installDir": "C:\\ficticio\\instalaciones\\engines\\basalt\\0.7.2",
+  "phasesCompleted": [
+    "creatingEnvironment",
+    "installingPackages",
+    "verifyingEnvironment"
+  ],
+  "packagesCollected": 9,
+  "packagesTotal": 9,
+  "spaceCheck": {
+    "code": "prepare.space.checked",
+    "params": {
+      "free": {
+        "code": "common.data.literal",
+        "params": {
+          "text": "100 GiB"
+        }
+      },
+      "needed": {
+        "code": "common.data.literal",
+        "params": {
+          "text": "2 GiB"
+        }
+      }
+    }
+  },
+  "ready": false,
+  "dependencies": {
+    "exePath": "C:\\ficticio\\instalaciones\\engines\\basalt\\0.7.2\\bin\\basalt.exe",
+    "engineId": "basalt",
+    "version": "0.7.2",
+    "appManaged": true,
+    "ready": false,
+    "pendingCount": 1,
+    "checks": [
+      {
+        "requirementId": "python-venv",
+        "name": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "Python 3.12+ en la .venv de la instalación"
+          }
+        },
+        "checkType": "pythonVenv",
+        "minVersion": "3.12",
+        "status": "satisfied",
+        "provision": "appManaged",
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "La .venv de la instalación usa Python 3.12.10."
+          }
+        },
+        "foundPaths": [
+          "C:\\ficticio\\instalaciones\\engines\\basalt\\0.7.2\\.venv"
+        ],
+        "evidenceSource": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "docs/platforms.md"
+          }
+        },
+        "guidance": null,
+        "simpleLabel": {
+          "code": "dependency.label.pythonVenv",
+          "params": {}
+        }
+      },
+      {
+        "requirementId": "cuda-13-runtime-libraries-windows",
+        "name": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "CUDA 13: bibliotecas de runtime"
+          }
+        },
+        "checkType": "sharedLibrary",
+        "minVersion": null,
+        "status": "missing",
+        "provision": "userAction",
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "No se encontró(ron) las bibliotecas."
+          }
+        },
+        "foundPaths": [],
+        "evidenceSource": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "README.md"
+          }
+        },
+        "guidance": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "Deja disponibles las bibliotecas CUDA 13."
+          }
+        },
+        "simpleLabel": {
+          "code": "dependency.label.cudaVersion",
+          "params": {
+            "major": "13"
+          }
+        }
+      }
+    ],
+    "notes": []
+  },
+  "finishedAtMs": 1700000000000
+}

@@ -1,0 +1,84 @@
+{
+  "dataFolder": {
+    "path": "C:\\ficticio\\Strata-data",
+    "source": "default"
+  },
+  "mainInstall": {
+    "configCount": 7,
+    "path": "C:\\ficticio\\install",
+    "source": "explicit"
+  },
+  "places": [
+    {
+      "configCount": 7,
+      "path": "C:\\ficticio\\install",
+      "source": "explicit"
+    }
+  ],
+  "runConfigs": [
+    {
+      "arch": "qwen35",
+      "gpu": null,
+      "modelName": "Inkling-2-Mini GSQ-RCO-IQ3_S",
+      "path": "C:\\ficticio\\install\\strata-inkling-2-mini-gsq-rco-iq3_s.json",
+      "placeSource": "explicit",
+      "port": 8090,
+      "tag": "inkling-2-mini-gsq-rco-iq3_s"
+    },
+    {
+      "arch": "qwen35",
+      "gpu": null,
+      "modelName": "Inkling-2-Mini SQ-10",
+      "path": "C:\\ficticio\\install\\strata-inkling-2-mini-sq-10.json",
+      "placeSource": "explicit",
+      "port": 8090,
+      "tag": "inkling-2-mini-sq-10"
+    },
+    {
+      "arch": "qwen35",
+      "gpu": null,
+      "modelName": "Inkling-2-Mini SQ-15",
+      "path": "C:\\ficticio\\install\\strata-inkling-2-mini-sq-15.json",
+      "placeSource": "explicit",
+      "port": 8090,
+      "tag": "inkling-2-mini-sq-15"
+    },
+    {
+      "arch": "qwen35",
+      "gpu": null,
+      "modelName": "Inkling-2-Mini SQ-20",
+      "path": "C:\\ficticio\\install\\strata-inkling-2-mini-sq-20.json",
+      "placeSource": "explicit",
+      "port": 8090,
+      "tag": "inkling-2-mini-sq-20"
+    },
+    {
+      "arch": "qwen35",
+      "gpu": null,
+      "modelName": "Inkling-2-Mini UD-Q4_K_XL",
+      "path": "C:\\ficticio\\install\\strata-inkling-2-mini-ud-q4_k_xl.json",
+      "placeSource": "explicit",
+      "port": 8090,
+      "tag": "inkling-2-mini-ud-q4_k_xl"
+    },
+    {
+      "arch": "qwen35",
+      "gpu": null,
+      "modelName": "Ornith-1.5-35B-A3B Q4_K_M",
+      "path": "C:\\ficticio\\install\\strata-ornith-q4_k_m.json",
+      "placeSource": "explicit",
+      "port": 8090,
+      "tag": "ornith-q4_k_m"
+    }
+  ],
+  "scannedAtMs": 1700000000000,
+  "schemaVersion": 1,
+  "warnings": [
+    {
+      "code": "strata.scan.unreadable",
+      "params": {
+        "path": "C:\\ficticio\\install\\strata-mala.json"
+      }
+    }
+  ]
+}

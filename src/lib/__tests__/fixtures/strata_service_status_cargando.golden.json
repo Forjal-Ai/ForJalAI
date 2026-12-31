@@ -1,0 +1,24 @@
+{
+  "state": "starting",
+  "generation": 3,
+  "engine": "strata",
+  "profileId": "strata-golden-cargando",
+  "pid": 4242,
+  "exitCode": null,
+  "uptimeMs": 12000,
+  "lastError": null,
+  "lifecycle": {
+    "events": [
+      {
+        "event": "starting",
+        "profile": null,
+        "modelId": "Qwen3.8-Flash-Next",
+        "pid": 4242
+      }
+    ],
+    "garbageLines": 0,
+    "truncatedLines": 0
+  },
+  "failure": null,
+  "startingDetail": "loadingModel"
+}

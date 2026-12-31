@@ -1,0 +1,176 @@
+/* Panel experimental de IPC — infraestructura de pruebas (T0.I3.3).
+   Usa exclusivamente tokens de styles/tokens.css. */
+
+/* T0.I3.3-D: el panel se renderiza directamente bajo `#root` (sin el área de
+   contenido de AppShell, que es el único scroll de la app normal) y el body
+   tiene `overflow: hidden`: sin esto, el contenido que crece NO tiene
+   desplazamiento vertical efectivo. El panel es su propio scroll. */
+.law-experimental {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-4);
+  padding: var(--law-space-4);
+  height: 100%;
+  overflow-y: auto;
+}
+
+.law-experimental__banner {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-3);
+  padding: var(--law-space-3);
+  border: 1px solid var(--law-border-strong);
+  border-left: 3px solid var(--law-warning);
+  border-radius: var(--law-radius-sm);
+  background: var(--law-warning-soft);
+  color: var(--law-text);
+}
+
+.law-experimental__error {
+  padding: var(--law-space-2) var(--law-space-3);
+  border: 1px solid var(--law-border-strong);
+  border-left: 3px solid var(--law-danger);
+  background: var(--law-danger-soft);
+  border-radius: var(--law-radius-sm);
+  color: var(--law-text);
+}
+
+.law-experimental__notice {
+  padding: var(--law-space-2) var(--law-space-3);
+  border: 1px solid var(--law-border-strong);
+  border-left: 3px solid var(--law-primary);
+  background: var(--law-primary-soft);
+  border-radius: var(--law-radius-sm);
+  color: var(--law-text);
+}
+
+.law-experimental__muted {
+  color: var(--law-text-muted);
+}
+
+.law-experimental__status {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--law-space-3);
+  margin: 0;
+}
+
+.law-experimental__status dt {
+  font-size: 0.8rem;
+  color: var(--law-text-muted);
+  margin-bottom: var(--law-space-1);
+}
+
+.law-experimental__status dd {
+  margin: 0;
+  font-family: var(--law-font-mono);
+  font-size: 0.85rem;
+  word-break: break-word;
+}
+
+.law-experimental__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-2);
+}
+
+.law-experimental__input {
+  flex: 1;
+  min-width: 200px;
+  padding: var(--law-space-2) var(--law-space-3);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-sm);
+  background: var(--law-surface);
+  color: var(--law-text);
+  font-family: var(--law-font);
+}
+
+.law-experimental__messages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  margin-top: var(--law-space-3);
+}
+
+.law-experimental__message {
+  padding: var(--law-space-2) var(--law-space-3);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-sm);
+  background: var(--law-surface);
+}
+
+.law-experimental__message-head {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  flex-wrap: wrap;
+}
+
+.law-experimental__message-body {
+  margin-top: var(--law-space-1);
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.law-experimental__message-meta {
+  margin-top: var(--law-space-1);
+  color: var(--law-text-muted);
+  font-size: 0.8rem;
+  word-break: break-word;
+}
+
+.law-experimental__message-error {
+  color: var(--law-danger-text);
+  word-break: break-word;
+}
+
+.law-experimental__turn-state {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  flex-wrap: wrap;
+  margin-top: var(--law-space-3);
+}
+
+.law-experimental__select {
+  min-width: 260px;
+}
+
+.law-experimental__stream {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  margin-top: var(--law-space-3);
+}
+
+.law-experimental__stream-block strong {
+  display: block;
+  margin-bottom: var(--law-space-1);
+  color: var(--law-text-muted);
+  font-size: 0.8rem;
+}
+
+.law-experimental__stream-block pre {
+  margin: 0;
+  padding: var(--law-space-2) var(--law-space-3);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-sm);
+  background: var(--law-surface);
+  color: var(--law-text);
+  font-family: var(--law-font-mono);
+  font-size: 0.85rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 200px;
+  overflow: auto;
+}
+
+.law-experimental__terminal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  margin-top: var(--law-space-3);
+  padding-top: var(--law-space-3);
+  border-top: 1px solid var(--law-border);
+}

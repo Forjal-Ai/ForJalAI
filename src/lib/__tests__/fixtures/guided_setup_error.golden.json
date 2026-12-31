@@ -1,0 +1,72 @@
+[
+  {
+    "code": "factsUnavailable",
+    "message": {
+      "code": "common.data.literal",
+      "params": {
+        "text": "No pudimos leer los datos de tu equipo."
+      }
+    }
+  },
+  {
+    "code": "exeMissing",
+    "message": {
+      "code": "guided.error.exeMissing",
+      "params": {
+        "path": "basalt.exe"
+      }
+    }
+  },
+  {
+    "code": "exeNotFile",
+    "message": {
+      "code": "guided.error.notFile",
+      "params": {
+        "path": "basalt.exe"
+      }
+    }
+  },
+  {
+    "code": "exeNotRecognized",
+    "message": {
+      "code": "guided.error.exeNotRecognized",
+      "params": {
+        "path": "otro.exe"
+      }
+    }
+  },
+  {
+    "code": "modelMissing",
+    "message": {
+      "code": "guided.error.modelMissing",
+      "params": {
+        "path": "modelo.basalt"
+      }
+    }
+  },
+  {
+    "code": "modelNotFile",
+    "message": {
+      "code": "guided.error.notFile",
+      "params": {
+        "path": "modelo.basalt"
+      }
+    }
+  },
+  {
+    "code": "noFreePort",
+    "message": {
+      "code": "guided.error.noFreePort",
+      "params": {}
+    }
+  },
+  {
+    "code": "internalError",
+    "message": {
+      "code": "guided.error.suggestFailed",
+      "params": {
+        "error": "error de prueba."
+      }
+    }
+  }
+]

@@ -1,0 +1,878 @@
+{
+  "engineId": "basalt",
+  "engineName": "Basalt",
+  "installation": {
+    "exePath": "C:\\ficticio\\instalaciones\\engines\\basalt\\0.7.2\\bin\\basalt.exe",
+    "version": "0.7.2",
+    "appManaged": true,
+    "ready": true,
+    "pending": [
+      {
+        "simpleLabel": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "Bibliotecas del entorno"
+          }
+        },
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "Faltan 2 bibliotecas fijadas en el entorno del motor."
+          }
+        },
+        "guidance": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "Ejecuta la preparación desde «Instalaciones locales»."
+          }
+        }
+      }
+    ]
+  },
+  "model": {
+    "name": "Qwen4-35B-A3B-NVFP4.basalt",
+    "path": "C:\\ficticio\\modelos\\Qwen4-35B-A3B-NVFP4\\Qwen4-35B-A3B-NVFP4.basalt",
+    "folder": "C:\\ficticio\\modelos\\Qwen4-35B-A3B-NVFP4",
+    "sizeBytes": 34359738368
+  },
+  "profile": {
+    "id": "",
+    "name": "Basalt 0.7.2 · Qwen4-35B-A3B-NVFP4",
+    "exePath": "C:\\IA-Local\\Engines\\basalt\\0.7.2\\bin\\basalt.exe",
+    "pythonPath": "C:\\IA-Local\\Engines\\basalt\\0.7.2\\.venv\\Scripts\\python.exe",
+    "modelPath": "C:\\IA-Local\\Models\\Qwen4-35B-A3B-NVFP4.basalt",
+    "port": 8080,
+    "maxContext": 1048576,
+    "gpu": {
+      "kind": "cards",
+      "cards": [
+        0,
+        1
+      ]
+    },
+    "gpuMode": "peer",
+    "gpuShare": [],
+    "peerReserveMib": 600,
+    "kv": "int8",
+    "kvResident": 0,
+    "expertCache": {
+      "mode": "auto"
+    },
+    "vramReserveMib": 700,
+    "ramReserveMib": 2048,
+    "residentExperts": false,
+    "parallel": 1,
+    "slotFullContext": false
+  },
+  "entries": [
+    {
+      "field": "family",
+      "label": {
+        "code": "guided.label.family",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.family",
+        "params": {
+          "architecture": "qwen4exp",
+          "model": "Qwen4-35B-A3B"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.family",
+        "params": {
+          "model": "Qwen4-35B-A3B"
+        }
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.familyTable",
+        "params": {
+          "source": {
+            "code": "common.data.literal",
+            "params": {
+              "text": "docs/models/qwen4-35b-a3b.md §Memory and cards"
+            }
+          },
+          "version": "basalt-0.7.2"
+        }
+      }
+    },
+    {
+      "field": "name",
+      "label": {
+        "code": "guided.label.name",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "Basalt 0.7.2 · Qwen4-35B-A3B-NVFP4"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.name",
+        "params": {}
+      },
+      "certainty": "prudentDefault",
+      "evidence": {
+        "code": "guided.evidence.name",
+        "params": {}
+      }
+    },
+    {
+      "field": "exePath",
+      "label": {
+        "code": "guided.label.exePath",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "C:\\IA-Local\\Engines\\basalt\\0.7.2\\bin\\basalt.exe"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.exePath",
+        "params": {}
+      },
+      "certainty": "machineFact",
+      "evidence": {
+        "code": "guided.evidence.exePath",
+        "params": {}
+      }
+    },
+    {
+      "field": "pythonPath",
+      "label": {
+        "code": "guided.label.pythonPath",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "C:\\IA-Local\\Engines\\basalt\\0.7.2\\.venv\\Scripts\\python.exe"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.pythonPath",
+        "params": {}
+      },
+      "certainty": "machineFact",
+      "evidence": {
+        "code": "guided.evidence.pythonPath",
+        "params": {}
+      }
+    },
+    {
+      "field": "modelPath",
+      "label": {
+        "code": "guided.label.modelPath",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "C:\\IA-Local\\Models\\Qwen4-35B-A3B-NVFP4.basalt"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.modelPath",
+        "params": {}
+      },
+      "certainty": "machineFact",
+      "evidence": {
+        "code": "guided.evidence.modelPath",
+        "params": {}
+      }
+    },
+    {
+      "field": "gpu",
+      "label": {
+        "code": "guided.label.gpu",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "0, 1"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.gpuSeveral",
+        "params": {
+          "count": 2
+        }
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.gpu",
+        "params": {}
+      }
+    },
+    {
+      "field": "gpuMode",
+      "label": {
+        "code": "guided.label.gpuMode",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "peer"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.modePeer",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.gpuMode",
+        "params": {}
+      }
+    },
+    {
+      "field": "port",
+      "label": {
+        "code": "guided.label.port",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "8080"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.port",
+        "params": {}
+      },
+      "certainty": "prudentDefault",
+      "evidence": {
+        "code": "guided.evidence.port",
+        "params": {}
+      }
+    },
+    {
+      "field": "maxContext",
+      "label": {
+        "code": "guided.label.maxContext",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.tokens",
+        "params": {
+          "tokens": 1048576
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.contextLargest",
+        "params": {
+          "kv": "int8",
+          "maxContext": 1048576,
+          "model": "Qwen4-35B-A3B"
+        }
+      },
+      "certainty": "estimated",
+      "evidence": {
+        "code": "guided.evidence.contextFamily",
+        "params": {
+          "contextSource": {
+            "code": "common.data.literal",
+            "params": {
+              "text": "docs/models/qwen4-35b-a3b.md §Settings («Default 8,192, up to 1,048,576»)"
+            }
+          },
+          "source": {
+            "code": "common.data.literal",
+            "params": {
+              "text": "docs/models/qwen4-35b-a3b.md §Memory and cards"
+            }
+          },
+          "version": "basalt-0.7.2"
+        }
+      }
+    },
+    {
+      "field": "kv",
+      "label": {
+        "code": "guided.label.kv",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "int8"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.kvRecommended",
+        "params": {
+          "kv": "int8",
+          "model": "Qwen4-35B-A3B"
+        }
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.kvFamily",
+        "params": {
+          "source": {
+            "code": "common.data.literal",
+            "params": {
+              "text": "docs/models/qwen4-35b-a3b.md §Memory and cards"
+            }
+          }
+        }
+      }
+    },
+    {
+      "field": "pleIo",
+      "label": {
+        "code": "guided.label.pleIo",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.pleIoDefault",
+        "params": {}
+      },
+      "explanation": {
+        "code": "guided.explain.pleIo",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.pleIo",
+        "params": {}
+      }
+    },
+    {
+      "field": "kvResident",
+      "label": {
+        "code": "guided.label.kvResident",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.count",
+        "params": {
+          "count": 0
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.residentZeroMin",
+        "params": {
+          "minCells": 20480
+        }
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.kvResidentFamily",
+        "params": {}
+      }
+    },
+    {
+      "field": "expertCache",
+      "label": {
+        "code": "guided.label.expertCache",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.expertsAuto",
+        "params": {}
+      },
+      "explanation": {
+        "code": "guided.explain.expertCache",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.expertCache",
+        "params": {}
+      }
+    },
+    {
+      "field": "vramReserveMib",
+      "label": {
+        "code": "guided.label.vramReserveMib",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.mib",
+        "params": {
+          "mib": 700
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.vramReserve",
+        "params": {}
+      },
+      "certainty": "prudentDefault",
+      "evidence": {
+        "code": "guided.evidence.vramReserve",
+        "params": {}
+      }
+    },
+    {
+      "field": "ramReserveMib",
+      "label": {
+        "code": "guided.label.ramReserveMib",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.mib",
+        "params": {
+          "mib": 2048
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.ramReserve",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.ramReserve",
+        "params": {}
+      }
+    },
+    {
+      "field": "peerReserveMib",
+      "label": {
+        "code": "guided.label.peerReserveMib",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.mib",
+        "params": {
+          "mib": 600
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.peerReserve",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.peerReserve",
+        "params": {}
+      }
+    },
+    {
+      "field": "residentExperts",
+      "label": {
+        "code": "guided.label.residentExperts",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.noFlag",
+        "params": {}
+      },
+      "explanation": {
+        "code": "guided.explain.residentExperts",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.residentExperts",
+        "params": {}
+      }
+    },
+    {
+      "field": "parallel",
+      "label": {
+        "code": "guided.label.parallel",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "1"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.parallel",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.parallel",
+        "params": {}
+      }
+    },
+    {
+      "field": "slotFullContext",
+      "label": {
+        "code": "guided.label.slotFullContext",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.retired",
+        "params": {}
+      },
+      "explanation": {
+        "code": "guided.explain.slotFullContext",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.slotFullContext",
+        "params": {}
+      }
+    },
+    {
+      "field": "fit",
+      "label": {
+        "code": "guided.label.fit",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.fits",
+        "params": {}
+      },
+      "explanation": {
+        "code": "guided.estimate.plan",
+        "params": {
+          "cache": [
+            {
+              "code": "guided.estimate.perCell",
+              "params": {
+                "cellBytes": 1056.0,
+                "layers": 10,
+                "positionBytes": 10560.0
+              }
+            },
+            {
+              "code": "guided.estimate.draft",
+              "params": {
+                "bytes": 1200.0
+              }
+            }
+          ],
+          "cacheBytes": 12331253760,
+          "context": 1048576,
+          "notes": [
+            {
+              "code": "guided.estimate.cacheOnCards",
+              "params": {
+                "bytes": 12331253760
+              }
+            },
+            {
+              "code": "guided.estimate.sections",
+              "params": {
+                "coreBytes": 4442816512,
+                "drafterBytes": 1409286144,
+                "expertsBytes": 10739515392,
+                "ngramBytes": 17179869184,
+                "unclassifiedBytes": 0,
+                "visionBytes": 335544320
+              }
+            },
+            {
+              "code": "guided.estimate.policyAllOnCards",
+              "params": {}
+            },
+            {
+              "code": "guided.estimate.ngramOnDisk",
+              "params": {
+                "bytes": 17179869184
+              }
+            }
+          ],
+          "peerReserveMib": 600,
+          "poolMib": 4096,
+          "positionBytes": 11760.0,
+          "ramBytes": 68719476736,
+          "ramReserveMib": 2048,
+          "vramBytes": 34359738368,
+          "vramReserveMib": 700,
+          "weightsBytes": 34359738368
+        }
+      },
+      "certainty": "estimated",
+      "evidence": {
+        "code": "guided.evidence.fit",
+        "params": {}
+      }
+    }
+  ],
+  "fit": {
+    "fits": true,
+    "weightsBytes": 34359738368,
+    "vramTotalBytes": 34359738368,
+    "ramAvailableBytes": 68719476736,
+    "usableBytes": 100197728256,
+    "kvPerTokenKnown": true,
+    "summary": {
+      "code": "guided.verdict.cardsDisk",
+      "params": {
+        "cards": 2,
+        "disk": {
+          "code": "guided.verdict.diskSsd",
+          "params": {}
+        }
+      }
+    },
+    "estimate": {
+      "code": "guided.estimate.plan",
+      "params": {
+        "cache": [
+          {
+            "code": "guided.estimate.perCell",
+            "params": {
+              "cellBytes": 1056.0,
+              "layers": 10,
+              "positionBytes": 10560.0
+            }
+          },
+          {
+            "code": "guided.estimate.draft",
+            "params": {
+              "bytes": 1200.0
+            }
+          }
+        ],
+        "cacheBytes": 12331253760,
+        "context": 1048576,
+        "notes": [
+          {
+            "code": "guided.estimate.cacheOnCards",
+            "params": {
+              "bytes": 12331253760
+            }
+          },
+          {
+            "code": "guided.estimate.sections",
+            "params": {
+              "coreBytes": 4442816512,
+              "drafterBytes": 1409286144,
+              "expertsBytes": 10739515392,
+              "ngramBytes": 17179869184,
+              "unclassifiedBytes": 0,
+              "visionBytes": 335544320
+            }
+          },
+          {
+            "code": "guided.estimate.policyAllOnCards",
+            "params": {}
+          },
+          {
+            "code": "guided.estimate.ngramOnDisk",
+            "params": {
+              "bytes": 17179869184
+            }
+          }
+        ],
+        "peerReserveMib": 600,
+        "poolMib": 4096,
+        "positionBytes": 11760.0,
+        "ramBytes": 68719476736,
+        "ramReserveMib": 2048,
+        "vramBytes": 34359738368,
+        "vramReserveMib": 700,
+        "weightsBytes": 34359738368
+      }
+    }
+  },
+  "memoryPlan": {
+    "levels": [
+      {
+        "level": "vram",
+        "description": {
+          "code": "guided.level.vram",
+          "params": {
+            "cache": {
+              "code": "guided.level.cacheFits",
+              "params": {}
+            },
+            "peerReserveMib": 600,
+            "vramBytes": 34359738368,
+            "vramReserveMib": 700,
+            "weights": {
+              "code": "guided.level.weightsBySection",
+              "params": {
+                "coreBytes": 4442816512,
+                "drafterBytes": 1409286144,
+                "expertsBytes": 10739515392,
+                "expertsOnCardsBytes": 10739515392,
+                "unclassifiedBytes": 0
+              }
+            }
+          }
+        },
+        "bytes": 28922871808,
+        "evidence": {
+          "code": "guided.evidence.vramSections",
+          "params": {
+            "source": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "docs/models/qwen4-35b-a3b.md §Memory and cards"
+              }
+            }
+          }
+        },
+        "certainty": "estimated"
+      },
+      {
+        "level": "ram",
+        "description": {
+          "code": "guided.level.ram",
+          "params": {
+            "parts": [
+              {
+                "code": "guided.level.ramOnlyReserves",
+                "params": {}
+              }
+            ],
+            "poolMib": 4096,
+            "ramReserveMib": 2048
+          }
+        },
+        "bytes": 6442450944,
+        "evidence": {
+          "code": "guided.evidence.ram",
+          "params": {
+            "notes": [
+              {
+                "code": "guided.evidence.ramExperts",
+                "params": {
+                  "model": "Qwen4-35B-A3B",
+                  "source": {
+                    "code": "common.data.literal",
+                    "params": {
+                      "text": "docs/models/qwen4-35b-a3b.md §Memory and cards"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        },
+        "certainty": "estimated"
+      },
+      {
+        "level": "ssd",
+        "description": {
+          "code": "guided.level.ssdNgramSized",
+          "params": {
+            "bytes": 17179869184
+          }
+        },
+        "bytes": 536870912000,
+        "evidence": {
+          "code": "guided.evidence.diskNgram",
+          "params": {
+            "bytes": 17179869184,
+            "source": {
+              "code": "cite.basalt.diskQwen4",
+              "params": {}
+            }
+          }
+        },
+        "certainty": "machineFact"
+      }
+    ],
+    "verdict": "cardsRamDisk",
+    "verdictSimple": {
+      "code": "guided.verdict.cardsDisk",
+      "params": {
+        "cards": 2,
+        "disk": {
+          "code": "guided.verdict.diskSsd",
+          "params": {}
+        }
+      }
+    },
+    "estimate": {
+      "code": "guided.estimate.plan",
+      "params": {
+        "cache": [
+          {
+            "code": "guided.estimate.perCell",
+            "params": {
+              "cellBytes": 1056.0,
+              "layers": 10,
+              "positionBytes": 10560.0
+            }
+          },
+          {
+            "code": "guided.estimate.draft",
+            "params": {
+              "bytes": 1200.0
+            }
+          }
+        ],
+        "cacheBytes": 12331253760,
+        "context": 1048576,
+        "notes": [
+          {
+            "code": "guided.estimate.cacheOnCards",
+            "params": {
+              "bytes": 12331253760
+            }
+          },
+          {
+            "code": "guided.estimate.sections",
+            "params": {
+              "coreBytes": 4442816512,
+              "drafterBytes": 1409286144,
+              "expertsBytes": 10739515392,
+              "ngramBytes": 17179869184,
+              "unclassifiedBytes": 0,
+              "visionBytes": 335544320
+            }
+          },
+          {
+            "code": "guided.estimate.policyAllOnCards",
+            "params": {}
+          },
+          {
+            "code": "guided.estimate.ngramOnDisk",
+            "params": {
+              "bytes": 17179869184
+            }
+          }
+        ],
+        "peerReserveMib": 600,
+        "poolMib": 4096,
+        "positionBytes": 11760.0,
+        "ramBytes": 68719476736,
+        "ramReserveMib": 2048,
+        "vramBytes": 34359738368,
+        "vramReserveMib": 700,
+        "weightsBytes": 34359738368
+      }
+    }
+  },
+  "excludedGpus": [],
+  "simpleSummary": [
+    {
+      "code": "guided.verdict.cardsDisk",
+      "params": {
+        "cards": 2,
+        "disk": {
+          "code": "guided.verdict.diskSsd",
+          "params": {}
+        }
+      }
+    },
+    {
+      "code": "guided.summary.context",
+      "params": {
+        "pages": 1638,
+        "tokens": 1048576
+      }
+    },
+    {
+      "code": "guided.summary.estimates",
+      "params": {}
+    }
+  ],
+  "warnings": [
+    {
+      "code": "guided.warning.manifestMissing",
+      "params": {}
+    }
+  ],
+  "suggestedAtMs": 1700000000000
+}

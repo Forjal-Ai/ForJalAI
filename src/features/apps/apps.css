@@ -1,0 +1,584 @@
+/* Aplicaciones (T9, fase 2) — usa exclusivamente tokens de styles/tokens.css. El verde es
+   para «encerrada», que lo hace cumplir Windows; el ámbar, para lo que conviene mirar; el
+   neón, solo para la que está en marcha y para lo que espera tu permiso. */
+
+/* ═══════════════ La pestaña ═══════════════ */
+
+.law-app-master {
+  padding: var(--law-space-3) var(--law-space-4);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-lg);
+  background: linear-gradient(var(--law-sheen), transparent 140px) var(--law-surface);
+}
+.law-app-list--off .law-skill-row__name,
+.law-app-list--off .law-app-facts {
+  opacity: 0.65;
+}
+.law-skill-tag > svg {
+  flex: none;
+}
+.law-app-tag--good {
+  background: var(--law-success-soft);
+  color: var(--law-success-text);
+}
+.law-app-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--law-neon-text);
+  font-size: var(--law-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.law-app-live::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--law-neon);
+  box-shadow: var(--law-neon-glow);
+}
+.law-app-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--law-space-4);
+  margin-top: 2px;
+}
+.law-app-facts > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+.law-app-facts__all {
+  color: var(--law-warning-text);
+}
+.law-app-installing {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--law-space-1) var(--law-space-3);
+  margin-top: var(--law-space-1);
+}
+.law-app-installing__text {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+.law-app-installing > progress {
+  grid-column: 1 / -1;
+  width: 100%;
+}
+
+/* ═══════════════ Una por dentro ═══════════════ */
+
+.law-app-section {
+  margin-top: var(--law-space-2);
+  font-size: var(--law-text-md);
+  font-weight: 600;
+}
+.law-app-access,
+.law-app-tools {
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+}
+.law-app-access {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  padding: var(--law-space-3) var(--law-space-4);
+}
+.law-app-choice {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0 var(--law-space-3);
+  cursor: pointer;
+}
+.law-app-choice > input,
+.law-app-tool__pick > input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--law-primary);
+}
+.law-app-choice__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--law-space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.law-app-choice__text {
+  grid-column: 2;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+/* Lo de dentro va debajo del texto, no del círculo. */
+.law-app-access__inside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  margin-left: calc(16px + var(--law-space-3));
+}
+.law-app-line {
+  display: grid;
+  grid-template-columns: 5.5rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--law-space-1) var(--law-space-3);
+}
+.law-app-line__label {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-app-line__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  min-width: 0;
+}
+.law-app-folder {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  width: 100%;
+}
+.law-app-folder__path {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: var(--law-space-2);
+  min-width: 0;
+  min-height: 32px;
+  padding: 0 var(--law-space-3);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-sm);
+  background: var(--law-surface);
+  font-size: var(--law-text-sm);
+}
+.law-app-folder__path > svg {
+  flex: none;
+  color: var(--law-text-muted);
+}
+.law-app-folder__path > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.law-app-folder > .law-select__control {
+  flex: none;
+  min-height: 32px;
+  border-radius: var(--law-radius-sm);
+  font-size: var(--law-text-sm);
+}
+.law-app-folder > .law-skill-row__more {
+  flex: none;
+}
+.law-app-internet {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-3);
+}
+.law-app-hint {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-app-key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-2);
+  width: 100%;
+}
+.law-app-key__name {
+  overflow-wrap: anywhere;
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+}
+.law-app-key__saved {
+  color: var(--law-success-text);
+  font-size: var(--law-text-sm);
+}
+.law-app-key > input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  max-width: 22rem;
+  min-height: 32px;
+  padding: 0 11px;
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-sm);
+  background: var(--law-surface);
+  color: var(--law-text);
+  font-size: var(--law-text-sm);
+}
+.law-app-key > input:focus-visible {
+  border-color: var(--law-neon);
+  outline: 2px solid var(--law-neon-soft);
+  outline-offset: 0;
+}
+.law-app-start > summary {
+  cursor: pointer;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-app-start > .law-skill-form {
+  margin-top: var(--law-space-3);
+}
+.law-app-start__save {
+  align-self: flex-start;
+}
+.law-skill-form .law-app-lines,
+.law-app-order {
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+}
+.law-app-order {
+  margin: 0;
+  max-height: 10rem;
+  overflow: auto;
+  padding: var(--law-space-2) var(--law-space-3);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.law-app-blanks {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.law-app-blanks > legend {
+  padding: 0 0 6px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.law-app-blanks > p {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-app-starting {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-3);
+}
+.law-app-warning {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  padding: var(--law-space-2) var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  background: var(--law-warning-soft);
+  font-size: var(--law-text-sm);
+}
+.law-app-warning > svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--law-warning-text);
+}
+
+.law-app-more {
+  color: var(--law-primary-text);
+  white-space: nowrap;
+}
+.law-app-more:hover {
+  text-decoration: underline;
+}
+
+/* Sus herramientas */
+.law-app-tools__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--law-space-2);
+}
+.law-app-tools__all {
+  display: flex;
+  gap: var(--law-space-2);
+}
+.law-app-tool {
+  padding: var(--law-space-3) var(--law-space-4);
+}
+.law-app-tool + .law-app-tool {
+  border-top: 1px solid var(--law-border);
+}
+.law-app-tool__pick {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px var(--law-space-3);
+  cursor: pointer;
+}
+.law-app-tool__name {
+  overflow-wrap: anywhere;
+  font-family: var(--law-font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.law-app-tool__facts {
+  display: flex;
+  flex: 1 1 auto;
+  justify-content: space-between;
+  gap: var(--law-space-3);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.law-app-tool__about,
+.law-app-tool__changed,
+.law-app-tool > .law-diff {
+  margin-left: calc(16px + var(--law-space-3));
+}
+.law-app-tool__about {
+  max-width: 96ch;
+  overflow-wrap: anywhere;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+  white-space: pre-line;
+}
+.law-app-tool__changed {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  color: var(--law-warning-text);
+  font-size: var(--law-text-sm);
+}
+
+/* ═══════════════ El permiso ═══════════════ */
+
+.law-permit {
+  margin: var(--law-space-2) 0 var(--law-space-3);
+  /* `clip` y no `hidden`: con lo que se envía muy largo, los botones se quedan arriba. */
+  overflow: clip;
+  border: 1px solid var(--law-neon);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface);
+  box-shadow: var(--law-neon-glow);
+  animation: law-pop var(--law-duration-base) var(--law-ease-out);
+}
+.law-permit__head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  background: var(--law-surface);
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--law-space-2) var(--law-space-3);
+  padding: var(--law-space-3);
+  border-bottom: 1px solid var(--law-border);
+}
+.law-permit__what {
+  display: flex;
+  flex: 1 1 12rem;
+  align-items: center;
+  gap: var(--law-space-2);
+  min-width: 0;
+  font-size: 0.875rem;
+}
+.law-permit__what > svg {
+  flex: none;
+  color: var(--law-neon-text);
+}
+.law-permit__what > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.law-permit__what strong {
+  font-weight: 600;
+}
+.law-permit__what code {
+  font-family: var(--law-font-mono);
+}
+.law-permit__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-2);
+}
+.law-permit__foot {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  padding: var(--law-space-2) var(--law-space-3);
+  border-top: 1px solid var(--law-border);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-permit__foot > svg {
+  flex: none;
+  margin-top: 2px;
+}
+.law-permit__foot--loose {
+  color: var(--law-warning-text);
+}
+.law-permit > .law-app-warning {
+  margin: 0 var(--law-space-3) var(--law-space-3);
+}
+.law-permit > .law-workspace__error {
+  padding: 0 var(--law-space-3) var(--law-space-2);
+}
+/* Lo que quiere ejecutar (T10, fase 1), entero. */
+.law-permit__command {
+  max-height: min(14rem, 32vh);
+  margin: 0;
+  overflow: auto;
+  padding: var(--law-space-3);
+  color: var(--law-text);
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+/* Los paquetes que quiere instalar (T10, fase 2). */
+.law-permit__packages {
+  display: grid;
+  gap: var(--law-space-3);
+  max-height: min(18rem, 40vh);
+  overflow: auto;
+  padding: var(--law-space-3);
+}
+.law-permit__packages h4 {
+  margin: 0 0 var(--law-space-1);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  font-weight: 600;
+}
+.law-permit__packages ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-1) var(--law-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.law-permit__packages li {
+  max-width: 100%;
+  padding: 2px var(--law-space-2);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-sm);
+  background: var(--law-surface-raised);
+  font-size: var(--law-text-sm);
+  overflow-wrap: anywhere;
+}
+.law-permit__packages code {
+  font-family: var(--law-font-mono);
+}
+.law-permit__order {
+  margin: 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  overflow-wrap: anywhere;
+}
+/* Lo que se envía, entero: si es largo, con su propia barra. */
+.law-args {
+  display: grid;
+  grid-template-columns: minmax(5rem, auto) minmax(0, 1fr);
+  gap: 2px var(--law-space-4);
+  max-height: min(18rem, 40vh);
+  margin: 0;
+  overflow-y: auto;
+  padding: var(--law-space-2) var(--law-space-3);
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+}
+.law-args > dt {
+  max-width: 14rem;
+  overflow-wrap: anywhere;
+  color: var(--law-text-muted);
+}
+.law-args > dd {
+  min-width: 0;
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.law-args__none {
+  padding: var(--law-space-2) var(--law-space-3);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+
+/* ═══════════════ En los pasos ═══════════════ */
+
+.law-app-step {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.law-app-step > summary {
+  cursor: pointer;
+}
+.law-app-step__no {
+  color: var(--law-text);
+}
+.law-app-step__inside {
+  margin: var(--law-space-1) 0 var(--law-space-2);
+  overflow: hidden;
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface);
+}
+.law-app-step__inside > * + * {
+  border-top: 1px solid var(--law-border);
+}
+.law-app-step__label {
+  padding: var(--law-space-2) var(--law-space-3) 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-app-step__label + .law-args,
+.law-app-step__label + .law-app-step__read {
+  border-top: 0;
+}
+.law-app-step__read {
+  max-height: min(18rem, 40vh);
+  margin: 0;
+  overflow: auto;
+  padding: var(--law-space-1) var(--law-space-3) var(--law-space-2);
+  color: var(--law-text);
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+/* ═══════════════ En el cuadro de escribir ═══════════════ */
+
+.law-apps-menu__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--law-space-3);
+}
+.law-apps-menu__size {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-apps-menu__row--plain {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.law-apps-menu__off {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--law-space-3);
+  padding: var(--law-space-2) var(--law-space-3);
+  font-size: var(--law-text-sm);
+}
+.law-slash__tag {
+  flex: none;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+
+/* Con poco ancho, el nombre del dato va encima. */
+@media (max-width: 700px) {
+  .law-app-line {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

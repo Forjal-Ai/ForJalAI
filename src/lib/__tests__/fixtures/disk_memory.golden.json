@@ -1,0 +1,46 @@
+{
+  "empty": {
+    "bytes": 0,
+    "choicesGb": [
+      0,
+      5,
+      10,
+      20,
+      50
+    ],
+    "conversations": 0,
+    "diskIsFull": false,
+    "enoughToday": false,
+    "maxGb": 10,
+    "otherEngine": true,
+    "strataBytes": 0
+  },
+  "recovered": {
+    "bytes": 391000000,
+    "recoveredMs": 520,
+    "rereadMs": 8210,
+    "works": true
+  },
+  "unknown": {
+    "bytes": null,
+    "recoveredMs": null,
+    "rereadMs": null,
+    "works": false
+  },
+  "used": {
+    "bytes": 3200000000,
+    "choicesGb": [
+      0,
+      5,
+      10,
+      20,
+      50
+    ],
+    "conversations": 9,
+    "diskIsFull": true,
+    "enoughToday": true,
+    "maxGb": 10,
+    "otherEngine": false,
+    "strataBytes": 1200000000
+  }
+}

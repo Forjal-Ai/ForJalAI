@@ -1,0 +1,29 @@
+[
+  {
+    "engineId": "llama-cpp",
+    "version": "1.2.0",
+    "installationId": "app-llama-cpp-1",
+    "problem": "unused",
+    "card": "Amd",
+    "madeFor": "nvidia",
+    "downloadBytes": 614539760
+  },
+  {
+    "engineId": "llama-cpp",
+    "version": "1.2.0",
+    "installationId": "app-llama-cpp-1",
+    "problem": "slower",
+    "card": null,
+    "madeFor": null,
+    "downloadBytes": null
+  },
+  {
+    "engineId": "strata",
+    "version": "1.2.0",
+    "installationId": "app-llama-cpp-1",
+    "problem": "missing",
+    "card": "Amd",
+    "madeFor": "nvidia",
+    "downloadBytes": null
+  }
+]

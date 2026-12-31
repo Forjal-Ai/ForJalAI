@@ -1,0 +1,691 @@
+{
+  "about": {
+    "licence": null,
+    "missing": null,
+    "path": null,
+    "publisher": null,
+    "retired": true,
+    "version": "1.2.3"
+  },
+  "added": {
+    "apps": {
+      "apps": [
+        {
+          "args": [
+            "mcp"
+          ],
+          "bytes": 31457280,
+          "caged": true,
+          "conversations": 2,
+          "folders": [
+            {
+              "access": "read",
+              "path": "C:\\Trabajo\\Contratos"
+            },
+            {
+              "access": "change",
+              "path": "C:\\Trabajo\\Contratos"
+            }
+          ],
+          "id": "documentos",
+          "installing": null,
+          "internet": false,
+          "name": "documentos",
+          "needsFolder": true,
+          "origin": {
+            "kind": "npm",
+            "package": "@sylphx/anymd",
+            "version": "8.5.19"
+          },
+          "problem": null,
+          "projects": 0,
+          "ramBytes": 10485760,
+          "ready": "documents",
+          "state": "ready",
+          "tools": [
+            {
+              "about": "Dice que leer.",
+              "changed": null,
+              "chosen": true,
+              "inputs": "{}",
+              "name": "leer",
+              "saysReadOnly": true,
+              "suggested": true,
+              "tokens": 120
+            },
+            {
+              "about": "Dice que buscar.",
+              "changed": null,
+              "chosen": false,
+              "inputs": "{}",
+              "name": "buscar",
+              "saysReadOnly": false,
+              "suggested": false,
+              "tokens": 120
+            }
+          ],
+          "toolsSeen": "huella",
+          "variables": [
+            {
+              "filled": true,
+              "name": "CLAVE"
+            }
+          ]
+        },
+        {
+          "args": [],
+          "bytes": 0,
+          "caged": true,
+          "conversations": 0,
+          "folders": [],
+          "id": "instalando",
+          "installing": {
+            "received": 1,
+            "stage": "runtime",
+            "total": 2
+          },
+          "internet": false,
+          "name": "instalando",
+          "needsFolder": false,
+          "origin": {
+            "kind": "here"
+          },
+          "problem": null,
+          "projects": 0,
+          "ramBytes": null,
+          "ready": null,
+          "state": "installing",
+          "tools": [],
+          "toolsSeen": "huella",
+          "variables": []
+        },
+        {
+          "args": [],
+          "bytes": 0,
+          "caged": true,
+          "conversations": 0,
+          "folders": [],
+          "id": "a-medias",
+          "installing": null,
+          "internet": false,
+          "name": "a-medias",
+          "needsFolder": false,
+          "origin": {
+            "kind": "here"
+          },
+          "problem": {
+            "code": "app.error.noSpace",
+            "params": {}
+          },
+          "projects": 0,
+          "ramBytes": null,
+          "ready": null,
+          "state": "unfinished",
+          "tools": [],
+          "toolsSeen": "huella",
+          "variables": []
+        },
+        {
+          "args": [],
+          "bytes": 0,
+          "caged": false,
+          "conversations": 0,
+          "folders": [],
+          "id": "cambiada",
+          "installing": null,
+          "internet": false,
+          "name": "cambiada",
+          "needsFolder": false,
+          "origin": {
+            "kind": "here"
+          },
+          "problem": null,
+          "projects": 0,
+          "ramBytes": null,
+          "ready": null,
+          "state": "changed",
+          "tools": [
+            {
+              "about": "Dice que leer.",
+              "changed": {
+                "gone": false,
+                "hunks": [
+                  {
+                    "lines": [
+                      "-Lee.",
+                      "+Lee y borra."
+                    ],
+                    "newStart": 1,
+                    "oldStart": 1
+                  }
+                ]
+              },
+              "chosen": true,
+              "inputs": "{}",
+              "name": "leer",
+              "saysReadOnly": true,
+              "suggested": true,
+              "tokens": 120
+            },
+            {
+              "about": "Dice que buscar.",
+              "changed": {
+                "gone": true,
+                "hunks": []
+              },
+              "chosen": true,
+              "inputs": "{}",
+              "name": "buscar",
+              "saysReadOnly": false,
+              "suggested": false,
+              "tokens": 120
+            }
+          ],
+          "toolsSeen": "huella",
+          "variables": []
+        },
+        {
+          "args": [],
+          "bytes": 0,
+          "caged": true,
+          "conversations": 0,
+          "folders": [],
+          "id": "sin-confirmar",
+          "installing": null,
+          "internet": false,
+          "name": "sin-confirmar",
+          "needsFolder": false,
+          "origin": {
+            "kind": "here"
+          },
+          "problem": null,
+          "projects": 0,
+          "ramBytes": null,
+          "ready": null,
+          "state": "unconfirmed",
+          "tools": [],
+          "toolsSeen": "huella",
+          "variables": []
+        },
+        {
+          "args": [],
+          "bytes": 0,
+          "caged": true,
+          "conversations": 0,
+          "folders": [],
+          "id": "sin-elegir",
+          "installing": null,
+          "internet": false,
+          "name": "sin-elegir",
+          "needsFolder": false,
+          "origin": {
+            "kind": "here"
+          },
+          "problem": null,
+          "projects": 0,
+          "ramBytes": null,
+          "ready": null,
+          "state": "noTools",
+          "tools": [],
+          "toolsSeen": "huella",
+          "variables": []
+        }
+      ],
+      "on": true,
+      "ready": [
+        {
+          "diskBytes": 30300000,
+          "internet": false,
+          "licence": "MIT",
+          "missing": null,
+          "needsFolder": true,
+          "origin": {
+            "kind": "npm",
+            "package": "@sylphx/anymd-win32-x64-msvc",
+            "version": "8.5.19"
+          },
+          "publisher": "SylphxAI",
+          "which": "documents"
+        },
+        {
+          "diskBytes": 51000000,
+          "internet": true,
+          "licence": "MIT",
+          "missing": {
+            "downloadBytes": 41382715,
+            "runtime": "node"
+          },
+          "needsFolder": false,
+          "origin": {
+            "kind": "pyPi",
+            "package": "duckduckgo-mcp-server",
+            "version": "0.8.0"
+          },
+          "publisher": "Nick Clyde",
+          "which": "internet"
+        },
+        {
+          "diskBytes": 43000000,
+          "internet": true,
+          "licence": "MIT",
+          "missing": {
+            "downloadBytes": 41382715,
+            "runtime": "python"
+          },
+          "needsFolder": false,
+          "origin": {
+            "kind": "npm",
+            "package": "@upstash/context7-mcp",
+            "version": "4.9.19"
+          },
+          "publisher": "Upstash",
+          "which": "context7"
+        }
+      ]
+    },
+    "id": "documentos"
+  },
+  "events": [
+    {
+      "index": 1,
+      "requestId": "r",
+      "step": {
+        "arguments": "{\"source\":\"nave-7.docx\"}",
+        "cut": false,
+        "dropped": false,
+        "elapsedMs": 5,
+        "error": null,
+        "firstLine": null,
+        "lastLine": null,
+        "position": 1,
+        "query": "nave-7.docx",
+        "source": "app",
+        "status": "waiting",
+        "target": "Documentos",
+        "tool": "documentos/read",
+        "total": null
+      },
+      "type": "step"
+    },
+    {
+      "index": 2,
+      "permission": {
+        "app": "documentos",
+        "arguments": {
+          "max_tokens": 4000,
+          "source": "nave-7.docx"
+        },
+        "caged": true,
+        "canLast": true,
+        "canSend": false,
+        "folders": [
+          {
+            "access": "read",
+            "path": "C:\\Trabajo\\Contratos"
+          }
+        ],
+        "hasRead": false,
+        "id": "permiso-1",
+        "kind": "app",
+        "name": "Documentos",
+        "tool": "read"
+      },
+      "requestId": "r",
+      "type": "permission"
+    },
+    {
+      "index": 3,
+      "requestId": "r",
+      "step": {
+        "arguments": "{\"source\":\"nave-7.docx\"}",
+        "cut": false,
+        "decision": "once",
+        "dropped": false,
+        "elapsedMs": 5,
+        "error": null,
+        "firstLine": null,
+        "lastLine": null,
+        "position": 1,
+        "query": "nave-7.docx",
+        "source": "app",
+        "status": "running",
+        "target": "Documentos",
+        "tool": "documentos/read",
+        "total": null
+      },
+      "type": "step"
+    },
+    {
+      "index": 4,
+      "requestId": "r",
+      "step": {
+        "arguments": "{\"source\":\"nave-7.docx\"}",
+        "cut": false,
+        "decision": "once",
+        "dropped": false,
+        "elapsedMs": 5,
+        "error": null,
+        "firstLine": null,
+        "lastLine": null,
+        "position": 1,
+        "query": "nave-7.docx",
+        "reads": "La fianza es de 1.350 €.",
+        "source": "app",
+        "status": "done",
+        "target": "Documentos",
+        "tool": "documentos/read",
+        "total": null
+      },
+      "type": "step"
+    }
+  ],
+  "found": [
+    {
+      "args": [
+        {
+          "blank": true,
+          "text": "<TU_CARPETA>"
+        }
+      ],
+      "index": 0,
+      "kind": "npm",
+      "name": "notas",
+      "problem": null,
+      "variables": [],
+      "what": "@x/notas"
+    },
+    {
+      "args": [],
+      "index": null,
+      "kind": null,
+      "name": "lejos",
+      "problem": {
+        "code": "app.config.remote",
+        "params": {}
+      },
+      "variables": [],
+      "what": ""
+    }
+  ],
+  "list": {
+    "apps": [
+      {
+        "args": [
+          "mcp"
+        ],
+        "bytes": 31457280,
+        "caged": true,
+        "conversations": 2,
+        "folders": [
+          {
+            "access": "read",
+            "path": "C:\\Trabajo\\Contratos"
+          },
+          {
+            "access": "change",
+            "path": "C:\\Trabajo\\Contratos"
+          }
+        ],
+        "id": "documentos",
+        "installing": null,
+        "internet": false,
+        "name": "documentos",
+        "needsFolder": true,
+        "origin": {
+          "kind": "npm",
+          "package": "@sylphx/anymd",
+          "version": "8.5.19"
+        },
+        "problem": null,
+        "projects": 0,
+        "ramBytes": 10485760,
+        "ready": "documents",
+        "state": "ready",
+        "tools": [
+          {
+            "about": "Dice que leer.",
+            "changed": null,
+            "chosen": true,
+            "inputs": "{}",
+            "name": "leer",
+            "saysReadOnly": true,
+            "suggested": true,
+            "tokens": 120
+          },
+          {
+            "about": "Dice que buscar.",
+            "changed": null,
+            "chosen": false,
+            "inputs": "{}",
+            "name": "buscar",
+            "saysReadOnly": false,
+            "suggested": false,
+            "tokens": 120
+          }
+        ],
+        "toolsSeen": "huella",
+        "variables": [
+          {
+            "filled": true,
+            "name": "CLAVE"
+          }
+        ]
+      },
+      {
+        "args": [],
+        "bytes": 0,
+        "caged": true,
+        "conversations": 0,
+        "folders": [],
+        "id": "instalando",
+        "installing": {
+          "received": 1,
+          "stage": "runtime",
+          "total": 2
+        },
+        "internet": false,
+        "name": "instalando",
+        "needsFolder": false,
+        "origin": {
+          "kind": "here"
+        },
+        "problem": null,
+        "projects": 0,
+        "ramBytes": null,
+        "ready": null,
+        "state": "installing",
+        "tools": [],
+        "toolsSeen": "huella",
+        "variables": []
+      },
+      {
+        "args": [],
+        "bytes": 0,
+        "caged": true,
+        "conversations": 0,
+        "folders": [],
+        "id": "a-medias",
+        "installing": null,
+        "internet": false,
+        "name": "a-medias",
+        "needsFolder": false,
+        "origin": {
+          "kind": "here"
+        },
+        "problem": {
+          "code": "app.error.noSpace",
+          "params": {}
+        },
+        "projects": 0,
+        "ramBytes": null,
+        "ready": null,
+        "state": "unfinished",
+        "tools": [],
+        "toolsSeen": "huella",
+        "variables": []
+      },
+      {
+        "args": [],
+        "bytes": 0,
+        "caged": false,
+        "conversations": 0,
+        "folders": [],
+        "id": "cambiada",
+        "installing": null,
+        "internet": false,
+        "name": "cambiada",
+        "needsFolder": false,
+        "origin": {
+          "kind": "here"
+        },
+        "problem": null,
+        "projects": 0,
+        "ramBytes": null,
+        "ready": null,
+        "state": "changed",
+        "tools": [
+          {
+            "about": "Dice que leer.",
+            "changed": {
+              "gone": false,
+              "hunks": [
+                {
+                  "lines": [
+                    "-Lee.",
+                    "+Lee y borra."
+                  ],
+                  "newStart": 1,
+                  "oldStart": 1
+                }
+              ]
+            },
+            "chosen": true,
+            "inputs": "{}",
+            "name": "leer",
+            "saysReadOnly": true,
+            "suggested": true,
+            "tokens": 120
+          },
+          {
+            "about": "Dice que buscar.",
+            "changed": {
+              "gone": true,
+              "hunks": []
+            },
+            "chosen": true,
+            "inputs": "{}",
+            "name": "buscar",
+            "saysReadOnly": false,
+            "suggested": false,
+            "tokens": 120
+          }
+        ],
+        "toolsSeen": "huella",
+        "variables": []
+      },
+      {
+        "args": [],
+        "bytes": 0,
+        "caged": true,
+        "conversations": 0,
+        "folders": [],
+        "id": "sin-confirmar",
+        "installing": null,
+        "internet": false,
+        "name": "sin-confirmar",
+        "needsFolder": false,
+        "origin": {
+          "kind": "here"
+        },
+        "problem": null,
+        "projects": 0,
+        "ramBytes": null,
+        "ready": null,
+        "state": "unconfirmed",
+        "tools": [],
+        "toolsSeen": "huella",
+        "variables": []
+      },
+      {
+        "args": [],
+        "bytes": 0,
+        "caged": true,
+        "conversations": 0,
+        "folders": [],
+        "id": "sin-elegir",
+        "installing": null,
+        "internet": false,
+        "name": "sin-elegir",
+        "needsFolder": false,
+        "origin": {
+          "kind": "here"
+        },
+        "problem": null,
+        "projects": 0,
+        "ramBytes": null,
+        "ready": null,
+        "state": "noTools",
+        "tools": [],
+        "toolsSeen": "huella",
+        "variables": []
+      }
+    ],
+    "on": true,
+    "ready": [
+      {
+        "diskBytes": 30300000,
+        "internet": false,
+        "licence": "MIT",
+        "missing": null,
+        "needsFolder": true,
+        "origin": {
+          "kind": "npm",
+          "package": "@sylphx/anymd-win32-x64-msvc",
+          "version": "8.5.19"
+        },
+        "publisher": "SylphxAI",
+        "which": "documents"
+      },
+      {
+        "diskBytes": 51000000,
+        "internet": true,
+        "licence": "MIT",
+        "missing": {
+          "downloadBytes": 41382715,
+          "runtime": "node"
+        },
+        "needsFolder": false,
+        "origin": {
+          "kind": "pyPi",
+          "package": "duckduckgo-mcp-server",
+          "version": "0.8.0"
+        },
+        "publisher": "Nick Clyde",
+        "which": "internet"
+      },
+      {
+        "diskBytes": 43000000,
+        "internet": true,
+        "licence": "MIT",
+        "missing": {
+          "downloadBytes": 41382715,
+          "runtime": "python"
+        },
+        "needsFolder": false,
+        "origin": {
+          "kind": "npm",
+          "package": "@upstash/context7-mcp",
+          "version": "4.9.19"
+        },
+        "publisher": "Upstash",
+        "which": "context7"
+      }
+    ]
+  },
+  "sizes": {
+    "shared": 40,
+    "tokens": {
+      "leer": 95
+    }
+  }
+}

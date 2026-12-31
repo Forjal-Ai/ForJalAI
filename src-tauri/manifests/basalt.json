@@ -1,0 +1,176 @@
+{
+  "schemaVersion": 1,
+  "engineId": "basalt",
+  "appliesTo": {
+    "minVersion": "0.6.2"
+  },
+  "packages": [
+    {
+      "namePattern": "basalt-v*-windows-x64.zip",
+      "os": "windows",
+      "arch": "x64",
+      "accelerator": {
+        "vendor": "nvidia",
+        "minComputeCapability": "12.0",
+        "maxComputeCapability": "12.0",
+        "minCudaDriverApi": 13,
+        "evidence": {
+          "source": "README.md del paquete oficial basalt-v0.7.0-windows-x64 (sección Requirements): «with an NVIDIA Blackwell GPU (compute capability 12.0)» y «CUDA 13.»; docs/platforms.md del mismo paquete (sección Release archives): «An NVIDIA driver of the R580 branch or newer. The archives are built with CUDA 13.0.2» (la rama R580 es la que sirve CUDA 13.0, es decir, API CUDA del driver 13); corroborado en el paquete basalt-v0.6.2-windows-x64. El máximo documentado es la propia cifra documentada (12.0): la fuente no documenta ninguna otra compute capability para este paquete",
+          "verifiedAt": "2026-12-09"
+        }
+      },
+      "entrypoint": "bin/basalt.exe",
+      "archiveKind": "zip"
+    },
+    {
+      "namePattern": "basalt-v*-linux-x64.tar.gz",
+      "os": "linux",
+      "arch": "x64",
+      "accelerator": {
+        "vendor": "nvidia",
+        "minComputeCapability": "12.0",
+        "maxComputeCapability": "12.0",
+        "minCudaDriverApi": 13,
+        "evidence": {
+          "source": "README.md del paquete oficial basalt-v0.7.0-windows-x64 (sección Requirements): «Linux x86-64 with AVX2 ... with an NVIDIA Blackwell GPU (compute capability 12.0)» y «CUDA 13.»; docs/platforms.md del mismo paquete (sección Release archives); corroborado en el paquete basalt-v0.6.2-windows-x64. El máximo documentado es la propia cifra documentada (12.0): la fuente no documenta ninguna otra compute capability para este paquete",
+          "verifiedAt": "2026-12-09"
+        }
+      },
+      "entrypoint": "bin/basalt",
+      "archiveKind": "tar.gz"
+    },
+    {
+      "namePattern": "basalt-v*-linux-arm64.tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "accelerator": {
+        "vendor": "nvidia",
+        "minComputeCapability": "12.1",
+        "maxComputeCapability": "12.1",
+        "minCudaDriverApi": 13,
+        "evidence": {
+          "source": "README.md del paquete oficial basalt-v0.7.0-windows-x64 (sección Requirements): «Or a DGX Spark or another GB10 machine: Linux Arm64 with its integrated Blackwell GPU (12.1)»; docs/platforms.md del mismo paquete: «Arm64 with an integrated Blackwell GPU (sm_121)» y «basalt-vX.Y.Z-linux-arm64.tar.gz (the DGX Spark's, built for 12.1)». El máximo documentado es la propia cifra documentada (12.1): la fuente no documenta ninguna otra compute capability para este paquete",
+          "verifiedAt": "2026-12-09"
+        }
+      },
+      "entrypoint": "bin/basalt",
+      "archiveKind": "tar.gz"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "windows-os-minimum",
+      "kind": "osVersion",
+      "minVersion": "10.0.18362",
+      "scope": { "os": "windows" },
+      "note": "El requisito documentado es «Windows 10 1903+ x64»; 1903 corresponde al build 18362 (dato público de Microsoft, no una cifra inventada: se usa el número de build para que la comparación futura con la versión real del SO sea numéricamente correcta). El equipo SÍ reporta su versión de SO (sondeo real): en Windows se reporta como «10.0.{build}» porque la versión NT del kernel es 10.0 en todo Windows 10/11 y el build es el segmento que distingue versiones.",
+      "evidence": {
+        "source": "README.md del paquete oficial basalt-v0.7.0-windows-x64 (sección Requirements): «or Windows 10 1903+ x64»; docs/platforms.md del mismo paquete (tabla de plataformas); corroborado en el paquete basalt-v0.6.2-windows-x64",
+        "verifiedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "linux-x64-avx2",
+      "kind": "cpuExtension",
+      "extension": "avx2",
+      "scope": { "os": "linux", "arch": "x64" },
+      "note": "AVX-512 se usa cuando está presente pero NO es requisito: docs/platforms.md indica «AVX2 (AVX-512 used when present)».",
+      "evidence": {
+        "source": "README.md del paquete oficial basalt-v0.7.0-windows-x64 (sección Requirements): «Linux x86-64 with AVX2»; docs/platforms.md del mismo paquete (tabla de plataformas)",
+        "verifiedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "cuda-13-runtime-libraries-windows",
+      "kind": "runtimeDependency",
+      "name": "CUDA 13: bibliotecas de runtime (cudart, cuBLAS) en la ruta de bibliotecas (PATH en Windows)",
+      "scope": { "os": "windows" },
+      "check": {
+        "type": "sharedLibrary",
+        "os": "windows",
+        "patterns": ["cudart64_13*.dll", "cublas64_13*.dll"]
+      },
+      "provision": "userAction",
+      "note": "Los documentos oficiales NO aclaran quién provee las bibliotecas: los archives NO incluyen bibliotecas CUDA («They hold no CUDA libraries») y no documentan ningún instalador de las runtime. Provision userAction con nota: la app solo orienta (el usuario debe tenerlas en la ruta de bibliotecas, PATH en Windows).",
+      "evidence": {
+        "source": "docs/platforms.md del paquete oficial basalt-v0.7.0-windows-x64 (sección Release archives): «The CUDA 13 runtime libraries (cudart, cuBLAS) on the library path (PATH on Windows)» y «They hold no CUDA libraries and no Python environment»; README.md (sección Requirements): «CUDA 13.»; corroborado en el paquete basalt-v0.6.2-windows-x64 (mismo texto)",
+        "verifiedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "cuda-13-runtime-libraries-linux",
+      "kind": "runtimeDependency",
+      "name": "CUDA 13: bibliotecas de runtime (cudart, cuBLAS) en la ruta de bibliotecas",
+      "scope": { "os": "linux" },
+      "check": {
+        "type": "sharedLibrary",
+        "os": "linux",
+        "patterns": ["libcudart.so.13*", "libcublas.so.13*"]
+      },
+      "provision": "userAction",
+      "note": "Los documentos oficiales NO aclaran quién provee las bibliotecas (los archives NO las incluyen): provision userAction con nota, la app solo orienta.",
+      "evidence": {
+        "source": "docs/platforms.md del paquete oficial basalt-v0.7.0-windows-x64 (sección Release archives): «The CUDA 13 runtime libraries (cudart, cuBLAS) on the library path (PATH on Windows)» (la ruta de bibliotecas de Linux es el equivalente de LD_LIBRARY_PATH que busca el comprobador); README.md (sección Requirements): «CUDA 13.»; corroborado en el paquete basalt-v0.6.2-windows-x64",
+        "verifiedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "python-base",
+      "kind": "runtimeDependency",
+      "name": "Python 3.12+ base del equipo (necesario para crear la venv de la instalación)",
+      "check": {
+        "type": "pythonBase",
+        "minVersion": "3.12"
+      },
+      "provision": "userAction",
+      "note": "El usuario instala Python base; la app solo orienta. Es requisito previo para que la app pueda crear la venv al instalar. La versión se afirma SOLO con evidencia de archivo (la DLL python3XY.dll junto al ejecutable en Windows; el nombre python3.X en Unix): nunca se ejecuta el intérprete.",
+      "evidence": {
+        "source": "README.md del paquete oficial basalt-v0.7.0-windows-x64 (sección Requirements): «Python 3.12+»; docs/platforms.md del mismo paquete (tabla de plataformas): «CUDA, Python | 13, 3.12+» y la creación de la venv con el Python base («python3.12 -m venv .venv» / «py -3.12 -m venv .venv»); corroborado en el paquete basalt-v0.6.2-windows-x64",
+        "verifiedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "python-venv",
+      "kind": "runtimeDependency",
+      "name": "Python 3.12+ en la .venv de la instalación (bin/basalt serve la usa cuando está)",
+      "check": {
+        "type": "pythonVenv",
+        "dir": ".venv",
+        "minVersion": "3.12"
+      },
+      "provision": "appManaged",
+      "note": "La app podrá prepararlo al instalar: crear la venv con el Python base del equipo e instalar los requisitos fijados. La versión de la venv se lee de pyvenv.cfg (evidencia de archivo); el intérprete NUNCA se ejecuta.",
+      "evidence": {
+        "source": "docs/platforms.md del paquete oficial basalt-v0.7.0-windows-x64 (sección Release archives): «Python 3.12+ with the requirements in a .venv at the archive's top directory, which bin/basalt serve uses when it is there»; corroborado en el paquete basalt-v0.6.2-windows-x64 (mismo texto, Python 3.10+ en esa versión)",
+        "verifiedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "python-requirements",
+      "kind": "runtimeDependency",
+      "name": "Dependencias fijadas de requirements.txt instaladas en la .venv de la instalación",
+      "check": {
+        "type": "pythonRequirements",
+        "file": "requirements.txt",
+        "venvDir": ".venv"
+      },
+      "provision": "appManaged",
+      "note": "La app podrá prepararlo al instalar: instalar los paquetes fijados de requirements.txt en la venv. Las líneas con nombre fijado (==versión) se contrastan con los dist-info presentes (nombres normalizados según PEP 503); cualquier otro tipo de línea se declara «no comprobable», nunca «cumplido».",
+      "evidence": {
+        "source": "requirements.txt del paquete oficial basalt-v0.7.0-windows-x64 (9 dependencias fijadas con ==versión); docs/platforms.md del mismo paquete (sección Release archives): «with the requirements in a .venv»; README.md (Quick start): «pip install -r requirements.txt»",
+        "verifiedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "linux-glibc-libstdcxx",
+      "kind": "runtimeDependency",
+      "name": "glibc ≥ 2.38 y libstdc++ con GLIBCXX_3.4.32 (GCC 13) en los archives Linux precompilados",
+      "scope": { "os": "linux" },
+      "note": "Sin comprobación declarada: comprobar glibc/GLIBCXX exigiría leer el catálogo de símbolos de las bibliotecas del sistema, fuera del alcance de esta fase. El requisito queda declarado desconocido en Linux (nunca cumplido ni rechazado).",
+      "evidence": {
+        "source": "README.md del paquete oficial basalt-v0.7.0-windows-x64 (sección Requirements): «The prebuilt Linux archives need glibc 2.38 and a libstdc++ with GLIBCXX_3.4.32 (GCC 13's)»; docs/platforms.md del mismo paquete (sección Release archives)",
+        "verifiedAt": "2026-12-09"
+      }
+    }
+  ]
+}

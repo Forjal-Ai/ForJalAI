@@ -1,0 +1,34 @@
+{
+  "models": [
+    {
+      "name": "Qwen4-35B-A3B-NVFP4.basalt",
+      "path": "C:\\ficticio\\modelos\\Qwen4-35B-A3B-NVFP4\\Qwen4-35B-A3B-NVFP4.basalt",
+      "folder": "C:\\ficticio\\modelos\\Qwen4-35B-A3B-NVFP4",
+      "sizeBytes": 21474836480
+    },
+    {
+      "name": "pequeño.basalt",
+      "path": "C:\\ficticio\\modelos\\pequeño.basalt",
+      "folder": "C:\\ficticio\\modelos",
+      "sizeBytes": null
+    }
+  ],
+  "warnings": [
+    {
+      "code": "scopeBlocked",
+      "message": {
+        "code": "guided.scan.profileOutOfScope",
+        "params": {
+          "path": "antiguo",
+          "reason": {
+            "code": "scope.reason.relative",
+            "params": {}
+          }
+        }
+      },
+      "path": "relativo/modelo.basalt"
+    }
+  ],
+  "scannedAtMs": 1700000000000,
+  "truncated": false
+}

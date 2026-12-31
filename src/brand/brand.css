@@ -1,0 +1,78 @@
+/* Marca ForJalAI (T3b). Colores propios de la marca: excepción declarada a la
+   regla de tokens (solo en src/brand/). */
+
+.law-logo {
+  display: block;
+  flex-shrink: 0;
+}
+
+/* Al entrar, un martillazo: el golpe, las chispas que saltan y su destello. Una
+   sola vez. Latía sin parar y gastaba un 10 % de un núcleo del procesador con
+   la app quieta (T6, fase 5d). */
+.law-logo__hammer {
+  transform-origin: 53px 51px;
+  animation: law-logo-strike 950ms 250ms backwards;
+}
+.law-logo__spark {
+  transform-origin: 74px 62px;
+  animation: law-logo-sparks 950ms 250ms backwards;
+}
+.law-logo__glow {
+  opacity: 0.45;
+  animation: law-logo-flash 950ms 250ms backwards;
+}
+
+@keyframes law-logo-strike {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translate(9px, -15px) rotate(12deg);
+    animation-timing-function: ease-in;
+  }
+  44% {
+    transform: none;
+  }
+  56% {
+    transform: translate(2px, -4px) rotate(3deg);
+    animation-timing-function: ease-in;
+  }
+  68%,
+  100% {
+    transform: none;
+  }
+}
+
+@keyframes law-logo-sparks {
+  0%,
+  43% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  58% {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes law-logo-flash {
+  0%,
+  43% {
+    opacity: 0;
+  }
+  56% {
+    opacity: 1;
+  }
+}
+
+/* El nombre, junto al logo: compacto. */
+.law-wordmark {
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--law-text);
+  white-space: nowrap;
+}

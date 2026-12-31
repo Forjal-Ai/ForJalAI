@@ -1,0 +1,39 @@
+{
+  "generation": 4,
+  "findings": [
+    {
+      "code": "PORT_IN_USE",
+      "severity": "error",
+      "title": {
+        "code": "diagnosis.title.portInUse",
+        "params": {}
+      },
+      "observation": {
+        "code": "diagnosis.observation.portInUse",
+        "params": {}
+      },
+      "possibleCause": {
+        "code": "diagnosis.possibleCause.portInUse",
+        "params": {}
+      },
+      "recommendation": {
+        "code": "diagnosis.recommendation.portInUse",
+        "params": {}
+      },
+      "generation": 4,
+      "evidence": [
+        12,
+        13
+      ],
+      "evidenceTotal": 2,
+      "evidenceIncomplete": false
+    }
+  ],
+  "recordsAnalyzed": 30,
+  "recordsInBuffer": 30,
+  "snapshotCapped": false,
+  "bufferDiscontinuity": false,
+  "droppedRecords": 0,
+  "clearedRecords": 0,
+  "truncatedRecords": 0
+}

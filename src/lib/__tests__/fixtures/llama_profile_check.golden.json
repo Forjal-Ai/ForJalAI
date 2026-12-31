@@ -1,0 +1,867 @@
+{
+  "idleCard": {
+    "issues": [],
+    "model": {
+      "architecture": "qwen3moe",
+      "blockCount": 48,
+      "contextLength": 40960,
+      "expertCount": 128,
+      "name": "Modelo de prueba",
+      "sizeBytes": 365
+    },
+    "notice": {
+      "code": "llamaProfile.notice.idleCard",
+      "params": {
+        "cardGb": 0.6,
+        "cardTotalGb": 12.9,
+        "ramGb": 11.9,
+        "ramTotalGb": 17.0
+      }
+    },
+    "tuning": [
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 40960.0,
+          "min": 1024.0,
+          "unit": "tokens"
+        },
+        "current": null,
+        "group": "context",
+        "id": "maxContext",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "allRam",
+            "layersRam"
+          ]
+        },
+        "current": null,
+        "group": "experts",
+        "id": "moeStore",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 999.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "experts",
+        "id": "moeLayers",
+        "onlyWith": {
+          "id": "moeStore",
+          "options": [
+            "layersRam"
+          ]
+        },
+        "required": true
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 1048576.0,
+          "min": 1.0,
+          "unit": "MiB"
+        },
+        "current": null,
+        "group": "experts",
+        "id": "moeCacheMib",
+        "onlyWith": {
+          "id": "moeStore",
+          "options": [
+            "allRam",
+            "layersRam"
+          ]
+        },
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": true,
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "experts",
+        "id": "moeCacheCpuShare",
+        "onlyWith": {
+          "id": "moeStore",
+          "options": [
+            "allRam",
+            "layersRam"
+          ]
+        },
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        "current": null,
+        "group": "speed",
+        "id": "repeats",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": true,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "q8_0",
+            "q4_0"
+          ]
+        },
+        "current": null,
+        "group": "context",
+        "id": "kv",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        "current": null,
+        "group": "context",
+        "id": "kvOffload",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 999.0,
+          "min": 0.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "gpuLayers",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 65536.0,
+          "min": 0.0,
+          "unit": "MiB"
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "vramReserveMib",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 256.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "cpuThreads",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 256.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "readThreads",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "none",
+            "mmap",
+            "mlock",
+            "dio"
+          ]
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "loadMode",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 2048.0,
+          "min": 32.0,
+          "unit": "tokens"
+        },
+        "current": null,
+        "group": "speed",
+        "id": "promptBatch",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 64.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "service",
+        "id": "parallel",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 1048576.0,
+          "min": 0.0,
+          "unit": "MiB"
+        },
+        "current": null,
+        "group": "service",
+        "id": "conversationCacheMib",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 86400.0,
+          "min": 0.0,
+          "unit": "s"
+        },
+        "current": null,
+        "group": "service",
+        "id": "idleUnloadS",
+        "onlyWith": null,
+        "required": false
+      }
+    ]
+  },
+  "missing": {
+    "issues": [
+      {
+        "code": "exeMissing",
+        "field": "exePath",
+        "message": {
+          "code": "llamaProfile.issue.exeMissing",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "code": "missingShard",
+        "field": "modelPath",
+        "message": {
+          "code": "llamaProfile.issue.missingShard",
+          "params": {
+            "name": "m-00002-of-00002.gguf"
+          }
+        },
+        "severity": "error"
+      }
+    ],
+    "model": null,
+    "notice": null,
+    "tuning": []
+  },
+  "nothing": {
+    "issues": [],
+    "model": null,
+    "notice": null,
+    "tuning": []
+  },
+  "ok": {
+    "issues": [],
+    "model": {
+      "architecture": "qwen3moe",
+      "blockCount": 48,
+      "contextLength": 40960,
+      "expertCount": 128,
+      "name": "Modelo de prueba",
+      "sizeBytes": 365
+    },
+    "notice": null,
+    "tuning": [
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 40960.0,
+          "min": 1024.0,
+          "unit": "tokens"
+        },
+        "current": null,
+        "group": "context",
+        "id": "maxContext",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "allRam",
+            "layersRam"
+          ]
+        },
+        "current": null,
+        "group": "experts",
+        "id": "moeStore",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 999.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "experts",
+        "id": "moeLayers",
+        "onlyWith": {
+          "id": "moeStore",
+          "options": [
+            "layersRam"
+          ]
+        },
+        "required": true
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 1048576.0,
+          "min": 1.0,
+          "unit": "MiB"
+        },
+        "current": null,
+        "group": "experts",
+        "id": "moeCacheMib",
+        "onlyWith": {
+          "id": "moeStore",
+          "options": [
+            "allRam",
+            "layersRam"
+          ]
+        },
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": true,
+          "kind": "number",
+          "max": 1.0,
+          "min": 0.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "experts",
+        "id": "moeCacheCpuShare",
+        "onlyWith": {
+          "id": "moeStore",
+          "options": [
+            "allRam",
+            "layersRam"
+          ]
+        },
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        "current": null,
+        "group": "speed",
+        "id": "repeats",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": true,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "q8_0",
+            "q4_0"
+          ]
+        },
+        "current": null,
+        "group": "context",
+        "id": "kv",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        "current": null,
+        "group": "context",
+        "id": "kvOffload",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 999.0,
+          "min": 0.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "gpuLayers",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 65536.0,
+          "min": 0.0,
+          "unit": "MiB"
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "vramReserveMib",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 256.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "cpuThreads",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 256.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "readThreads",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "none",
+            "mmap",
+            "mlock",
+            "dio"
+          ]
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "loadMode",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 2048.0,
+          "min": 32.0,
+          "unit": "tokens"
+        },
+        "current": null,
+        "group": "speed",
+        "id": "promptBatch",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 64.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "service",
+        "id": "parallel",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 1048576.0,
+          "min": 0.0,
+          "unit": "MiB"
+        },
+        "current": null,
+        "group": "service",
+        "id": "conversationCacheMib",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 86400.0,
+          "min": 0.0,
+          "unit": "s"
+        },
+        "current": null,
+        "group": "service",
+        "id": "idleUnloadS",
+        "onlyWith": null,
+        "required": false
+      }
+    ]
+  },
+  "wrongFiles": {
+    "issues": [
+      {
+        "code": "notLlamaServer",
+        "field": "exePath",
+        "message": {
+          "code": "llamaProfile.issue.notLlamaServer",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "code": "notGguf",
+        "field": "modelPath",
+        "message": {
+          "code": "llamaProfile.issue.notGguf",
+          "params": {}
+        },
+        "severity": "error"
+      }
+    ],
+    "model": null,
+    "notice": null,
+    "tuning": []
+  },
+  "wrongTuning": {
+    "issues": [
+      {
+        "code": "tuningNotOffered",
+        "field": "tuning.moeStore",
+        "message": {
+          "code": "tuning.issue.notOffered",
+          "params": {
+            "id": "moeStore"
+          }
+        },
+        "severity": "error"
+      }
+    ],
+    "model": {
+      "architecture": "qwen3moe",
+      "blockCount": 48,
+      "contextLength": 40960,
+      "expertCount": null,
+      "name": "Modelo de prueba",
+      "sizeBytes": 328
+    },
+    "notice": null,
+    "tuning": [
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 40960.0,
+          "min": 1024.0,
+          "unit": "tokens"
+        },
+        "current": null,
+        "group": "context",
+        "id": "maxContext",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        "current": null,
+        "group": "speed",
+        "id": "repeats",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": true,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "q8_0",
+            "q4_0"
+          ]
+        },
+        "current": null,
+        "group": "context",
+        "id": "kv",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "on",
+            "off"
+          ]
+        },
+        "current": null,
+        "group": "context",
+        "id": "kvOffload",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 999.0,
+          "min": 0.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "gpuLayers",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 65536.0,
+          "min": 0.0,
+          "unit": "MiB"
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "vramReserveMib",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 256.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "cpuThreads",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 256.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "readThreads",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "kind": "choice",
+          "options": [
+            "none",
+            "mmap",
+            "mlock",
+            "dio"
+          ]
+        },
+        "current": null,
+        "group": "hardware",
+        "id": "loadMode",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 2048.0,
+          "min": 32.0,
+          "unit": "tokens"
+        },
+        "current": null,
+        "group": "speed",
+        "id": "promptBatch",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 64.0,
+          "min": 1.0,
+          "unit": ""
+        },
+        "current": null,
+        "group": "service",
+        "id": "parallel",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 1048576.0,
+          "min": 0.0,
+          "unit": "MiB"
+        },
+        "current": null,
+        "group": "service",
+        "id": "conversationCacheMib",
+        "onlyWith": null,
+        "required": false
+      },
+      {
+        "changesAnswers": false,
+        "control": {
+          "decimals": false,
+          "kind": "number",
+          "max": 86400.0,
+          "min": 0.0,
+          "unit": "s"
+        },
+        "current": null,
+        "group": "service",
+        "id": "idleUnloadS",
+        "onlyWith": null,
+        "required": false
+      }
+    ]
+  }
+}

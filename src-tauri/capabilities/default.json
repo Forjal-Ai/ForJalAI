@@ -1,0 +1,10 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permisos mínimos de la ventana principal: núcleo de Tauri y el diálogo nativo de apertura de archivos (plugin oficial tauri-plugin-dialog, Fase 2.1E.1A, solo `open` para elegir exe/modelo/Python). El diálogo lo ejecuta el núcleo nativo y no concede lectura genérica del sistema de archivos al webview. Sin ejecución de comandos y sin apertura de URLs externas (la API del motor se consulta desde Rust, nunca desde el webview).",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:allow-open"
+  ]
+}

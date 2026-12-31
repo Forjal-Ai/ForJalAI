@@ -1,0 +1,253 @@
+[
+  {
+    "active": null,
+    "last": null,
+    "flow": null
+  },
+  {
+    "active": {
+      "target": {
+        "variantId": "strata:inkling-2-mini/SQ-10",
+        "engineId": "strata",
+        "modelName": "Inkling 2 Mini",
+        "label": "Inkling 2 Mini SQ-10"
+      },
+      "startedAtMs": 1700000000000,
+      "basalt": null,
+      "strata": null
+    },
+    "last": null,
+    "flow": {
+      "target": {
+        "variantId": "strata:inkling-2-mini/SQ-10",
+        "engineId": "strata",
+        "modelName": "Inkling 2 Mini",
+        "label": "Inkling 2 Mini SQ-10"
+      },
+      "candidate": {
+        "presentPath": "D:\\IA\\modelo",
+        "variantId": "strata:inkling-2-mini/SQ-10"
+      },
+      "paused": false
+    }
+  },
+  {
+    "active": {
+      "target": {
+        "variantId": "strata:inkling-2-mini/SQ-10",
+        "engineId": "strata",
+        "modelName": "Inkling 2 Mini",
+        "label": "Inkling 2 Mini SQ-10"
+      },
+      "startedAtMs": 1700000000000,
+      "basalt": null,
+      "strata": {
+        "phase": "downloading",
+        "state": "active",
+        "label": "Inkling-2-Mini-SQ-10.strata",
+        "doneBytes": 1780000000,
+        "totalBytes": 10471526400,
+        "doneSource": "strataEvent",
+        "observedAtMs": 1700000060000,
+        "lastEventDoneBytes": 300000000,
+        "lastEventAtMs": 1700000010000,
+        "measuredWriteBytes": 1780000000,
+        "measuredReadBytes": 0,
+        "measuredAtMs": 1700000060000,
+        "writeSpeedBytesPerSec": 74000000,
+        "readSpeedBytesPerSec": 0,
+        "lastActivityMs": 1700000060000
+      }
+    },
+    "last": null,
+    "flow": {
+      "target": {
+        "variantId": "strata:inkling-2-mini/SQ-10",
+        "engineId": "strata",
+        "modelName": "Inkling 2 Mini",
+        "label": "Inkling 2 Mini SQ-10"
+      },
+      "candidate": {
+        "presentPath": "D:\\IA\\modelo",
+        "variantId": "strata:inkling-2-mini/SQ-10"
+      },
+      "paused": false
+    }
+  },
+  {
+    "active": null,
+    "last": {
+      "target": {
+        "variantId": "strata:inkling-2-mini/SQ-10",
+        "engineId": "strata",
+        "modelName": "Inkling 2 Mini",
+        "label": "Inkling 2 Mini SQ-10"
+      },
+      "outcome": "completed",
+      "code": null,
+      "message": null,
+      "finishedAtMs": 1700000200000
+    },
+    "flow": {
+      "target": {
+        "variantId": "strata:inkling-2-mini/SQ-10",
+        "engineId": "strata",
+        "modelName": "Inkling 2 Mini",
+        "label": "Inkling 2 Mini SQ-10"
+      },
+      "candidate": {
+        "presentPath": "D:\\IA\\modelo",
+        "variantId": "strata:inkling-2-mini/SQ-10"
+      },
+      "paused": false
+    }
+  },
+  {
+    "active": {
+      "target": {
+        "variantId": "basalt:Gemma-4-12B-it-F8",
+        "engineId": "basalt",
+        "modelName": "Gemma 4 12B",
+        "label": "Gemma 4 12B F8"
+      },
+      "startedAtMs": 1700000300000,
+      "basalt": {
+        "packId": "Gemma-4-12B-it-F8",
+        "phase": "downloading",
+        "doneBytes": 3600000000,
+        "totalBytes": 14400000000,
+        "resumedFromBytes": 0,
+        "speedBytesPerSec": 90000000,
+        "etaSeconds": 120,
+        "observedAtMs": 1700000060000
+      },
+      "strata": null
+    },
+    "last": null,
+    "flow": null
+  },
+  {
+    "active": null,
+    "last": {
+      "target": {
+        "variantId": "basalt:Gemma-4-12B-it-F8",
+        "engineId": "basalt",
+        "modelName": "Gemma 4 12B",
+        "label": "Gemma 4 12B F8"
+      },
+      "outcome": "failed",
+      "code": "unreachable",
+      "message": {
+        "code": "modelDownload.error.unreachable",
+        "params": {}
+      },
+      "finishedAtMs": 1700000400000
+    },
+    "flow": {
+      "target": {
+        "variantId": "basalt:Gemma-4-12B-it-F8",
+        "engineId": "basalt",
+        "modelName": "Gemma 4 12B",
+        "label": "Gemma 4 12B F8"
+      },
+      "candidate": {
+        "presentPath": "D:\\IA\\modelo",
+        "variantId": "basalt:Gemma-4-12B-it-F8"
+      },
+      "paused": true
+    }
+  },
+  {
+    "active": null,
+    "last": {
+      "target": {
+        "variantId": "basalt:Gemma-4-12B-it-F8",
+        "engineId": "basalt",
+        "modelName": "Gemma 4 12B",
+        "label": "Gemma 4 12B F8"
+      },
+      "outcome": "cancelled",
+      "code": "cancelled",
+      "message": {
+        "code": "modelDownload.error.cancelled",
+        "params": {}
+      },
+      "finishedAtMs": 1700000400000
+    },
+    "flow": {
+      "target": {
+        "variantId": "basalt:Gemma-4-12B-it-F8",
+        "engineId": "basalt",
+        "modelName": "Gemma 4 12B",
+        "label": "Gemma 4 12B F8"
+      },
+      "candidate": {
+        "presentPath": "D:\\IA\\modelo",
+        "variantId": "basalt:Gemma-4-12B-it-F8"
+      },
+      "paused": true
+    }
+  },
+  {
+    "active": {
+      "target": {
+        "variantId": "strata:inkling-2-mini/SQ-10",
+        "engineId": "strata",
+        "modelName": "Inkling 2 Mini",
+        "label": "Inkling 2 Mini SQ-10"
+      },
+      "startedAtMs": 1700000500000,
+      "basalt": null,
+      "strata": {
+        "phase": "installing",
+        "state": "active",
+        "label": "",
+        "doneBytes": 0,
+        "totalBytes": 0,
+        "doneSource": "strataEvent",
+        "observedAtMs": 1700000060000,
+        "lastEventDoneBytes": 300000000,
+        "lastEventAtMs": 1700000010000,
+        "measuredWriteBytes": 1780000000,
+        "measuredReadBytes": 0,
+        "measuredAtMs": 1700000060000,
+        "writeSpeedBytesPerSec": 74000000,
+        "readSpeedBytesPerSec": 0,
+        "lastActivityMs": 1700000060000
+      }
+    },
+    "last": null,
+    "flow": null
+  },
+  {
+    "active": {
+      "target": {
+        "variantId": "strata:inkling-2-mini/SQ-10",
+        "engineId": "strata",
+        "modelName": "Inkling 2 Mini",
+        "label": "Inkling 2 Mini SQ-10"
+      },
+      "startedAtMs": 1700000500000,
+      "basalt": null,
+      "strata": {
+        "phase": "configuring",
+        "state": "active",
+        "label": "",
+        "doneBytes": 0,
+        "totalBytes": 0,
+        "doneSource": "strataEvent",
+        "observedAtMs": 1700000060000,
+        "lastEventDoneBytes": 300000000,
+        "lastEventAtMs": 1700000010000,
+        "measuredWriteBytes": 1780000000,
+        "measuredReadBytes": 0,
+        "measuredAtMs": 1700000060000,
+        "writeSpeedBytesPerSec": 74000000,
+        "readSpeedBytesPerSec": 0,
+        "lastActivityMs": 1700000060000
+      }
+    },
+    "last": null,
+    "flow": null
+  }
+]

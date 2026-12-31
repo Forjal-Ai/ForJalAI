@@ -1,0 +1,214 @@
+[
+  {
+    "takenAtMs": 1765000000000,
+    "gpus": [
+      {
+        "index": 0,
+        "name": "NVIDIA GeForce RTX 3060",
+        "loadPercent": {
+          "value": 7,
+          "reason": null
+        },
+        "memoryUsedBytes": {
+          "value": 2147483648,
+          "reason": null
+        },
+        "memoryTotalBytes": {
+          "value": 12884901888,
+          "reason": null
+        },
+        "temperatureC": {
+          "value": 41,
+          "reason": null
+        },
+        "powerW": {
+          "value": 18.25,
+          "reason": null
+        }
+      },
+      {
+        "index": 1,
+        "name": null,
+        "loadPercent": {
+          "value": null,
+          "reason": {
+            "code": "live.reason.notSupported",
+            "params": {}
+          }
+        },
+        "memoryUsedBytes": {
+          "value": null,
+          "reason": {
+            "code": "live.reason.notSupported",
+            "params": {}
+          }
+        },
+        "memoryTotalBytes": {
+          "value": null,
+          "reason": {
+            "code": "live.reason.notSupported",
+            "params": {}
+          }
+        },
+        "temperatureC": {
+          "value": null,
+          "reason": {
+            "code": "live.reason.notReported",
+            "params": {
+              "error": "Unknown Error"
+            }
+          }
+        },
+        "powerW": {
+          "value": null,
+          "reason": {
+            "code": "live.reason.notSupported",
+            "params": {}
+          }
+        }
+      }
+    ],
+    "gpusReason": null,
+    "cpu": {
+      "name": "AMD Ryzen 7 5800X 8-Core Processor",
+      "loadPercent": {
+        "value": 12.5,
+        "reason": null
+      }
+    },
+    "ram": {
+      "usedBytes": {
+        "value": 12884901888,
+        "reason": null
+      },
+      "totalBytes": {
+        "value": 34359738368,
+        "reason": null
+      }
+    },
+    "disks": [
+      {
+        "mount": "C:\\",
+        "freeBytes": {
+          "value": 214748364800,
+          "reason": null
+        },
+        "totalBytes": {
+          "value": 1073741824000,
+          "reason": null
+        },
+        "activePercent": {
+          "value": 12,
+          "reason": null
+        },
+        "readBytesPerSecond": {
+          "value": 350000000,
+          "reason": null
+        },
+        "writtenBytesPerSecond": {
+          "value": 0,
+          "reason": null
+        },
+        "uses": [
+          "engines",
+          "models",
+          "conversations"
+        ]
+      },
+      {
+        "mount": "Z:\\modelos",
+        "freeBytes": {
+          "value": null,
+          "reason": {
+            "code": "live.reason.notMounted",
+            "params": {}
+          }
+        },
+        "totalBytes": {
+          "value": null,
+          "reason": {
+            "code": "live.reason.notMounted",
+            "params": {}
+          }
+        },
+        "activePercent": {
+          "value": null,
+          "reason": {
+            "code": "live.reason.notMounted",
+            "params": {}
+          }
+        },
+        "readBytesPerSecond": {
+          "value": null,
+          "reason": {
+            "code": "live.reason.notMounted",
+            "params": {}
+          }
+        },
+        "writtenBytesPerSecond": {
+          "value": null,
+          "reason": {
+            "code": "live.reason.notMounted",
+            "params": {}
+          }
+        },
+        "uses": [
+          "models"
+        ]
+      }
+    ],
+    "engine": {
+      "engine": "strata",
+      "state": "ready",
+      "ramBytes": {
+        "value": 9663676416,
+        "reason": null
+      },
+      "vramBytes": {
+        "value": null,
+        "reason": {
+          "code": "live.reason.engineNotListed",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "takenAtMs": 1765000000000,
+    "gpus": [],
+    "gpusReason": {
+      "code": "live.reason.gpuDriver",
+      "params": {
+        "error": "the library was not found"
+      }
+    },
+    "cpu": {
+      "name": null,
+      "loadPercent": {
+        "value": null,
+        "reason": {
+          "code": "live.reason.firstReading",
+          "params": {}
+        }
+      }
+    },
+    "ram": {
+      "usedBytes": {
+        "value": null,
+        "reason": {
+          "code": "live.reason.memoryUnknown",
+          "params": {}
+        }
+      },
+      "totalBytes": {
+        "value": null,
+        "reason": {
+          "code": "live.reason.memoryUnknown",
+          "params": {}
+        }
+      }
+    },
+    "disks": [],
+    "engine": null
+  }
+]

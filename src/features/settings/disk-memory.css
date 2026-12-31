@@ -1,0 +1,64 @@
+/* «Memoria en disco» en Ajustes (T12, segunda parte). Solo tokens. */
+
+.law-disk-memory {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  margin-top: var(--law-space-4);
+}
+
+.law-disk-memory__use > p,
+.law-disk-memory__problem {
+  margin: 0;
+  font-size: var(--law-text-sm);
+}
+
+.law-disk-memory__use > p {
+  margin-top: var(--law-space-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.law-disk-memory__bar {
+  height: 8px;
+  overflow: hidden;
+  border-radius: var(--law-radius-pill);
+  background: var(--law-surface-hover);
+}
+
+.law-disk-memory__bar > span {
+  display: block;
+  height: 100%;
+  border-radius: var(--law-radius-pill);
+  background: var(--law-neon-line);
+}
+
+.law-disk-memory__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--law-space-3);
+}
+
+.law-disk-memory__max {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  font-size: var(--law-text-sm);
+}
+
+.law-disk-memory__max > select {
+  width: auto;
+}
+
+.law-disk-memory__hint,
+.law-disk-memory__notice {
+  margin: 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+
+.law-disk-memory__problem {
+  margin-top: var(--law-space-3);
+  color: var(--law-danger-text);
+}

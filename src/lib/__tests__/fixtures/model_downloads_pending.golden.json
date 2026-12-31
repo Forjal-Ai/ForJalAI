@@ -1,0 +1,59 @@
+[
+  {
+    "partials": [
+      {
+        "target": {
+          "variantId": "basalt:Qwen4-35B-A3B-NVFP4",
+          "engineId": "basalt",
+          "modelName": "Qwen4 35B A3B",
+          "label": "Qwen4 35B A3B NVFP4"
+        },
+        "packId": "Qwen4-35B-A3B-NVFP4",
+        "doneBytes": 500,
+        "totalBytes": 34384266513,
+        "resumable": false
+      },
+      {
+        "target": {
+          "variantId": "basalt:Gemma-4-12B-it-F8",
+          "engineId": "basalt",
+          "modelName": "Gemma 4 12B",
+          "label": "Gemma 4 12B F8"
+        },
+        "packId": "Gemma-4-12B-it-F8",
+        "doneBytes": 3000,
+        "totalBytes": 14386134288,
+        "resumable": true
+      }
+    ],
+    "strataPartialBytes": 700,
+    "space": [
+      {
+        "place": "appModels",
+        "path": "C:\\Datos\\models\\basalt",
+        "freeBytes": 212000000000
+      },
+      {
+        "place": "strataData",
+        "path": "D:\\Strata",
+        "freeBytes": null
+      }
+    ]
+  },
+  {
+    "partials": [],
+    "strataPartialBytes": null,
+    "space": [
+      {
+        "place": "appModels",
+        "path": "C:\\Datos\\models\\basalt",
+        "freeBytes": 212000000000
+      },
+      {
+        "place": "strataData",
+        "path": "D:\\Strata",
+        "freeBytes": null
+      }
+    ]
+  }
+]

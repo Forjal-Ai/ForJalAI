@@ -1,0 +1,18 @@
+[
+  {
+    "profileId": "llama_ornith",
+    "modelName": "Ornith 1.5 9B",
+    "packId": "Ornith-1.5-9B-Q4_K_M+vision",
+    "bytes": 921704672,
+    "ready": true,
+    "smallPrint": true
+  },
+  {
+    "profileId": "llama_ornith",
+    "modelName": "Ornith 1.5 9B",
+    "packId": "Ornith-1.5-9B-Q4_K_M+vision",
+    "bytes": 921704672,
+    "ready": false,
+    "smallPrint": true
+  }
+]

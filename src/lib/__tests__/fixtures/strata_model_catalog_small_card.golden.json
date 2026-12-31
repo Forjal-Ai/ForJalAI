@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "rows": [
+    {
+      "family": "inkling-2-mini",
+      "model": "SQ-20",
+      "label": "Inkling-2-Mini SQ-20",
+      "provider": "Thinking Machines; packs `.strata` de Strata",
+      "downloadGb": 19.4,
+      "extraDownloadGb": 1.19,
+      "downloadTotalGb": 20.59,
+      "memoryCriterion": "gpu-or-unified:24|32",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.inkling2MiniSQ20",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.inklingSq20",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.gpuLacksNoUnified",
+          "params": {
+            "requirement": {
+              "code": "strata.requirement.gpuOrUnified",
+              "params": {
+                "gpuGb": 24.0,
+                "unifiedGb": 32.0
+              }
+            },
+            "vramGb": 8.6
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 130.0,
+            "totalGb": 20.59
+          }
+        },
+        "downloadTotalGb": 20.59
+      },
+      "cardPlan": {
+        "mode": "single",
+        "gpuIndex": 0,
+        "gpuName": "Radeon RX 6650 XT",
+        "gpuVramGb": 8.6,
+        "requirementGb": 24.0,
+        "reason": {
+          "code": "strata.cards.onlyOne",
+          "params": {
+            "card": {
+              "code": "strata.card.named",
+              "params": {
+                "name": "Radeon RX 6650 XT",
+                "number": 1
+              }
+            },
+            "requirementGb": 24.0,
+            "vramGb": 8.6
+          }
+        },
+        "certainty": "machineFact"
+      }
+    },
+    {
+      "family": "inkling-2-mini",
+      "model": "SQ-15",
+      "label": "Inkling-2-Mini SQ-15",
+      "provider": "Thinking Machines; packs `.strata` de Strata",
+      "downloadGb": 14.3,
+      "extraDownloadGb": 1.19,
+      "downloadTotalGb": 15.49,
+      "memoryCriterion": "gpu-or-unified:16|24",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.inkling2MiniSQ15",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.inklingSq15",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.gpuLacksNoUnified",
+          "params": {
+            "requirement": {
+              "code": "strata.requirement.gpuOrUnified",
+              "params": {
+                "gpuGb": 16.0,
+                "unifiedGb": 24.0
+              }
+            },
+            "vramGb": 8.6
+          }
+        },
+        "shared": null,
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 130.0,
+            "totalGb": 15.49
+          }
+        },
+        "downloadTotalGb": 15.49
+      },
+      "cardPlan": {
+        "mode": "single",
+        "gpuIndex": 0,
+        "gpuName": "Radeon RX 6650 XT",
+        "gpuVramGb": 8.6,
+        "requirementGb": 16.0,
+        "reason": {
+          "code": "strata.cards.onlyOne",
+          "params": {
+            "card": {
+              "code": "strata.card.named",
+              "params": {
+                "name": "Radeon RX 6650 XT",
+                "number": 1
+              }
+            },
+            "requirementGb": 16.0,
+            "vramGb": 8.6
+          }
+        },
+        "certainty": "machineFact"
+      }
+    },
+    {
+      "family": "inkling-2-mini",
+      "model": "SQ-10",
+      "label": "Inkling-2-Mini SQ-10",
+      "provider": "Thinking Machines; packs `.strata` de Strata",
+      "downloadGb": 10.5,
+      "extraDownloadGb": 1.19,
+      "downloadTotalGb": 11.69,
+      "memoryCriterion": "gpu-or-unified:12|16",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.inkling2MiniSQ10",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.inklingSq10",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.gpuLacksNoUnified",
+          "params": {
+            "requirement": {
+              "code": "strata.requirement.gpuOrUnified",
+              "params": {
+                "gpuGb": 12.0,
+                "unifiedGb": 16.0
+              }
+            },
+            "vramGb": 8.6
+          }
+        },
+        "shared": {
+          "code": "strata.fit.gpuShared",
+          "params": {
+            "neededGb": 12.0,
+            "ramGb": 17.1,
+            "vramGb": 8.6
+          }
+        },
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 130.0,
+            "totalGb": 11.69
+          }
+        },
+        "downloadTotalGb": 11.69
+      },
+      "cardPlan": {
+        "mode": "single",
+        "gpuIndex": 0,
+        "gpuName": "Radeon RX 6650 XT",
+        "gpuVramGb": 8.6,
+        "requirementGb": 12.0,
+        "reason": {
+          "code": "strata.cards.onlyOne",
+          "params": {
+            "card": {
+              "code": "strata.card.named",
+              "params": {
+                "name": "Radeon RX 6650 XT",
+                "number": 1
+              }
+            },
+            "requirementGb": 12.0,
+            "vramGb": 8.6
+          }
+        },
+        "certainty": "machineFact"
+      }
+    },
+    {
+      "family": "inkling-2-mini",
+      "model": "GSQ-RCO-IQ3_S",
+      "label": "Inkling-2-Mini GSQ-RCO-IQ3_S",
+      "provider": "ISTA-DASLab (GGUF GSQ-RCO)",
+      "downloadGb": 11.4,
+      "extraDownloadGb": 1.19,
+      "downloadTotalGb": 12.59,
+      "memoryCriterion": "gpu-or-unified:12|none",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.inkling2MiniGSQRCOIQ3S",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.inklingGsq",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.gpuLacksNoUnified",
+          "params": {
+            "requirement": {
+              "code": "strata.requirement.gpu",
+              "params": {
+                "gpuGb": 12.0
+              }
+            },
+            "vramGb": 8.6
+          }
+        },
+        "shared": {
+          "code": "strata.fit.gpuShared",
+          "params": {
+            "neededGb": 12.0,
+            "ramGb": 17.1,
+            "vramGb": 8.6
+          }
+        },
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 130.0,
+            "totalGb": 12.59
+          }
+        },
+        "downloadTotalGb": 12.59
+      },
+      "cardPlan": {
+        "mode": "single",
+        "gpuIndex": 0,
+        "gpuName": "Radeon RX 6650 XT",
+        "gpuVramGb": 8.6,
+        "requirementGb": 12.0,
+        "reason": {
+          "code": "strata.cards.onlyOne",
+          "params": {
+            "card": {
+              "code": "strata.card.named",
+              "params": {
+                "name": "Radeon RX 6650 XT",
+                "number": 1
+              }
+            },
+            "requirementGb": 12.0,
+            "vramGb": 8.6
+          }
+        },
+        "certainty": "machineFact"
+      }
+    },
+    {
+      "family": "inkling-2-mini",
+      "model": "UD-Q4_K_XL",
+      "label": "Inkling-2-Mini UD-Q4_K_XL",
+      "provider": "Unsloth (GGUF Dynamic)",
+      "downloadGb": 17.6,
+      "extraDownloadGb": 1.19,
+      "downloadTotalGb": 18.790000000000003,
+      "memoryCriterion": "gpu-or-unified:16|none",
+      "nvidiaOnly": false,
+      "note": {
+        "code": "strata.note.inkling2MiniUDQ4KXL",
+        "params": {}
+      },
+      "source": {
+        "code": "cite.strataModel.inklingUnsloth",
+        "params": {}
+      },
+      "fit": {
+        "fit": "doesNotFit",
+        "fitDetail": {
+          "code": "strata.fit.gpuLacksNoUnified",
+          "params": {
+            "requirement": {
+              "code": "strata.requirement.gpu",
+              "params": {
+                "gpuGb": 16.0
+              }
+            },
+            "vramGb": 8.6
+          }
+        },
+        "shared": {
+          "code": "strata.fit.gpuShared",
+          "params": {
+            "neededGb": 16.0,
+            "ramGb": 17.1,
+            "vramGb": 8.6
+          }
+        },
+        "space": "fits",
+        "spaceDetail": {
+          "code": "strata.space.fits",
+          "params": {
+            "freeGb": 130.0,
+            "totalGb": 18.790000000000003
+          }
+        },
+        "downloadTotalGb": 18.790000000000003
+      },
+      "cardPlan": {
+        "mode": "single",
+        "gpuIndex": 0,
+        "gpuName": "Radeon RX 6650 XT",
+        "gpuVramGb": 8.6,
+        "requirementGb": 16.0,
+        "reason": {
+          "code": "strata.cards.onlyOne",
+          "params": {
+            "card": {
+              "code": "strata.card.named",
+              "params": {
+                "name": "Radeon RX 6650 XT",
+                "number": 1
+              }
+            },
+            "requirementGb": 16.0,
+            "vramGb": 8.6
+          }
+        },
+        "certainty": "machineFact"
+      }
+    }
+  ],
+  "facts": {
+    "ramTotalBytes": 17100000000,
+    "vramTotalBytes": 8600000000,
+    "unifiedTotalBytes": null,
+    "unifiedAvailable": false,
+    "nvidiaGpus": true,
+    "nvidiaDetectionConclusive": true,
+    "diskFreeBytes": 130000000000
+  },
+  "catalogAtMs": 1700000000000
+}

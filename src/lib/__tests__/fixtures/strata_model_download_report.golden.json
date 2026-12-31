@@ -1,0 +1,8 @@
+{
+  "installationId": "strata-ficticia",
+  "family": "qwen",
+  "model": "Q2_0",
+  "contextTokens": 32768,
+  "runConfig": "C:\\ficticio\\Strata-data\\strata-qwen-q2_0.json",
+  "finishedAtMs": 1700000000000
+}

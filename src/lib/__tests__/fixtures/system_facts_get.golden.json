@@ -1,0 +1,230 @@
+[
+  {
+    "facts": {
+      "os": "windows",
+      "osVersion": "10.0.26200",
+      "arch": "x64",
+      "cpuExtensions": [
+        "avx2"
+      ],
+      "osName": "Windows",
+      "cpuModel": "CPU de prueba 9000X",
+      "physicalCores": 8,
+      "logicalCores": 16,
+      "ramTotalBytes": 68719476736,
+      "ramAvailableBytes": 34359738368,
+      "ramSlots": null,
+      "diskFreeBytes": 500000000000,
+      "gpus": [
+        {
+          "index": 0,
+          "vendor": "nvidia",
+          "name": "GPU de prueba 9099",
+          "memoryKind": "vram",
+          "memoryTotalBytes": 17179869184,
+          "memoryFreeBytes": 8589934592,
+          "computeCapability": "12.0",
+          "architecture": null,
+          "driverVersion": "999.99",
+          "cudaDriverApi": 13,
+          "pciBus": "0000:01:00.0",
+          "unknownReason": null
+        },
+        {
+          "index": 1,
+          "vendor": "nvidia",
+          "name": null,
+          "memoryKind": "vram",
+          "memoryTotalBytes": null,
+          "memoryFreeBytes": null,
+          "computeCapability": null,
+          "architecture": null,
+          "driverVersion": null,
+          "cudaDriverApi": null,
+          "pciBus": null,
+          "unknownReason": {
+            "code": "probe.gpu.reasons",
+            "params": {
+              "items": [
+                {
+                  "code": "probe.gpu.nameUnreadable",
+                  "params": {
+                    "error": "Driver Not Loaded"
+                  }
+                },
+                {
+                  "code": "probe.gpu.vramUnreported",
+                  "params": {}
+                },
+                {
+                  "code": "probe.gpu.freeVramUnreadable",
+                  "params": {
+                    "error": "Not Supported"
+                  }
+                },
+                {
+                  "code": "probe.gpu.capabilityImplausible",
+                  "params": {
+                    "major": 0,
+                    "minor": 0
+                  }
+                },
+                {
+                  "code": "probe.gpu.driverUnreported",
+                  "params": {}
+                },
+                {
+                  "code": "probe.gpu.cudaApiUnreadable",
+                  "params": {
+                    "error": "Not Supported"
+                  }
+                },
+                {
+                  "code": "probe.gpu.pciUnreported",
+                  "params": {}
+                }
+              ]
+            }
+          }
+        },
+        {
+          "index": 2,
+          "vendor": "amd",
+          "name": "Radeon de prueba",
+          "memoryKind": "vram",
+          "memoryTotalBytes": 8589934592,
+          "memoryFreeBytes": 7516192768,
+          "computeCapability": null,
+          "architecture": "gfx1032",
+          "driverVersion": "32.0.99999.9999",
+          "cudaDriverApi": null,
+          "pciBus": "0000:02:00.0",
+          "unknownReason": null
+        }
+      ],
+      "probeNotes": [
+        {
+          "code": "probe.note.cpuModel",
+          "params": {}
+        }
+      ],
+      "nvidiaDetectionConclusive": true,
+      "pythonBase": [
+        {
+          "exePath": "C:\\ficticio\\Python312\\python.exe",
+          "source": "knownDirectory",
+          "version": "3.12",
+          "versionEvidence": {
+            "code": "probe.python.dll",
+            "params": {
+              "minor": 12
+            }
+          }
+        },
+        {
+          "exePath": "C:\\ficticio\\raro\\python.exe",
+          "source": "path",
+          "version": null,
+          "versionEvidence": null
+        }
+      ],
+      "pythonBaseExcluded": [
+        {
+          "exePath": "C:\\ficticio\\vacio\\python.exe",
+          "reason": {
+            "code": "probe.python.emptyFile",
+            "params": {}
+          }
+        },
+        {
+          "exePath": "C:\\ficticio\\WindowsApps\\python.exe",
+          "reason": {
+            "code": "probe.python.storeAlias",
+            "params": {}
+          }
+        }
+      ],
+      "librarySearchDirectories": [
+        "C:\\ficticio\\CUDA\\bin"
+      ]
+    },
+    "probedAtMs": 1700000000000
+  },
+  {
+    "facts": {
+      "os": "windows",
+      "osVersion": null,
+      "arch": "x64",
+      "cpuExtensions": [],
+      "osName": null,
+      "cpuModel": null,
+      "physicalCores": null,
+      "logicalCores": null,
+      "ramTotalBytes": null,
+      "ramAvailableBytes": null,
+      "ramSlots": {
+        "modules": 2,
+        "empty": 2
+      },
+      "diskFreeBytes": null,
+      "gpus": [],
+      "probeNotes": [
+        {
+          "code": "probe.note.osName",
+          "params": {}
+        },
+        {
+          "code": "probe.note.windowsBuild",
+          "params": {
+            "build": "None"
+          }
+        },
+        {
+          "code": "probe.note.cpuModel",
+          "params": {}
+        },
+        {
+          "code": "probe.note.logicalCores",
+          "params": {}
+        },
+        {
+          "code": "probe.note.physicalCores",
+          "params": {}
+        },
+        {
+          "code": "probe.note.ramTotal",
+          "params": {}
+        },
+        {
+          "code": "probe.note.ramAvailable",
+          "params": {}
+        },
+        {
+          "code": "probe.note.dataFolder",
+          "params": {}
+        },
+        {
+          "code": "probe.note.nvmlUnavailable",
+          "params": {
+            "error": "Driver Not Loaded"
+          }
+        },
+        {
+          "code": "probe.note.cpuModel",
+          "params": {}
+        },
+        {
+          "code": "probe.note.pathCapped",
+          "params": {
+            "limit": 128
+          }
+        }
+      ],
+      "nvidiaDetectionConclusive": false,
+      "pythonBase": [],
+      "pythonBaseExcluded": [],
+      "librarySearchDirectories": []
+    },
+    "probedAtMs": 1700000000000
+  }
+]

@@ -1,0 +1,307 @@
+[
+  {
+    "ok": true,
+    "issues": []
+  },
+  {
+    "ok": true,
+    "issues": [
+      {
+        "field": "modelPath",
+        "code": "modelPathExtension",
+        "message": {
+          "code": "profile.issue.modelExtension",
+          "params": {}
+        },
+        "severity": "warning"
+      },
+      {
+        "field": "maxContext",
+        "code": "maxContextBelowDefault",
+        "message": {
+          "code": "profile.issue.contextBelowDefault",
+          "params": {
+            "tokens": 4096
+          }
+        },
+        "severity": "warning"
+      },
+      {
+        "field": "vramReserveMib",
+        "code": "vramReserveBelowFloor",
+        "message": {
+          "code": "profile.issue.vramReserveBelowFloor",
+          "params": {
+            "floor": 256,
+            "value": 100
+          }
+        },
+        "severity": "warning"
+      },
+      {
+        "field": "slotFullContext",
+        "code": "slotFullContextRemoved",
+        "message": {
+          "code": "profile.issue.slotFullContextRemoved",
+          "params": {}
+        },
+        "severity": "warning"
+      },
+      {
+        "field": "residentExperts",
+        "code": "residentExpertsModelDependent",
+        "message": {
+          "code": "profile.issue.residentExpertsModel",
+          "params": {}
+        },
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "ok": false,
+    "issues": [
+      {
+        "field": "name",
+        "code": "nameEmpty",
+        "message": {
+          "code": "profile.issue.nameEmpty",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "field": "exePath",
+        "code": "exePathInvalid",
+        "message": {
+          "code": "profile.issue.exePathInvalid",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "field": "modelPath",
+        "code": "modelPathInvalid",
+        "message": {
+          "code": "profile.issue.modelPathInvalid",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "field": "pythonPath",
+        "code": "pythonPathInvalid",
+        "message": {
+          "code": "profile.issue.pythonPathInvalid",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "field": "port",
+        "code": "portTooLow",
+        "message": {
+          "code": "profile.issue.portTooLow",
+          "params": {
+            "port": 80
+          }
+        },
+        "severity": "error"
+      },
+      {
+        "field": "maxContext",
+        "code": "maxContextTooLow",
+        "message": {
+          "code": "profile.issue.contextTooLow",
+          "params": {
+            "tokens": 512
+          }
+        },
+        "severity": "error"
+      },
+      {
+        "field": "peerReserveMib",
+        "code": "peerReserveTooLow",
+        "message": {
+          "code": "profile.issue.peerReserveTooLow",
+          "params": {
+            "minimum": 128,
+            "value": 10
+          }
+        },
+        "severity": "error"
+      },
+      {
+        "field": "kvResident",
+        "code": "kvResidentTooLow",
+        "message": {
+          "code": "profile.issue.residentKvTooLow",
+          "params": {
+            "minimum": 20480,
+            "value": 1000
+          }
+        },
+        "severity": "error"
+      },
+      {
+        "field": "kv",
+        "code": "kvResidentIncompatible",
+        "message": {
+          "code": "profile.issue.residentKvIncompatible",
+          "params": {
+            "kv": "q4_0"
+          }
+        },
+        "severity": "error"
+      },
+      {
+        "field": "parallel",
+        "code": "parallelOutOfRange",
+        "message": {
+          "code": "profile.issue.parallelOutOfRange",
+          "params": {
+            "maximum": 64,
+            "value": 0
+          }
+        },
+        "severity": "error"
+      },
+      {
+        "field": "residentExperts",
+        "code": "residentExpertsModelDependent",
+        "message": {
+          "code": "profile.issue.residentExpertsModel",
+          "params": {}
+        },
+        "severity": "warning"
+      }
+    ]
+  },
+  {
+    "ok": false,
+    "issues": [
+      {
+        "field": "gpuMode",
+        "code": "gpuModeWithoutGpu",
+        "message": {
+          "code": "profile.issue.gpuModeWithoutGpu",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "field": "gpuShare",
+        "code": "gpuShareWithoutGpu",
+        "message": {
+          "code": "profile.issue.gpuShareWithoutGpu",
+          "params": {}
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  {
+    "ok": false,
+    "issues": [
+      {
+        "field": "gpuMode",
+        "code": "gpuModeRequired",
+        "message": {
+          "code": "profile.issue.gpuModeRequiredAll",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "field": "gpuShare",
+        "code": "gpuShareCountUnknown",
+        "message": {
+          "code": "profile.issue.gpuShareCountUnknown",
+          "params": {}
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  {
+    "ok": false,
+    "issues": [
+      {
+        "field": "gpu",
+        "code": "gpuCardsEmpty",
+        "message": {
+          "code": "profile.issue.gpuCardsEmpty",
+          "params": {}
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  {
+    "ok": false,
+    "issues": [
+      {
+        "field": "gpuMode",
+        "code": "gpuModeWithOneCard",
+        "message": {
+          "code": "profile.issue.gpuModeWithOneCard",
+          "params": {}
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  {
+    "ok": false,
+    "issues": [
+      {
+        "field": "gpu",
+        "code": "gpuCardsDuplicated",
+        "message": {
+          "code": "profile.issue.gpuCardsDuplicated",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "field": "gpuMode",
+        "code": "gpuModeRequired",
+        "message": {
+          "code": "profile.issue.gpuModeRequired",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "field": "gpuShare",
+        "code": "gpuShareWithoutMode",
+        "message": {
+          "code": "profile.issue.gpuShareWithoutMode",
+          "params": {}
+        },
+        "severity": "error"
+      },
+      {
+        "field": "gpuShare",
+        "code": "gpuShareCountMismatch",
+        "message": {
+          "code": "profile.issue.gpuShareCountMismatch",
+          "params": {
+            "cards": 2,
+            "values": 1
+          }
+        },
+        "severity": "error"
+      },
+      {
+        "field": "gpuShare",
+        "code": "gpuShareZero",
+        "message": {
+          "code": "profile.issue.gpuShareZero",
+          "params": {}
+        },
+        "severity": "error"
+      }
+    ]
+  }
+]

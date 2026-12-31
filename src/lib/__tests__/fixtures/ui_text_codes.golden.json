@@ -1,0 +1,8347 @@
+[
+  {
+    "code": "recommender.reason.coding",
+    "params": {}
+  },
+  {
+    "code": "recommender.reason.codeSpecialist",
+    "params": {}
+  },
+  {
+    "code": "recommender.reason.longDocuments",
+    "params": {
+      "pages": "int"
+    }
+  },
+  {
+    "code": "recommender.reason.tools",
+    "params": {}
+  },
+  {
+    "code": "recommender.reason.reasoning",
+    "params": {}
+  },
+  {
+    "code": "recommender.reason.tableFromDisk",
+    "params": {}
+  },
+  {
+    "code": "recommender.reason.downloaded",
+    "params": {}
+  },
+  {
+    "code": "recommender.reason.downloadSize",
+    "params": {
+      "gb": "number"
+    }
+  },
+  {
+    "code": "recommender.reason.engineInstalled",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "recommender.reason.engineForCard",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "recommender.reason.topPublished",
+    "params": {}
+  },
+  {
+    "code": "recommender.speed.measured",
+    "params": {
+      "answers": "int",
+      "tokensPerSecond": "int"
+    }
+  },
+  {
+    "code": "recommender.speed.allInCards",
+    "params": {}
+  },
+  {
+    "code": "recommender.speed.cardsAndRam",
+    "params": {}
+  },
+  {
+    "code": "recommender.speed.mostlyRam",
+    "params": {}
+  },
+  {
+    "code": "recommender.speed.withDiskReads",
+    "params": {}
+  },
+  {
+    "code": "recommender.memory.cards",
+    "params": {
+      "cardsGb": "number"
+    }
+  },
+  {
+    "code": "recommender.memory.cardsAndRam",
+    "params": {
+      "cardsGb": "number",
+      "ramGb": "number"
+    }
+  },
+  {
+    "code": "recommender.memory.ram",
+    "params": {
+      "ramGb": "number"
+    }
+  },
+  {
+    "code": "recommender.memory.authorTotal",
+    "params": {
+      "totalGb": "number"
+    }
+  },
+  {
+    "code": "recommender.memory.authorRam",
+    "params": {
+      "ramGb": "number"
+    }
+  },
+  {
+    "code": "recommender.memory.authorCards",
+    "params": {
+      "cardsGb": "number"
+    }
+  },
+  {
+    "code": "recommender.memory.authorCardsAndRam",
+    "params": {
+      "cardsGb": "number",
+      "ramGb": "number"
+    }
+  },
+  {
+    "code": "recommender.caution.codingNoData",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.mediumDocuments",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.contextNoData",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.toolsNoData",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.reasoningNoData",
+    "params": {}
+  },
+  {
+    "code": "recommender.reason.images",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.noImages",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.noRoomForImages",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.smallPrint",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.imagesWithoutCard",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.visionMissing",
+    "params": {
+      "gb": "number"
+    }
+  },
+  {
+    "code": "recommender.caution.codeSpecialistOtherUses",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.earlierVersion",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.ownLicence",
+    "params": {
+      "licence": "text"
+    }
+  },
+  {
+    "code": "recommender.caution.conversationMemoryUndocumented",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.noCardMemory",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.partlyInRam",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.slowHere",
+    "params": {
+      "ramGb": "number"
+    }
+  },
+  {
+    "code": "recommender.caution.tightRam",
+    "params": {
+      "leftGb": "number"
+    }
+  },
+  {
+    "code": "recommender.caution.codingProven",
+    "params": {
+      "better": "text",
+      "done": "int",
+      "of": "int"
+    }
+  },
+  {
+    "code": "recommender.caution.spanishProven",
+    "params": {
+      "done": "int",
+      "of": "int"
+    }
+  },
+  {
+    "code": "recommender.reason.codingProven",
+    "params": {
+      "done": "int",
+      "of": "int"
+    }
+  },
+  {
+    "code": "recommender.criterion.codingProven",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.spanishProven",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.proven",
+    "params": {
+      "done": "int",
+      "of": "int"
+    }
+  },
+  {
+    "code": "recommender.source.proven",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.triedSpeed",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.triedSpeed",
+    "params": {
+      "place": "uiText",
+      "tokensPerSecond": "number"
+    }
+  },
+  {
+    "code": "recommender.tried.inCard",
+    "params": {}
+  },
+  {
+    "code": "recommender.tried.shared",
+    "params": {}
+  },
+  {
+    "code": "recommender.tried.processor",
+    "params": {}
+  },
+  {
+    "code": "recommender.source.triedSpeed",
+    "params": {}
+  },
+  {
+    "code": "recommender.caution.lowRamCopy",
+    "params": {
+      "gb": "number"
+    }
+  },
+  {
+    "code": "recommender.exclusion.engineIncompatible",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "recommender.exclusion.engineUnverified",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "recommender.exclusion.noCard",
+    "params": {}
+  },
+  {
+    "code": "recommender.exclusion.cannotEstimate",
+    "params": {}
+  },
+  {
+    "code": "recommender.exclusion.doesNotFit",
+    "params": {}
+  },
+  {
+    "code": "recommender.exclusion.needsRoom",
+    "params": {
+      "missingGb": "number"
+    }
+  },
+  {
+    "code": "recommender.exclusion.diskFull",
+    "params": {}
+  },
+  {
+    "code": "recommender.presentNote.pinned",
+    "params": {
+      "commit": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "recommender.presentNote.earlier",
+    "params": {
+      "commit": "text",
+      "date": "text",
+      "path": "text",
+      "pinnedCommit": "text",
+      "sha256": "text",
+      "source": "uiText"
+    }
+  },
+  {
+    "code": "recommender.difference.fitIncomplete",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.otherEngine",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "recommender.difference.engineNotForCard",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.fasterByAuthor",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.slowerByAuthor",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.faster",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.slower",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.lessQuality",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.moreQuality",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.betterUses",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.worseUses",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.alreadyDownloaded",
+    "params": {}
+  },
+  {
+    "code": "recommender.difference.smallerDownload",
+    "params": {
+      "gb": "number",
+      "recommendedGb": "number"
+    }
+  },
+  {
+    "code": "recommender.difference.largerDownload",
+    "params": {
+      "gb": "number",
+      "recommendedGb": "number"
+    }
+  },
+  {
+    "code": "recommender.difference.similar",
+    "params": {}
+  },
+  {
+    "code": "recommender.none.noEngine",
+    "params": {}
+  },
+  {
+    "code": "recommender.none.nothingFits",
+    "params": {}
+  },
+  {
+    "code": "recommender.none.noImages",
+    "params": {}
+  },
+  {
+    "code": "recommender.rule.filters",
+    "params": {}
+  },
+  {
+    "code": "recommender.rule.uses",
+    "params": {}
+  },
+  {
+    "code": "recommender.rule.speed",
+    "params": {}
+  },
+  {
+    "code": "recommender.rule.quality",
+    "params": {}
+  },
+  {
+    "code": "recommender.rule.variant",
+    "params": {}
+  },
+  {
+    "code": "recommender.rule.order",
+    "params": {}
+  },
+  {
+    "code": "recommender.rule.alternatives",
+    "params": {}
+  },
+  {
+    "code": "recommender.notApplied.otherFamily",
+    "params": {}
+  },
+  {
+    "code": "recommender.notApplied.notAllInCards",
+    "params": {}
+  },
+  {
+    "code": "recommender.notApplied.fitIncomplete",
+    "params": {}
+  },
+  {
+    "code": "recommender.publishedTest.conversationMtpDefault",
+    "params": {}
+  },
+  {
+    "code": "recommender.publishedTest.conversationDflash2Default",
+    "params": {}
+  },
+  {
+    "code": "recommender.publishedTest.explanationDrafting",
+    "params": {}
+  },
+  {
+    "code": "recommender.publishedTest.conversationDrafting",
+    "params": {}
+  },
+  {
+    "code": "recommender.publishedTest.conversationDrafted",
+    "params": {}
+  },
+  {
+    "code": "recommender.publishedHardware.rtx5090At400W",
+    "params": {}
+  },
+  {
+    "code": "recommender.excluded.glmFlash",
+    "params": {}
+  },
+  {
+    "code": "recommender.excluded.inklingNvfp4",
+    "params": {}
+  },
+  {
+    "code": "recommender.excluded.qwen38Variants",
+    "params": {}
+  },
+  {
+    "code": "recommender.excluded.deepseekFlash",
+    "params": {}
+  },
+  {
+    "code": "recommender.excluded.basaltCommunity",
+    "params": {}
+  },
+  {
+    "code": "recommender.excluded.splitGguf",
+    "params": {}
+  },
+  {
+    "code": "recommender.excluded.strataUndocumented",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.engineCompatible",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.memoryFit",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.coding",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.codeSpecialist",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.maxContext",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.tools",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.reasoning",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.measuredSpeed",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.licence",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.documentedQuality",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.documentedSpeed",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.imagesInApp",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.fitChecked",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.engineForCard",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.publishedSpeed",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.declaredSize",
+    "params": {}
+  },
+  {
+    "code": "recommender.criterion.usageHere",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.compatible",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.incompatible",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.unverified",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.yes",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.no",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.noData",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.tokens",
+    "params": {
+      "tokens": "int"
+    }
+  },
+  {
+    "code": "recommender.value.basaltFit",
+    "params": {
+      "estimate": "uiText",
+      "verdict": "text"
+    }
+  },
+  {
+    "code": "recommender.value.basaltFitWeightsOnly",
+    "params": {
+      "estimate": "uiText",
+      "verdict": "text"
+    }
+  },
+  {
+    "code": "recommender.value.noEligibleCards",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.noMemoryPlan",
+    "params": {
+      "estimate": "uiText"
+    }
+  },
+  {
+    "code": "recommender.value.strataFit",
+    "params": {
+      "fit": "uiText",
+      "space": "uiText"
+    }
+  },
+  {
+    "code": "recommender.value.measuredCounts",
+    "params": {
+      "answers": "int",
+      "tokensPerSecond": "number"
+    }
+  },
+  {
+    "code": "recommender.value.measuredNotCounted",
+    "params": {
+      "answers": "int",
+      "minAnswers": "int",
+      "tokensPerSecond": "number"
+    }
+  },
+  {
+    "code": "recommender.value.text",
+    "params": {
+      "text": "text"
+    }
+  },
+  {
+    "code": "recommender.value.documentedOrder",
+    "params": {
+      "rank": "int",
+      "scale": "text"
+    }
+  },
+  {
+    "code": "recommender.value.fitBasaltComplete",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.fitStrataComplete",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.fitLlamaComplete",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.llamaFit",
+    "params": {
+      "cardsGb": "number",
+      "conversationGb": "number",
+      "modelGb": "number",
+      "ramGb": "number",
+      "tokens": "int"
+    }
+  },
+  {
+    "code": "recommender.value.ramUnknown",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.fitModelOnly",
+    "params": {}
+  },
+  {
+    "code": "recommender.value.publishedApplies",
+    "params": {
+      "hardware": "uiText",
+      "test": "uiText",
+      "tokensPerSecond": "number"
+    }
+  },
+  {
+    "code": "recommender.value.publishedOtherFamily",
+    "params": {
+      "hardware": "uiText",
+      "test": "uiText",
+      "tokensPerSecond": "number"
+    }
+  },
+  {
+    "code": "recommender.value.publishedNotAllInCards",
+    "params": {
+      "hardware": "uiText",
+      "test": "uiText",
+      "tokensPerSecond": "number"
+    }
+  },
+  {
+    "code": "recommender.value.publishedFitIncomplete",
+    "params": {
+      "hardware": "uiText",
+      "test": "uiText",
+      "tokensPerSecond": "number"
+    }
+  },
+  {
+    "code": "recommender.value.declaredSize",
+    "params": {
+      "billions": "number"
+    }
+  },
+  {
+    "code": "recommender.value.usageHere",
+    "params": {
+      "answers": "int"
+    }
+  },
+  {
+    "code": "recommender.source.requirement",
+    "params": {
+      "detail": "uiText",
+      "id": "text"
+    }
+  },
+  {
+    "code": "recommender.source.requirements",
+    "params": {
+      "items": "uiTextList"
+    }
+  },
+  {
+    "code": "recommender.source.engineForCard",
+    "params": {
+      "capability": "text",
+      "source": "uiText"
+    }
+  },
+  {
+    "code": "recommender.source.manifest",
+    "params": {}
+  },
+  {
+    "code": "recommender.source.noManifest",
+    "params": {}
+  },
+  {
+    "code": "recommender.source.card",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "recommender.source.requirementsMet",
+    "params": {}
+  },
+  {
+    "code": "recommender.source.basaltFit",
+    "params": {}
+  },
+  {
+    "code": "recommender.source.strataFit",
+    "params": {}
+  },
+  {
+    "code": "recommender.source.llamaFit",
+    "params": {}
+  },
+  {
+    "code": "recommender.source.measuredSpeed",
+    "params": {}
+  },
+  {
+    "code": "recommender.source.usage",
+    "params": {}
+  },
+  {
+    "code": "guided.label.name",
+    "params": {}
+  },
+  {
+    "code": "guided.label.exePath",
+    "params": {}
+  },
+  {
+    "code": "guided.label.pythonPath",
+    "params": {}
+  },
+  {
+    "code": "guided.label.modelPath",
+    "params": {}
+  },
+  {
+    "code": "guided.label.gpu",
+    "params": {}
+  },
+  {
+    "code": "guided.label.gpuMode",
+    "params": {}
+  },
+  {
+    "code": "guided.label.port",
+    "params": {}
+  },
+  {
+    "code": "guided.label.maxContext",
+    "params": {}
+  },
+  {
+    "code": "guided.label.kv",
+    "params": {}
+  },
+  {
+    "code": "guided.label.kvResident",
+    "params": {}
+  },
+  {
+    "code": "guided.label.expertCache",
+    "params": {}
+  },
+  {
+    "code": "guided.label.vramReserveMib",
+    "params": {}
+  },
+  {
+    "code": "guided.label.ramReserveMib",
+    "params": {}
+  },
+  {
+    "code": "guided.label.peerReserveMib",
+    "params": {}
+  },
+  {
+    "code": "guided.label.residentExperts",
+    "params": {}
+  },
+  {
+    "code": "guided.label.parallel",
+    "params": {}
+  },
+  {
+    "code": "guided.label.slotFullContext",
+    "params": {}
+  },
+  {
+    "code": "guided.label.fit",
+    "params": {}
+  },
+  {
+    "code": "guided.label.family",
+    "params": {}
+  },
+  {
+    "code": "guided.label.pleIo",
+    "params": {}
+  },
+  {
+    "code": "guided.value.text",
+    "params": {
+      "text": "text"
+    }
+  },
+  {
+    "code": "guided.value.tokens",
+    "params": {
+      "tokens": "int"
+    }
+  },
+  {
+    "code": "guided.value.count",
+    "params": {
+      "count": "int"
+    }
+  },
+  {
+    "code": "guided.value.mib",
+    "params": {
+      "mib": "int"
+    }
+  },
+  {
+    "code": "guided.value.family",
+    "params": {
+      "architecture": "text",
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.value.gpuAuto",
+    "params": {}
+  },
+  {
+    "code": "guided.value.noMode",
+    "params": {}
+  },
+  {
+    "code": "guided.value.notDerivable",
+    "params": {}
+  },
+  {
+    "code": "guided.value.expertsAuto",
+    "params": {}
+  },
+  {
+    "code": "guided.value.noFlag",
+    "params": {}
+  },
+  {
+    "code": "guided.value.retired",
+    "params": {}
+  },
+  {
+    "code": "guided.value.fits",
+    "params": {}
+  },
+  {
+    "code": "guided.value.doesNotFit",
+    "params": {}
+  },
+  {
+    "code": "guided.value.pleIoRam",
+    "params": {}
+  },
+  {
+    "code": "guided.value.pleIoDirect",
+    "params": {}
+  },
+  {
+    "code": "guided.value.pleIoDefault",
+    "params": {}
+  },
+  {
+    "code": "guided.card.named",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "guided.card.index",
+    "params": {
+      "index": "int"
+    }
+  },
+  {
+    "code": "guided.explain.name",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.exePath",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.pythonPath",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.modelPath",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.gpuAuto",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.gpuOne",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.gpuSeveral",
+    "params": {
+      "count": "int"
+    }
+  },
+  {
+    "code": "guided.explain.gpuExcluded",
+    "params": {
+      "cards": "uiTextList",
+      "choice": "uiText",
+      "reasons": "uiTextList"
+    }
+  },
+  {
+    "code": "guided.explain.modePeer",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.modeSplit",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.modeNone",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.port",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.contextLargest",
+    "params": {
+      "kv": "text",
+      "maxContext": "int",
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.explain.contextLargestSplit",
+    "params": {
+      "cells": "int",
+      "kv": "text",
+      "maxContext": "int",
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.explain.contextKvUnknown",
+    "params": {
+      "context": "int",
+      "kv": "text",
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.explain.contextNoStep",
+    "params": {
+      "context": "int",
+      "kv": "text",
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.explain.contextDefault",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.kvRecommended",
+    "params": {
+      "kv": "text",
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.explain.kvDefault",
+    "params": {
+      "kv": "text",
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.explain.kvAllModels",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.residentDefault",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.residentSplit",
+    "params": {
+      "cells": "int"
+    }
+  },
+  {
+    "code": "guided.explain.residentZeroMin",
+    "params": {
+      "minCells": "int"
+    }
+  },
+  {
+    "code": "guided.explain.residentZeroNoMin",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.residentUndocumented",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.expertCache",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.vramReserve",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.ramReserve",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.peerReserve",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.residentExperts",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.parallel",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.slotFullContext",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.pleIo",
+    "params": {}
+  },
+  {
+    "code": "guided.explain.family",
+    "params": {
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.excluded.vendor",
+    "params": {}
+  },
+  {
+    "code": "guided.excluded.capabilityUnknown",
+    "params": {
+      "minimum": "text"
+    }
+  },
+  {
+    "code": "guided.excluded.capabilityLow",
+    "params": {
+      "capability": "text",
+      "minimum": "text"
+    }
+  },
+  {
+    "code": "guided.excluded.capabilityHigh",
+    "params": {
+      "capability": "text",
+      "maximum": "text"
+    }
+  },
+  {
+    "code": "guided.excluded.driverUnknown",
+    "params": {
+      "minimum": "int"
+    }
+  },
+  {
+    "code": "guided.excluded.driverLow",
+    "params": {
+      "api": "int",
+      "minimum": "int"
+    }
+  },
+  {
+    "code": "guided.excludedPlain.vendor",
+    "params": {}
+  },
+  {
+    "code": "guided.excludedPlain.capabilityUnknown",
+    "params": {}
+  },
+  {
+    "code": "guided.excludedPlain.capabilityLow",
+    "params": {}
+  },
+  {
+    "code": "guided.excludedPlain.capabilityHigh",
+    "params": {}
+  },
+  {
+    "code": "guided.excludedPlain.driverUnknown",
+    "params": {}
+  },
+  {
+    "code": "guided.excludedPlain.driverLow",
+    "params": {}
+  },
+  {
+    "code": "guided.fit.cardsRam",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "guided.fit.cards",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "guided.fit.ram",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "guided.fit.tooBig",
+    "params": {
+      "bytes": "int",
+      "freeBytes": "int"
+    }
+  },
+  {
+    "code": "guided.fit.unknown",
+    "params": {}
+  },
+  {
+    "code": "guided.verdict.unknown",
+    "params": {}
+  },
+  {
+    "code": "guided.verdict.coreTooBig",
+    "params": {}
+  },
+  {
+    "code": "guided.verdict.tooBig",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "guided.verdict.noRoomForCache",
+    "params": {}
+  },
+  {
+    "code": "guided.verdict.cards",
+    "params": {
+      "bytes": "int",
+      "cards": "int"
+    }
+  },
+  {
+    "code": "guided.verdict.cardsRam",
+    "params": {
+      "cards": "int",
+      "ramBytes": "int"
+    }
+  },
+  {
+    "code": "guided.verdict.cardsRamNgram",
+    "params": {
+      "cards": "int",
+      "ramBytes": "int"
+    }
+  },
+  {
+    "code": "guided.verdict.cardsRamDisk",
+    "params": {
+      "cards": "int",
+      "disk": "uiText",
+      "ramBytes": "int"
+    }
+  },
+  {
+    "code": "guided.verdict.cardsDisk",
+    "params": {
+      "cards": "int",
+      "disk": "uiText"
+    }
+  },
+  {
+    "code": "guided.verdict.diskHdd",
+    "params": {}
+  },
+  {
+    "code": "guided.verdict.diskSsd",
+    "params": {}
+  },
+  {
+    "code": "guided.verdict.diskUnknown",
+    "params": {}
+  },
+  {
+    "code": "guided.level.vram",
+    "params": {
+      "cache": "uiText",
+      "peerReserveMib": "int",
+      "vramBytes": "int",
+      "vramReserveMib": "int",
+      "weights": "uiText"
+    }
+  },
+  {
+    "code": "guided.level.weights",
+    "params": {}
+  },
+  {
+    "code": "guided.level.weightsBySection",
+    "params": {
+      "coreBytes": "int",
+      "drafterBytes": "int",
+      "expertsBytes": "int",
+      "expertsOnCardsBytes": "int",
+      "unclassifiedBytes": "int"
+    }
+  },
+  {
+    "code": "guided.level.cacheFits",
+    "params": {}
+  },
+  {
+    "code": "guided.level.cacheSplit",
+    "params": {
+      "bytes": "int",
+      "cells": "int"
+    }
+  },
+  {
+    "code": "guided.level.vramUnknown",
+    "params": {}
+  },
+  {
+    "code": "guided.level.ram",
+    "params": {
+      "parts": "uiTextList",
+      "poolMib": "int",
+      "ramReserveMib": "int"
+    }
+  },
+  {
+    "code": "guided.level.ramExpertsSized",
+    "params": {
+      "expertsBytes": "int",
+      "ramBytes": "int"
+    }
+  },
+  {
+    "code": "guided.level.ramExperts",
+    "params": {}
+  },
+  {
+    "code": "guided.level.ramCache",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "guided.level.ramNgram",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "guided.level.ramOnlyReserves",
+    "params": {}
+  },
+  {
+    "code": "guided.level.ramUnknown",
+    "params": {}
+  },
+  {
+    "code": "guided.level.hddNeedsRam",
+    "params": {}
+  },
+  {
+    "code": "guided.level.hdd",
+    "params": {}
+  },
+  {
+    "code": "guided.level.ssdNgramSized",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "guided.level.ssdNgram",
+    "params": {}
+  },
+  {
+    "code": "guided.level.ssd",
+    "params": {}
+  },
+  {
+    "code": "guided.level.diskUnknown",
+    "params": {}
+  },
+  {
+    "code": "guided.estimate.byFile",
+    "params": {
+      "ramReserveMib": "int",
+      "vramReserveMib": "int",
+      "weightsBytes": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.byFileUnknown",
+    "params": {
+      "ramReserveMib": "int",
+      "vramReserveMib": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.plan",
+    "params": {
+      "cache": "uiTextList",
+      "cacheBytes": "int",
+      "context": "int",
+      "notes": "uiTextList",
+      "peerReserveMib": "int",
+      "poolMib": "int",
+      "positionBytes": "number",
+      "ramBytes": "int",
+      "ramReserveMib": "int",
+      "vramBytes": "int",
+      "vramReserveMib": "int",
+      "weightsBytes": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.perCell",
+    "params": {
+      "cellBytes": "number",
+      "layers": "int",
+      "positionBytes": "number"
+    }
+  },
+  {
+    "code": "guided.estimate.perPosition",
+    "params": {
+      "bytes": "number"
+    }
+  },
+  {
+    "code": "guided.estimate.draft",
+    "params": {
+      "bytes": "number"
+    }
+  },
+  {
+    "code": "guided.estimate.cacheSplit",
+    "params": {
+      "cardBytes": "int",
+      "cells": "int",
+      "minCells": "int",
+      "ramBytes": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.cacheOnCards",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.sections",
+    "params": {
+      "coreBytes": "int",
+      "drafterBytes": "int",
+      "expertsBytes": "int",
+      "ngramBytes": "int",
+      "unclassifiedBytes": "int",
+      "visionBytes": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.policyAllOnCards",
+    "params": {}
+  },
+  {
+    "code": "guided.estimate.policyCacheSpilled",
+    "params": {
+      "cells": "int",
+      "minContext": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.policyExpertsSpilled",
+    "params": {
+      "bytes": "int",
+      "minContext": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.policyBestEffort",
+    "params": {
+      "context": "int",
+      "minContext": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.ngramInRam",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.ngramOnDisk",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.alternative",
+    "params": {
+      "context": "int",
+      "expertsBytes": "int"
+    }
+  },
+  {
+    "code": "guided.estimate.noSections",
+    "params": {}
+  },
+  {
+    "code": "guided.estimate.incomplete",
+    "params": {}
+  },
+  {
+    "code": "guided.summary.cardsUnknown",
+    "params": {}
+  },
+  {
+    "code": "guided.summary.cards",
+    "params": {
+      "cards": "int"
+    }
+  },
+  {
+    "code": "guided.summary.cardsNamed",
+    "params": {
+      "cards": "int",
+      "names": "text"
+    }
+  },
+  {
+    "code": "guided.summary.excluded",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "guided.summary.excludedNamed",
+    "params": {
+      "name": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "guided.summary.context",
+    "params": {
+      "pages": "int",
+      "tokens": "int"
+    }
+  },
+  {
+    "code": "guided.summary.estimates",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.pythonNotDerived",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.pythonMissing",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "guided.warning.headerTruncated",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.headerUnrecognized",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.headerNotChecked",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.sectionSizes",
+    "params": {
+      "note": "uiText"
+    }
+  },
+  {
+    "code": "guided.warning.diskKind",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.diskFree",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.hddNeedsRam",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.kvUnknown",
+    "params": {
+      "context": "int",
+      "kv": "text",
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.warning.kvUnknownRaise",
+    "params": {
+      "context": "int",
+      "kv": "text",
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.warning.kvRoomUnknown",
+    "params": {
+      "context": "int"
+    }
+  },
+  {
+    "code": "guided.warning.noContextStep",
+    "params": {
+      "context": "int",
+      "model": "text"
+    }
+  },
+  {
+    "code": "guided.warning.noManifest",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.cardsNotProbed",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.modelSize",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.cardMemory",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.ram",
+    "params": {}
+  },
+  {
+    "code": "guided.warning.manifestInvalid",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "guided.warning.manifestMissing",
+    "params": {}
+  },
+  {
+    "code": "guided.header.tooManySections",
+    "params": {
+      "max": "int",
+      "sections": "int"
+    }
+  },
+  {
+    "code": "guided.header.incomplete",
+    "params": {
+      "headerBytes": "int"
+    }
+  },
+  {
+    "code": "guided.header.truncated",
+    "params": {
+      "declaredBytes": "int",
+      "realBytes": "int"
+    }
+  },
+  {
+    "code": "guided.header.namePadding",
+    "params": {
+      "entry": "int"
+    }
+  },
+  {
+    "code": "guided.header.nameUnreadable",
+    "params": {
+      "entry": "int"
+    }
+  },
+  {
+    "code": "guided.header.nameRepeated",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "guided.header.outOfFile",
+    "params": {
+      "fileBytes": "int",
+      "name": "text",
+      "offset": "int",
+      "sizeBytes": "int"
+    }
+  },
+  {
+    "code": "guided.header.notPublished",
+    "params": {}
+  },
+  {
+    "code": "guided.scan.profileOutOfScope",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "guided.scan.profileModelMissing",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "guided.scan.tooManyFolders",
+    "params": {
+      "max": "int"
+    }
+  },
+  {
+    "code": "guided.scan.modelLimit",
+    "params": {
+      "max": "int"
+    }
+  },
+  {
+    "code": "guided.scan.folderOutOfScope",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "guided.scan.folderUnreadable",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "guided.scan.subfolderUnreadable",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "guided.scan.linkSkipped",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "guided.scan.limitReached",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "guided.scan.timeLimit",
+    "params": {
+      "path": "text",
+      "seconds": "int"
+    }
+  },
+  {
+    "code": "guided.scan.totalTimeLimit",
+    "params": {
+      "path": "text",
+      "seconds": "int"
+    }
+  },
+  {
+    "code": "guided.scan.profilesUnreadable",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "guided.evidence.ramExperts",
+    "params": {
+      "model": "text",
+      "source": "uiText"
+    }
+  },
+  {
+    "code": "guided.evidence.ramNoExperts",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.ramResident",
+    "params": {
+      "cells": "int"
+    }
+  },
+  {
+    "code": "guided.evidence.ramResidentNoMinimum",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.ramNgram",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.ram",
+    "params": {
+      "notes": "uiTextList"
+    }
+  },
+  {
+    "code": "guided.evidence.disk",
+    "params": {
+      "source": "uiText"
+    }
+  },
+  {
+    "code": "guided.evidence.diskNgram",
+    "params": {
+      "bytes": "int",
+      "source": "uiText"
+    }
+  },
+  {
+    "code": "guided.evidence.vramSections",
+    "params": {
+      "source": "uiText"
+    }
+  },
+  {
+    "code": "guided.evidence.vramByFile",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.diskNotRead",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.name",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.exePath",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.pythonPath",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.modelPath",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.gpu",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.gpuMode",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.port",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.contextFamily",
+    "params": {
+      "contextSource": "uiText",
+      "source": "uiText",
+      "version": "text"
+    }
+  },
+  {
+    "code": "guided.evidence.contextDefault",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.kvFamily",
+    "params": {
+      "source": "uiText"
+    }
+  },
+  {
+    "code": "guided.evidence.kvDefault",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.kvResidentFamily",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.kvResident",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.expertCache",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.vramReserve",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.ramReserve",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.peerReserve",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.residentExperts",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.parallel",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.slotFullContext",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.fit",
+    "params": {}
+  },
+  {
+    "code": "guided.evidence.familyTable",
+    "params": {
+      "source": "uiText",
+      "version": "text"
+    }
+  },
+  {
+    "code": "guided.evidence.pleIo",
+    "params": {}
+  },
+  {
+    "code": "guided.error.exeMissing",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "guided.error.notFile",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "guided.error.modelMissing",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "guided.error.noReport",
+    "params": {}
+  },
+  {
+    "code": "guided.error.exeNotRecognized",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "guided.error.noFreePort",
+    "params": {}
+  },
+  {
+    "code": "guided.error.modelsScanFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "guided.error.suggestFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "modelFolders.error.outOfScope",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "modelFolders.error.driveRoot",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "modelFolders.error.notAFolder",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "modelFolders.error.tooManyFolders",
+    "params": {
+      "max": "int"
+    }
+  },
+  {
+    "code": "modelFolders.error.tooManyHidden",
+    "params": {
+      "max": "int"
+    }
+  },
+  {
+    "code": "modelFolders.error.notInUserFolder",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "modelFolders.error.storeCorrupted",
+    "params": {
+      "file": "text"
+    }
+  },
+  {
+    "code": "modelFolders.error.storeUnavailable",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.unidentified.notInTable",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.unidentified.header",
+    "params": {
+      "label": "text"
+    }
+  },
+  {
+    "code": "modelStudio.unidentified.sizeUnknown",
+    "params": {
+      "label": "text"
+    }
+  },
+  {
+    "code": "modelStudio.unidentified.sizeNotPublished",
+    "params": {
+      "label": "text"
+    }
+  },
+  {
+    "code": "modelStudio.unidentified.strataNoMatch",
+    "params": {
+      "tag": "text"
+    }
+  },
+  {
+    "code": "modelStudio.unidentified.strataAmbiguous",
+    "params": {
+      "tag": "text"
+    }
+  },
+  {
+    "code": "modelStudio.version.current",
+    "params": {
+      "commit": "text"
+    }
+  },
+  {
+    "code": "modelStudio.version.earlier",
+    "params": {
+      "commit": "text",
+      "date": "text",
+      "pinnedCommit": "text"
+    }
+  },
+  {
+    "code": "modelStudio.version.unknownStrata",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.version.unknownUnidentified",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.fit.fits",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.fit.notEligible",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.error.inUse",
+    "params": {
+      "profile": "text"
+    }
+  },
+  {
+    "code": "modelStudio.error.inUseUnattributed",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.error.notAppDownload",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "modelStudio.error.notFound",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "modelStudio.error.storage",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "modelStudio.error.unknownPack",
+    "params": {
+      "pack": "text"
+    }
+  },
+  {
+    "code": "modelStudio.error.operationInProgress",
+    "params": {
+      "operation": "uiText"
+    }
+  },
+  {
+    "code": "modelStudio.error.profilesUnreadable",
+    "params": {
+      "error": "uiText"
+    }
+  },
+  {
+    "code": "modelStudio.error.taskFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "modelStudio.delete.profileNotRemoved",
+    "params": {
+      "error": "uiText",
+      "profile": "text"
+    }
+  },
+  {
+    "code": "modelStudio.variant.undocumented",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.lighterFasterSpill",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.closerSlowerSpill",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.lighterFaster",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.closerSlower",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.istaFastest",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.istaFast",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.istaGood",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.istaBest",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.unsloth",
+    "params": {
+      "gb": "number"
+    }
+  },
+  {
+    "code": "modelStudio.variant.unslothReference",
+    "params": {
+      "gb": "number"
+    }
+  },
+  {
+    "code": "modelStudio.variant.smallest",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.lessCardMemory",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.nvidiaBest",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.nvidiaOwn",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.nvidiaShort",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.planned",
+    "params": {
+      "gb": "number"
+    }
+  },
+  {
+    "code": "modelStudio.variant.plannedClosest",
+    "params": {
+      "gb": "number"
+    }
+  },
+  {
+    "code": "modelStudio.variant.lossless",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.flagship",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.compactFast",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.keepsResults",
+    "params": {}
+  },
+  {
+    "code": "modelStudio.variant.basicSupport",
+    "params": {}
+  },
+  {
+    "code": "strata.fit.nvidiaMissing",
+    "params": {}
+  },
+  {
+    "code": "strata.fit.nvidiaUnverified",
+    "params": {}
+  },
+  {
+    "code": "strata.fit.ramVramUnknown",
+    "params": {
+      "neededGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramVramFits",
+    "params": {
+      "neededGb": "number",
+      "reserve": "uiText",
+      "totalGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramVramLacks",
+    "params": {
+      "neededGb": "number",
+      "reserve": "uiText",
+      "totalGb": "number"
+    }
+  },
+  {
+    "code": "strata.reserve.measured",
+    "params": {
+      "gb": "number"
+    }
+  },
+  {
+    "code": "strata.reserve.least",
+    "params": {
+      "gb": "number",
+      "measuredGb": "number"
+    }
+  },
+  {
+    "code": "strata.reserve.assumed",
+    "params": {
+      "gb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramUnknown",
+    "params": {
+      "neededGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramFits",
+    "params": {
+      "neededGb": "number",
+      "ramGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramLacks",
+    "params": {
+      "neededGb": "number",
+      "ramGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.expertsUnknown",
+    "params": {
+      "expertsGb": "number",
+      "headroomGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.expertsFits",
+    "params": {
+      "expertsGb": "number",
+      "headroomGb": "number",
+      "neededGb": "number",
+      "ramGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.expertsLacks",
+    "params": {
+      "expertsGb": "number",
+      "headroomGb": "number",
+      "neededGb": "number",
+      "ramGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramGpuUnknown",
+    "params": {
+      "gpuNeededGb": "number",
+      "ramNeededGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramGpuFits",
+    "params": {
+      "gpuNeededGb": "number",
+      "ramGb": "number",
+      "ramNeededGb": "number",
+      "vramGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramGpuLacks",
+    "params": {
+      "gpuNeededGb": "number",
+      "ramGb": "number",
+      "ramNeededGb": "number",
+      "vramGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramOrUnifiedRamFits",
+    "params": {
+      "ramGb": "number",
+      "ramNeededGb": "number",
+      "unifiedNeededGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramOrUnifiedFits",
+    "params": {
+      "ramNeededGb": "number",
+      "unifiedGb": "number",
+      "unifiedNeededGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramOrUnifiedLacks",
+    "params": {
+      "ramGb": "number",
+      "ramNeededGb": "number",
+      "unifiedNeededGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramOrUnifiedLacksNoUnified",
+    "params": {
+      "ramGb": "number",
+      "ramNeededGb": "number",
+      "unifiedNeededGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.ramOrUnifiedUnknown",
+    "params": {
+      "ramNeededGb": "number",
+      "unifiedNeededGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.gpuFits",
+    "params": {
+      "requirement": "uiText",
+      "vramGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.gpuUnifiedFits",
+    "params": {
+      "requirement": "uiText",
+      "unifiedGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.gpuShared",
+    "params": {
+      "neededGb": "number",
+      "ramGb": "number",
+      "vramGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.gpuLacks",
+    "params": {
+      "requirement": "uiText",
+      "vramGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.gpuLacksNoUnified",
+    "params": {
+      "requirement": "uiText",
+      "vramGb": "number"
+    }
+  },
+  {
+    "code": "strata.fit.gpuUnknown",
+    "params": {
+      "requirement": "uiText"
+    }
+  },
+  {
+    "code": "strata.requirement.gpu",
+    "params": {
+      "gpuGb": "number"
+    }
+  },
+  {
+    "code": "strata.requirement.gpuOrUnified",
+    "params": {
+      "gpuGb": "number",
+      "unifiedGb": "number"
+    }
+  },
+  {
+    "code": "strata.space.undocumented",
+    "params": {}
+  },
+  {
+    "code": "strata.space.unknown",
+    "params": {
+      "totalGb": "number"
+    }
+  },
+  {
+    "code": "strata.space.fits",
+    "params": {
+      "freeGb": "number",
+      "totalGb": "number"
+    }
+  },
+  {
+    "code": "strata.space.lacks",
+    "params": {
+      "freeGb": "number",
+      "totalGb": "number"
+    }
+  },
+  {
+    "code": "strata.space.fitsWithCopy",
+    "params": {
+      "copyGb": "number",
+      "freeGb": "number",
+      "totalGb": "number"
+    }
+  },
+  {
+    "code": "strata.space.lacksWithCopy",
+    "params": {
+      "copyGb": "number",
+      "freeGb": "number",
+      "totalGb": "number"
+    }
+  },
+  {
+    "code": "strata.scan.noLocalAppData",
+    "params": {}
+  },
+  {
+    "code": "strata.scan.truncated",
+    "params": {}
+  },
+  {
+    "code": "strata.scan.unreadable",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "strata.card.named",
+    "params": {
+      "name": "text",
+      "number": "int"
+    }
+  },
+  {
+    "code": "strata.card.unnamed",
+    "params": {
+      "number": "int"
+    }
+  },
+  {
+    "code": "strata.cards.none",
+    "params": {}
+  },
+  {
+    "code": "strata.cards.onlyOne",
+    "params": {
+      "card": "uiText",
+      "requirementGb": "number",
+      "vramGb": "number"
+    }
+  },
+  {
+    "code": "strata.cards.onlyOneNoRequirement",
+    "params": {
+      "card": "uiText",
+      "vramGb": "number"
+    }
+  },
+  {
+    "code": "strata.cards.noRequirement",
+    "params": {}
+  },
+  {
+    "code": "strata.cards.tooBig",
+    "params": {
+      "maxVramGb": "number",
+      "requirementGb": "number"
+    }
+  },
+  {
+    "code": "strata.cards.primary",
+    "params": {
+      "card": "uiText",
+      "requirementGb": "number",
+      "vramGb": "number"
+    }
+  },
+  {
+    "code": "strata.note.qwenQ20",
+    "params": {}
+  },
+  {
+    "code": "strata.note.qwenIQ2XS",
+    "params": {}
+  },
+  {
+    "code": "strata.note.qwenIQ3XXS",
+    "params": {}
+  },
+  {
+    "code": "strata.note.qwenIQ3S",
+    "params": {}
+  },
+  {
+    "code": "strata.note.coderIQ1M",
+    "params": {}
+  },
+  {
+    "code": "strata.note.swiftIQ2XS",
+    "params": {}
+  },
+  {
+    "code": "strata.note.unslothUDIQ4XS",
+    "params": {}
+  },
+  {
+    "code": "strata.note.unslothUDQ4KXL",
+    "params": {}
+  },
+  {
+    "code": "strata.note.unslothUDQ5KXL",
+    "params": {}
+  },
+  {
+    "code": "strata.note.unslothUDQ6KXL",
+    "params": {}
+  },
+  {
+    "code": "strata.note.unslothQ80",
+    "params": {}
+  },
+  {
+    "code": "strata.note.gyroGyroS",
+    "params": {}
+  },
+  {
+    "code": "strata.note.gyroGyroM",
+    "params": {}
+  },
+  {
+    "code": "strata.note.nvfp4NVFP4",
+    "params": {}
+  },
+  {
+    "code": "strata.note.nvfp4NVFP4NVIDIA",
+    "params": {}
+  },
+  {
+    "code": "strata.note.nvfp4NVFP4QAD",
+    "params": {}
+  },
+  {
+    "code": "strata.note.qwen36UDQ4KXL",
+    "params": {}
+  },
+  {
+    "code": "strata.note.qwen36UDQ6KXL",
+    "params": {}
+  },
+  {
+    "code": "strata.note.qwen36Q80",
+    "params": {}
+  },
+  {
+    "code": "strata.note.ornithQ4KM",
+    "params": {}
+  },
+  {
+    "code": "strata.note.ornithQ5KM",
+    "params": {}
+  },
+  {
+    "code": "strata.note.ornithQ6K",
+    "params": {}
+  },
+  {
+    "code": "strata.note.ornithQ80",
+    "params": {}
+  },
+  {
+    "code": "strata.note.hy4FlashSQ64",
+    "params": {}
+  },
+  {
+    "code": "strata.note.hy4FlashSQ96",
+    "params": {}
+  },
+  {
+    "code": "strata.note.hy4FlashSQ128",
+    "params": {}
+  },
+  {
+    "code": "strata.note.inkling2MiniSQ20",
+    "params": {}
+  },
+  {
+    "code": "strata.note.inkling2MiniSQ15",
+    "params": {}
+  },
+  {
+    "code": "strata.note.inkling2MiniSQ10",
+    "params": {}
+  },
+  {
+    "code": "strata.note.inkling2MiniGSQRCOIQ3S",
+    "params": {}
+  },
+  {
+    "code": "strata.note.inkling2MiniUDQ4KXL",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.qwenQ2",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.qwenIq2",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.qwenIq3Xxs",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.qwenIq3S",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.coder",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.swift",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.unslothIq4",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.unslothQ4",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.unslothQ5",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.unslothQ6",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.unslothQ8",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.gyroS",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.gyroM",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.nvfp4",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.nvfp4Nvidia",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.nvfp4Qad",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.qwen36Q4",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.qwen36Q6",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.qwen36Q8",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.ornithQ4",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.ornithQ5",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.ornithQ6",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.ornithQ8",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.hy4Sq64",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.hy4Sq96",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.hy4Sq128",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.inklingSq20",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.inklingSq15",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.inklingSq10",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.inklingGsq",
+    "params": {}
+  },
+  {
+    "code": "cite.strataModel.inklingUnsloth",
+    "params": {}
+  },
+  {
+    "code": "strataModels.error.scanFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "scope.reason.relative",
+    "params": {}
+  },
+  {
+    "code": "scope.reason.network",
+    "params": {}
+  },
+  {
+    "code": "scope.reason.remoteDrive",
+    "params": {}
+  },
+  {
+    "code": "scope.reason.unknownDrive",
+    "params": {}
+  },
+  {
+    "code": "scope.reason.link",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "scope.reason.unverifiable",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "common.data.literal",
+    "params": {
+      "text": "text"
+    }
+  },
+  {
+    "code": "profile.issue.engineNotConfigurable",
+    "params": {}
+  },
+  {
+    "code": "source.policy.notModelHost",
+    "params": {
+      "host": "text"
+    }
+  },
+  {
+    "code": "source.policy.urlExtras",
+    "params": {}
+  },
+  {
+    "code": "source.policy.notPinnedFile",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "source.policy.pathSegments",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "source.policy.repositoryNotListed",
+    "params": {
+      "owner": "text",
+      "repo": "text"
+    }
+  },
+  {
+    "code": "source.policy.currentUrlNotParsable",
+    "params": {}
+  },
+  {
+    "code": "source.policy.notModelCdn",
+    "params": {
+      "host": "text"
+    }
+  },
+  {
+    "code": "modelDownload.detail.unknownPack",
+    "params": {
+      "pack": "text"
+    }
+  },
+  {
+    "code": "modelDownload.detail.licenseRequired",
+    "params": {
+      "url": "text"
+    }
+  },
+  {
+    "code": "modelDownload.detail.space",
+    "params": {
+      "free": "int",
+      "margin": "int",
+      "needed": "int"
+    }
+  },
+  {
+    "code": "modelDownload.detail.occupied",
+    "params": {
+      "occupant": "uiText"
+    }
+  },
+  {
+    "code": "modelDownload.detail.existingFile",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "modelDownload.detail.received",
+    "params": {
+      "expected": "int",
+      "received": "int"
+    }
+  },
+  {
+    "code": "modelDownload.detail.announced",
+    "params": {
+      "announced": "int",
+      "expected": "int"
+    }
+  },
+  {
+    "code": "modelDownload.error.unknownPack",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.licenseRequired",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.insufficientSpace",
+    "params": {
+      "free": "number",
+      "needed": "number"
+    }
+  },
+  {
+    "code": "modelDownload.error.inProgress",
+    "params": {
+      "occupant": "uiText"
+    }
+  },
+  {
+    "code": "modelDownload.error.dataFolder",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.existingFile",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.incomplete",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.unexpectedSize",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.headerInvalid",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.cancelled",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.unreachable",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.timeout",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.rateLimited",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.digestMismatch",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.io",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.redirectRejected",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.other",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.error.internal",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.detail.partialShrank",
+    "params": {}
+  },
+  {
+    "code": "modelDownload.detail.header",
+    "params": {
+      "result": "text"
+    }
+  },
+  {
+    "code": "catalog.error.unreachable",
+    "params": {}
+  },
+  {
+    "code": "catalog.error.timeout",
+    "params": {}
+  },
+  {
+    "code": "catalog.error.httpStatus",
+    "params": {
+      "code": "int"
+    }
+  },
+  {
+    "code": "catalog.error.rateLimited",
+    "params": {}
+  },
+  {
+    "code": "catalog.error.limitedUntil",
+    "params": {
+      "untilMs": "int"
+    }
+  },
+  {
+    "code": "catalog.error.tooLarge",
+    "params": {}
+  },
+  {
+    "code": "catalog.error.redirect",
+    "params": {}
+  },
+  {
+    "code": "catalog.error.invalidResponse",
+    "params": {}
+  },
+  {
+    "code": "catalog.error.sourceRejected",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "catalog.error.cooldown",
+    "params": {
+      "interval": "int",
+      "remaining": "int"
+    }
+  },
+  {
+    "code": "catalog.error.other",
+    "params": {}
+  },
+  {
+    "code": "source.policy.segments",
+    "params": {}
+  },
+  {
+    "code": "source.policy.notHttps",
+    "params": {
+      "scheme": "text"
+    }
+  },
+  {
+    "code": "source.policy.notGithubApi",
+    "params": {
+      "host": "text"
+    }
+  },
+  {
+    "code": "source.policy.notRepositoryQuery",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "catalog.error.noSource",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "catalog.error.noRemoteSource",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "profile.error.invalidProfile",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.nameEmpty",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.idEmpty",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.exePathInvalid",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.modelPathInvalid",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.modelExtension",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.pythonPathInvalid",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.portTooLow",
+    "params": {
+      "port": "int"
+    }
+  },
+  {
+    "code": "profile.issue.contextTooLow",
+    "params": {
+      "tokens": "int"
+    }
+  },
+  {
+    "code": "profile.issue.contextBelowDefault",
+    "params": {
+      "tokens": "int"
+    }
+  },
+  {
+    "code": "profile.issue.residentKvTooLow",
+    "params": {
+      "minimum": "int",
+      "value": "int"
+    }
+  },
+  {
+    "code": "profile.issue.residentKvIncompatible",
+    "params": {
+      "kv": "text"
+    }
+  },
+  {
+    "code": "profile.issue.vramReserveBelowFloor",
+    "params": {
+      "floor": "int",
+      "value": "int"
+    }
+  },
+  {
+    "code": "profile.issue.parallelOutOfRange",
+    "params": {
+      "maximum": "int",
+      "value": "int"
+    }
+  },
+  {
+    "code": "profile.issue.slotFullContextRemoved",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.residentExpertsModel",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.gpuModeWithoutGpu",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.gpuShareWithoutGpu",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.gpuModeRequiredAll",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.gpuShareCountUnknown",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.gpuCardsEmpty",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.gpuCardsDuplicated",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.gpuModeWithOneCard",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.gpuModeRequired",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.gpuShareWithoutMode",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.gpuShareCountMismatch",
+    "params": {
+      "cards": "int",
+      "values": "int"
+    }
+  },
+  {
+    "code": "profile.issue.gpuShareZero",
+    "params": {}
+  },
+  {
+    "code": "profile.issue.peerReserveTooLow",
+    "params": {
+      "minimum": "int",
+      "value": "int"
+    }
+  },
+  {
+    "code": "profile.issue.pythonNotDetected",
+    "params": {}
+  },
+  {
+    "code": "dependency.item.literal",
+    "params": {
+      "text": "text"
+    }
+  },
+  {
+    "code": "dependency.item.all",
+    "params": {
+      "items": "uiTextList"
+    }
+  },
+  {
+    "code": "dependency.item.capped",
+    "params": {
+      "items": "uiTextList",
+      "more": "int"
+    }
+  },
+  {
+    "code": "dependency.item.interpreter",
+    "params": {
+      "path": "text",
+      "version": "text"
+    }
+  },
+  {
+    "code": "dependency.guidance.cudaVersion",
+    "params": {
+      "major": "text"
+    }
+  },
+  {
+    "code": "dependency.guidance.cuda",
+    "params": {}
+  },
+  {
+    "code": "dependency.guidance.visualCpp",
+    "params": {}
+  },
+  {
+    "code": "dependency.detail.scopeUnknown",
+    "params": {}
+  },
+  {
+    "code": "dependency.detail.pinnedMissing",
+    "params": {
+      "file": "text",
+      "items": "uiText"
+    }
+  },
+  {
+    "code": "dependency.detail.pinnedMissingManaged",
+    "params": {
+      "file": "text",
+      "items": "uiText"
+    }
+  },
+  {
+    "code": "dependency.detail.librariesMissing",
+    "params": {
+      "patterns": "text",
+      "searched": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.librariesNowhere",
+    "params": {
+      "patterns": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.noProvision",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "dependency.label.pythonBase",
+    "params": {
+      "minimum": "text"
+    }
+  },
+  {
+    "code": "dependency.label.pythonVenv",
+    "params": {}
+  },
+  {
+    "code": "dependency.label.pythonRequirements",
+    "params": {}
+  },
+  {
+    "code": "dependency.label.cudaVersion",
+    "params": {
+      "major": "text"
+    }
+  },
+  {
+    "code": "dependency.label.cuda",
+    "params": {}
+  },
+  {
+    "code": "dependency.label.visualCpp",
+    "params": {}
+  },
+  {
+    "code": "dependency.label.components",
+    "params": {}
+  },
+  {
+    "code": "dependency.guidance.python",
+    "params": {
+      "minimum": "text"
+    }
+  },
+  {
+    "code": "dependency.guidance.component",
+    "params": {}
+  },
+  {
+    "code": "dependency.detail.noCheck",
+    "params": {}
+  },
+  {
+    "code": "dependency.detail.pythonFoundOne",
+    "params": {
+      "minimum": "text",
+      "paths": "text",
+      "versions": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.pythonFoundSeveral",
+    "params": {
+      "minimum": "text",
+      "paths": "text",
+      "versions": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.pythonMissing",
+    "params": {
+      "minimum": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.pythonUnknown",
+    "params": {
+      "count": "int",
+      "minimum": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.pythonTooOld",
+    "params": {
+      "found": "uiTextList",
+      "minimum": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.venvNotYet",
+    "params": {}
+  },
+  {
+    "code": "dependency.detail.venvWillBePrepared",
+    "params": {}
+  },
+  {
+    "code": "dependency.detail.venvMissing",
+    "params": {
+      "expected": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.venvMissingPreparable",
+    "params": {
+      "expected": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.venvIncomplete",
+    "params": {
+      "venv": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.venvVersionUnreadable",
+    "params": {
+      "venv": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.venvNotComparable",
+    "params": {
+      "minimum": "text",
+      "version": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.venvTooOld",
+    "params": {
+      "minimum": "text",
+      "version": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.venvBroken",
+    "params": {
+      "expected": "text",
+      "version": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.venvReady",
+    "params": {
+      "minimum": "text",
+      "python": "text",
+      "venv": "text",
+      "version": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.pinnedNotYet",
+    "params": {}
+  },
+  {
+    "code": "dependency.detail.pinnedWillBeInstalled",
+    "params": {}
+  },
+  {
+    "code": "dependency.detail.requirementsUnreadable",
+    "params": {}
+  },
+  {
+    "code": "dependency.detail.pinnedNotPrepared",
+    "params": {
+      "file": "text"
+    }
+  },
+  {
+    "code": "dependency.item.mismatch",
+    "params": {
+      "installed": "text",
+      "name": "text",
+      "pinned": "text"
+    }
+  },
+  {
+    "code": "dependency.item.notComparable",
+    "params": {
+      "installed": "text",
+      "name": "text",
+      "pinned": "text"
+    }
+  },
+  {
+    "code": "dependency.item.unpinned",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "dependency.item.unpinnedPresent",
+    "params": {
+      "installed": "text",
+      "name": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.partPresentUnverified",
+    "params": {
+      "items": "uiText"
+    }
+  },
+  {
+    "code": "dependency.detail.partNotVerifiable",
+    "params": {
+      "items": "uiText"
+    }
+  },
+  {
+    "code": "dependency.detail.notVerifiable",
+    "params": {
+      "file": "text",
+      "parts": "uiTextList"
+    }
+  },
+  {
+    "code": "dependency.detail.noPackages",
+    "params": {
+      "file": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.pinnedPresent",
+    "params": {
+      "count": "int",
+      "file": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.osUnknown",
+    "params": {}
+  },
+  {
+    "code": "dependency.detail.otherOs",
+    "params": {
+      "machine": "text",
+      "os": "text"
+    }
+  },
+  {
+    "code": "dependency.item.library",
+    "params": {
+      "directory": "text",
+      "file": "text"
+    }
+  },
+  {
+    "code": "dependency.detail.librariesFound",
+    "params": {
+      "items": "uiTextList"
+    }
+  },
+  {
+    "code": "dependency.note.skipped",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "dependency.note.notChecked",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "dependency.note.notAFile",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "dependency.note.tooLarge",
+    "params": {
+      "limit": "int",
+      "path": "text"
+    }
+  },
+  {
+    "code": "dependency.note.notRead",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "dependency.note.directorySkipped",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "dependency.note.directoryMissing",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "dependency.note.directoryNotRead",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "dependency.note.directoryCapped",
+    "params": {
+      "limit": "int",
+      "path": "text"
+    }
+  },
+  {
+    "code": "dependency.note.reparsePoint",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "dependency.note.tooOld",
+    "params": {
+      "minimum": "text",
+      "path": "text",
+      "version": "text"
+    }
+  },
+  {
+    "code": "dependency.note.pyvenvNotRead",
+    "params": {
+      "venv": "text"
+    }
+  },
+  {
+    "code": "dependency.note.sitePackagesMissing",
+    "params": {
+      "venv": "text"
+    }
+  },
+  {
+    "code": "dependency.note.sitePackagesSkipped",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "dependency.note.sitePackagesNotRead",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "dependency.note.sitePackagesCapped",
+    "params": {
+      "limit": "int",
+      "path": "text"
+    }
+  },
+  {
+    "code": "dependency.error.tooMany",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "dependency.error.failed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "dependency.note.emptyPath",
+    "params": {}
+  },
+  {
+    "code": "dependency.note.outsideScope",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "dependency.note.unknownExecutable",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "dependency.note.noManifest",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "dependency.note.invalidManifest",
+    "params": {
+      "engine": "text",
+      "error": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.receiptInvalidEngine",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.receiptNotInstallable",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.installationOutsideScope",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "discovery.warning.profileOutsideScope",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "discovery.warning.profileNotAnEngine",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.folderOutsideScope",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "discovery.warning.directoryNotRead",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.executableLink",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.scanLimit",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.notSimpleFile",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.fileNotChecked",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.userFolderEmpty",
+    "params": {}
+  },
+  {
+    "code": "discovery.warning.userFolderRelative",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.userFolderNetwork",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "discovery.warning.userFolderCapped",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "discovery.warning.profilesUnavailable",
+    "params": {
+      "error": "uiText"
+    }
+  },
+  {
+    "code": "discovery.warning.pathCapped",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "discovery.error.failed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "download.error.unreachable",
+    "params": {}
+  },
+  {
+    "code": "download.error.timeout",
+    "params": {}
+  },
+  {
+    "code": "download.error.httpStatus",
+    "params": {
+      "code": "int"
+    }
+  },
+  {
+    "code": "download.error.rateLimited",
+    "params": {}
+  },
+  {
+    "code": "download.error.redirect",
+    "params": {}
+  },
+  {
+    "code": "download.error.redirectRejected",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "download.error.tooLarge",
+    "params": {}
+  },
+  {
+    "code": "download.error.cancelled",
+    "params": {}
+  },
+  {
+    "code": "download.error.sourceRejected",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "download.error.digestMismatch",
+    "params": {
+      "computed": "text",
+      "expected": "text"
+    }
+  },
+  {
+    "code": "download.error.io",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "download.error.other",
+    "params": {}
+  },
+  {
+    "code": "source.policy.tagSegment",
+    "params": {
+      "tag": "text"
+    }
+  },
+  {
+    "code": "source.policy.packageSegment",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "source.policy.urlNotParsable",
+    "params": {}
+  },
+  {
+    "code": "source.policy.notDownloadHost",
+    "params": {
+      "host": "text"
+    }
+  },
+  {
+    "code": "source.policy.notReleaseDownload",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "source.policy.invalidDestination",
+    "params": {
+      "location": "text"
+    }
+  },
+  {
+    "code": "source.policy.notCdn",
+    "params": {
+      "host": "text"
+    }
+  },
+  {
+    "code": "engine.error.invalidPort",
+    "params": {
+      "port": "text"
+    }
+  },
+  {
+    "code": "engine.error.unreachable",
+    "params": {}
+  },
+  {
+    "code": "engine.error.timeout",
+    "params": {}
+  },
+  {
+    "code": "engine.error.redirect",
+    "params": {}
+  },
+  {
+    "code": "engine.error.tooLarge",
+    "params": {}
+  },
+  {
+    "code": "engine.error.httpStatus",
+    "params": {
+      "code": "int"
+    }
+  },
+  {
+    "code": "engine.error.invalidJson",
+    "params": {}
+  },
+  {
+    "code": "engine.error.badStructure",
+    "params": {}
+  },
+  {
+    "code": "engine.error.other",
+    "params": {}
+  },
+  {
+    "code": "extract.error.unsafePath",
+    "params": {
+      "entry": "uiText"
+    }
+  },
+  {
+    "code": "extract.error.notRegular",
+    "params": {
+      "entry": "uiText"
+    }
+  },
+  {
+    "code": "extract.error.encrypted",
+    "params": {
+      "entry": "text"
+    }
+  },
+  {
+    "code": "extract.error.tooLarge",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "extract.error.cancelled",
+    "params": {}
+  },
+  {
+    "code": "extract.error.invalidArchive",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "extract.error.io",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "extract.reason.emptyComponent",
+    "params": {}
+  },
+  {
+    "code": "extract.reason.componentLength",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "extract.reason.reservedCharacters",
+    "params": {
+      "component": "text"
+    }
+  },
+  {
+    "code": "extract.reason.depth",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "extract.reason.noComponents",
+    "params": {}
+  },
+  {
+    "code": "extract.reason.repeated",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "extract.reason.missing",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "extract.reason.forbiddenComponent",
+    "params": {
+      "component": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "extract.reason.fileSize",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "extract.reason.totalSize",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "extract.reason.entryCount",
+    "params": {
+      "count": "int",
+      "limit": "int"
+    }
+  },
+  {
+    "code": "extract.reason.declaredSize",
+    "params": {
+      "declared": "int",
+      "entry": "text",
+      "limit": "int"
+    }
+  },
+  {
+    "code": "extract.reason.entryLimit",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "extract.kind.hardLink",
+    "params": {}
+  },
+  {
+    "code": "extract.kind.symlink",
+    "params": {}
+  },
+  {
+    "code": "extract.kind.charDevice",
+    "params": {}
+  },
+  {
+    "code": "extract.kind.blockDevice",
+    "params": {}
+  },
+  {
+    "code": "extract.kind.fifo",
+    "params": {}
+  },
+  {
+    "code": "extract.kind.continuous",
+    "params": {}
+  },
+  {
+    "code": "extract.kind.gnuSparse",
+    "params": {}
+  },
+  {
+    "code": "extract.kind.special",
+    "params": {}
+  },
+  {
+    "code": "extract.reason.specialEntry",
+    "params": {
+      "kind": "uiText",
+      "path": "text"
+    }
+  },
+  {
+    "code": "common.bytes.gib",
+    "params": {
+      "bytes": "int",
+      "gib": "number"
+    }
+  },
+  {
+    "code": "common.bytes.mib",
+    "params": {
+      "bytes": "int",
+      "mib": "number"
+    }
+  },
+  {
+    "code": "strata.feed.unexpected",
+    "params": {}
+  },
+  {
+    "code": "install.contents.empty",
+    "params": {}
+  },
+  {
+    "code": "install.item.name",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "install.contents.found",
+    "params": {
+      "hidden": "int",
+      "names": "uiTextList"
+    }
+  },
+  {
+    "code": "install.contents.extracted",
+    "params": {
+      "hidden": "int",
+      "names": "uiTextList"
+    }
+  },
+  {
+    "code": "install.blocker.list",
+    "params": {
+      "items": "uiTextList"
+    }
+  },
+  {
+    "code": "install.error.invalidVersion",
+    "params": {}
+  },
+  {
+    "code": "install.error.unknownEngine",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "install.error.releaseNotFound",
+    "params": {
+      "version": "text"
+    }
+  },
+  {
+    "code": "install.error.notCompatible",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "install.error.digestMissing",
+    "params": {}
+  },
+  {
+    "code": "install.error.digestInvalid",
+    "params": {
+      "digest": "text"
+    }
+  },
+  {
+    "code": "install.error.sizeMissing",
+    "params": {}
+  },
+  {
+    "code": "install.error.insufficientSpace",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "install.error.packageMismatch",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "install.error.sourceRejected",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "install.error.alreadyInstalled",
+    "params": {}
+  },
+  {
+    "code": "install.error.cardNotSeen",
+    "params": {}
+  },
+  {
+    "code": "install.error.inProgress",
+    "params": {
+      "occupant": "uiText"
+    }
+  },
+  {
+    "code": "install.error.cancelled",
+    "params": {}
+  },
+  {
+    "code": "install.error.entrypointMissing",
+    "params": {
+      "contents": "uiText",
+      "entrypoint": "text"
+    }
+  },
+  {
+    "code": "install.error.entrypointCheckFailed",
+    "params": {
+      "contents": "uiText",
+      "entrypoint": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "install.error.outsideScope",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "install.error.storage",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "install.error.notFound",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "install.error.inUse",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "install.error.internal",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "install.error.extractDiagnosed",
+    "params": {
+      "contents": "uiText",
+      "error": "uiText"
+    }
+  },
+  {
+    "code": "install.error.feedCheckFailed",
+    "params": {
+      "detail": "uiText",
+      "phrase": "uiText"
+    }
+  },
+  {
+    "code": "install.error.feedCheckIncomplete",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "operation.label.otherInstall",
+    "params": {}
+  },
+  {
+    "code": "install.reason.urlMismatch",
+    "params": {
+      "expected": "text",
+      "published": "text"
+    }
+  },
+  {
+    "code": "install.reason.taskFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "install.reason.noParent",
+    "params": {}
+  },
+  {
+    "code": "install.reason.feedUrl",
+    "params": {
+      "tag": "text"
+    }
+  },
+  {
+    "code": "install.reason.noBundledRuntime",
+    "params": {}
+  },
+  {
+    "code": "install.reason.feedNotRun",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "install.reason.feedTimeout",
+    "params": {}
+  },
+  {
+    "code": "install.reason.feedNoExitCode",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "install.reason.topLevelNotChecked",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "install.reason.wrapperNotChecked",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "install.reason.stagingFolder",
+    "params": {}
+  },
+  {
+    "code": "install.reason.receiptNotSerialized",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "install.reason.receiptTooLarge",
+    "params": {}
+  },
+  {
+    "code": "install.receipt.rootNotRead",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "install.receipt.engineLimit",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "install.receipt.engineNotRead",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "install.receipt.versionLimit",
+    "params": {
+      "limit": "int",
+      "path": "text"
+    }
+  },
+  {
+    "code": "install.receipt.receiptLimit",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "install.receipt.notQueried",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "install.receipt.tooLarge",
+    "params": {
+      "limit": "int",
+      "path": "text"
+    }
+  },
+  {
+    "code": "install.receipt.notRead",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "install.receipt.invalid",
+    "params": {
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "install.receipt.schemaMismatch",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "install.receipt.schemaVersion",
+    "params": {
+      "found": "int",
+      "supported": "int"
+    }
+  },
+  {
+    "code": "install.receipt.versionInvalid",
+    "params": {
+      "version": "text"
+    }
+  },
+  {
+    "code": "install.receipt.engineInvalid",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "install.receipt.idInvalid",
+    "params": {}
+  },
+  {
+    "code": "install.receipt.locationMismatch",
+    "params": {
+      "expected": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "install.receipt.entrypointInvalid",
+    "params": {}
+  },
+  {
+    "code": "install.blocker.supervisorExecutable",
+    "params": {}
+  },
+  {
+    "code": "install.blocker.profile",
+    "params": {
+      "id": "text",
+      "name": "text"
+    }
+  },
+  {
+    "code": "install.reason.receiptPathMismatch",
+    "params": {
+      "expected": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "install.reason.notMovedToTrash",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "install.reason.notDeletedFromTrash",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "install.reason.spaceEstimate",
+    "params": {
+      "factor": "int",
+      "free": "uiText",
+      "needed": "uiText",
+      "size": "uiText"
+    }
+  },
+  {
+    "code": "install.reason.noPackageForMachine",
+    "params": {}
+  },
+  {
+    "code": "install.reason.companionCollision",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "install.reason.assetGone",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "install.reason.packageNotDeclared",
+    "params": {
+      "index": "int"
+    }
+  },
+  {
+    "code": "install.reason.globMismatch",
+    "params": {
+      "name": "text",
+      "pattern": "text"
+    }
+  },
+  {
+    "code": "install.reason.dataFolder",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "install.reason.enginePlanned",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "install.reason.engineNoSource",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "install.reason.engineNoManifest",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "install.reason.engineInvalidManifest",
+    "params": {
+      "engine": "text",
+      "error": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.noExecutable",
+    "params": {}
+  },
+  {
+    "code": "prepare.reason.taskFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "prepare.error.taskFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "install.blocker.supervisorProfileGone",
+    "params": {}
+  },
+  {
+    "code": "install.blocker.supervisorUnattributed",
+    "params": {}
+  },
+  {
+    "code": "install.reason.usageNotChecked",
+    "params": {
+      "error": "uiText"
+    }
+  },
+  {
+    "code": "install.reason.uninstallFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "llamaProfile.error.wrongCard",
+    "params": {}
+  },
+  {
+    "code": "llamaProfile.field.exe",
+    "params": {}
+  },
+  {
+    "code": "llamaProfile.field.model",
+    "params": {}
+  },
+  {
+    "code": "llamaProfile.issue.notLlamaServer",
+    "params": {}
+  },
+  {
+    "code": "llamaProfile.issue.exeMissing",
+    "params": {}
+  },
+  {
+    "code": "llamaProfile.issue.modelUnreadable",
+    "params": {}
+  },
+  {
+    "code": "llamaProfile.issue.notGguf",
+    "params": {}
+  },
+  {
+    "code": "llamaProfile.issue.notAModel",
+    "params": {}
+  },
+  {
+    "code": "llamaProfile.issue.notFirstShard",
+    "params": {}
+  },
+  {
+    "code": "llamaProfile.issue.missingShard",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "llamaProfile.issue.port",
+    "params": {
+      "minimum": "int"
+    }
+  },
+  {
+    "code": "llamaProfile.notice.idleCard",
+    "params": {
+      "cardGb": "number",
+      "cardTotalGb": "number",
+      "ramGb": "number",
+      "ramTotalGb": "number"
+    }
+  },
+  {
+    "code": "manifest.basaltSource.cudaWindowsX64",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltSource.cudaLinuxX64",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltSource.cudaLinuxArm64",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltNote.windowsOs",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltSource.windowsOs",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltNote.linuxAvx2",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltSource.linuxAvx2",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltName.cudaLibrariesWindows",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltNote.cudaLibrariesWindows",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltSource.cudaLibrariesWindows",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltName.cudaLibrariesLinux",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltNote.cudaLibrariesLinux",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltSource.cudaLibrariesLinux",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltName.pythonBase",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltNote.pythonBase",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltSource.pythonBase",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltName.pythonVenv",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltNote.pythonVenv",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltSource.pythonVenv",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltName.pythonRequirements",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltNote.pythonRequirements",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltSource.pythonRequirements",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltName.glibc",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltNote.glibc",
+    "params": {}
+  },
+  {
+    "code": "manifest.basaltSource.glibc",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataNote.windowsOs",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataSource.cudaWindowsX64",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataSource.hipWindowsX64",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataSource.cudaLinuxX64",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataSource.macOsArm64",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataSource.windowsOs",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataNote.macOs",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataSource.macOs",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataNote.cpuAvx2",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataSource.cpuAvx2",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataNote.diskWindows",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataSource.diskWindows",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataNote.diskLinux",
+    "params": {}
+  },
+  {
+    "code": "manifest.strataSource.diskLinux",
+    "params": {}
+  },
+  {
+    "code": "manifest.llamaSource.cuda13",
+    "params": {}
+  },
+  {
+    "code": "manifest.llamaSource.cuda12",
+    "params": {}
+  },
+  {
+    "code": "manifest.llamaSource.rocm",
+    "params": {}
+  },
+  {
+    "code": "manifest.llamaNote.windowsOs",
+    "params": {}
+  },
+  {
+    "code": "manifest.llamaSource.windowsOs",
+    "params": {}
+  },
+  {
+    "code": "manifest.llamaName.visualCpp",
+    "params": {}
+  },
+  {
+    "code": "manifest.llamaNote.visualCpp",
+    "params": {}
+  },
+  {
+    "code": "manifest.llamaSource.visualCpp",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.contextNoMaximum",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.diskQwen38",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.diskDeepseek",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.diskQwen4",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.diskHy4",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.at",
+    "params": {
+      "ref": "text"
+    }
+  },
+  {
+    "code": "cite.strata.at",
+    "params": {
+      "ref": "text"
+    }
+  },
+  {
+    "code": "cite.setup.at",
+    "params": {
+      "ref": "text"
+    }
+  },
+  {
+    "code": "cite.hf.api",
+    "params": {
+      "repo": "text"
+    }
+  },
+  {
+    "code": "cite.hf.apiOn",
+    "params": {
+      "date": "text",
+      "repo": "text"
+    }
+  },
+  {
+    "code": "cite.card.line",
+    "params": {
+      "commit": "text",
+      "line": "text",
+      "quote": "text",
+      "repo": "text"
+    }
+  },
+  {
+    "code": "cite.card.onlyTestRows",
+    "params": {
+      "commit": "text",
+      "lines": "text",
+      "repo": "text",
+      "rows": "text"
+    }
+  },
+  {
+    "code": "cite.card.onlyTestRow",
+    "params": {
+      "commit": "text",
+      "lines": "text",
+      "repo": "text",
+      "rows": "text"
+    }
+  },
+  {
+    "code": "cite.card.toolsOnlyInTests",
+    "params": {
+      "commit": "text",
+      "repo": "text"
+    }
+  },
+  {
+    "code": "cite.card.thinkingMode",
+    "params": {
+      "commit": "text",
+      "repo": "text"
+    }
+  },
+  {
+    "code": "cite.size.officialName",
+    "params": {
+      "model": "text",
+      "size": "text"
+    }
+  },
+  {
+    "code": "cite.basalt.toolsRow",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.reasoningRow",
+    "params": {}
+  },
+  {
+    "code": "cite.noData.noSpecialist",
+    "params": {}
+  },
+  {
+    "code": "cite.app.noImagesBasalt",
+    "params": {}
+  },
+  {
+    "code": "cite.app.noImagesStrata",
+    "params": {}
+  },
+  {
+    "code": "cite.app.noImagesLlama",
+    "params": {}
+  },
+  {
+    "code": "cite.app.imagesLlama",
+    "params": {}
+  },
+  {
+    "code": "cite.noData.llamaImages",
+    "params": {}
+  },
+  {
+    "code": "cite.noData.codingNotStated",
+    "params": {}
+  },
+  {
+    "code": "cite.gguf.contextLength",
+    "params": {
+      "file": "text"
+    }
+  },
+  {
+    "code": "cite.strata.images",
+    "params": {}
+  },
+  {
+    "code": "cite.noData.contextOnlyInTests",
+    "params": {}
+  },
+  {
+    "code": "cite.setup.licenceOrnith",
+    "params": {}
+  },
+  {
+    "code": "cite.noData.coder",
+    "params": {}
+  },
+  {
+    "code": "cite.noData.coderOwn",
+    "params": {}
+  },
+  {
+    "code": "cite.noData.swiftTools",
+    "params": {}
+  },
+  {
+    "code": "cite.noData.swiftOwn",
+    "params": {}
+  },
+  {
+    "code": "cite.setup.licenceSwift",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.images",
+    "params": {}
+  },
+  {
+    "code": "cite.hf.earlierPacks",
+    "params": {}
+  },
+  {
+    "code": "cite.hf.packLicence",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.defaultPack",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.defaultPackDeepseek",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.packInkling",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.imagesErnie",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.packErnie",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.imagesGemma12",
+    "params": {}
+  },
+  {
+    "code": "cite.setup.licenceHy4",
+    "params": {}
+  },
+  {
+    "code": "cite.setup.licenceInkling",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.speedQwen4",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.speedGemma26",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.speedGemma12",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.speedGemma31",
+    "params": {}
+  },
+  {
+    "code": "cite.size.qwen36",
+    "params": {}
+  },
+  {
+    "code": "cite.size.ornith",
+    "params": {}
+  },
+  {
+    "code": "cite.basalt.packsQwen38",
+    "params": {}
+  },
+  {
+    "code": "cite.strata.orcaRouter",
+    "params": {}
+  },
+  {
+    "code": "operation.label.install",
+    "params": {}
+  },
+  {
+    "code": "operation.label.prepare",
+    "params": {}
+  },
+  {
+    "code": "operation.label.strataModel",
+    "params": {}
+  },
+  {
+    "code": "operation.label.basaltModel",
+    "params": {}
+  },
+  {
+    "code": "operation.label.appUpdate",
+    "params": {}
+  },
+  {
+    "code": "profile.path.missing",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "profile.path.notFile",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "profile.path.modelExtension",
+    "params": {
+      "extension": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "profile.path.pythonExtension",
+    "params": {
+      "extension": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "profile.path.engineExtension",
+    "params": {
+      "extension": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "task.output.detail",
+    "params": {
+      "parts": "uiTextList"
+    }
+  },
+  {
+    "code": "task.output.exitCode",
+    "params": {
+      "code": "int"
+    }
+  },
+  {
+    "code": "task.output.noExitCode",
+    "params": {}
+  },
+  {
+    "code": "task.output.stream",
+    "params": {
+      "label": "text",
+      "text": "text"
+    }
+  },
+  {
+    "code": "task.output.streamTruncated",
+    "params": {
+      "label": "text",
+      "text": "text"
+    }
+  },
+  {
+    "code": "task.output.streamCut",
+    "params": {
+      "label": "text",
+      "text": "text"
+    }
+  },
+  {
+    "code": "task.output.streamCutTruncated",
+    "params": {
+      "label": "text",
+      "text": "text"
+    }
+  },
+  {
+    "code": "strata.update.unexpected",
+    "params": {}
+  },
+  {
+    "code": "prepare.venv.incomplete",
+    "params": {}
+  },
+  {
+    "code": "prepare.venv.invalid",
+    "params": {}
+  },
+  {
+    "code": "prepare.error.notAppManaged",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "prepare.error.inUse",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.outsideScope",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.cancelled",
+    "params": {}
+  },
+  {
+    "code": "prepare.error.inProgress",
+    "params": {
+      "occupant": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.venvCreation",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.packageInstall",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.noBinaryWheel",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.network",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.inactivity",
+    "params": {
+      "phase": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.timeout",
+    "params": {
+      "phase": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.insufficientSpace",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.unsupportedPlatform",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.pipCheck",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.spawn",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.storage",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.manifestIncomplete",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.strataUpdate",
+    "params": {
+      "detail": "uiText",
+      "phrase": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.internal",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "prepare.phase.creatingEnvironment",
+    "params": {}
+  },
+  {
+    "code": "prepare.phase.installingPackages",
+    "params": {}
+  },
+  {
+    "code": "prepare.phase.verifyingEnvironment",
+    "params": {}
+  },
+  {
+    "code": "prepare.phase.updatingEngine",
+    "params": {}
+  },
+  {
+    "code": "prepare.reason.checkMissing",
+    "params": {}
+  },
+  {
+    "code": "prepare.reason.markerNotSerialized",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.markerNotWritten",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.hashNotRead",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.windowsOnly",
+    "params": {}
+  },
+  {
+    "code": "prepare.reason.cleanupFailed",
+    "params": {
+      "cleanup": "uiText",
+      "error": "uiText"
+    }
+  },
+  {
+    "code": "prepare.error.noBundledRuntime",
+    "params": {}
+  },
+  {
+    "code": "prepare.reason.updateNoExitCode",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "prepare.reason.noDependencyReport",
+    "params": {}
+  },
+  {
+    "code": "prepare.reason.incompleteVenvNotRemoved",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.spaceEstimate",
+    "params": {
+      "free": "uiText",
+      "needed": "uiText"
+    }
+  },
+  {
+    "code": "prepare.space.checked",
+    "params": {
+      "free": "uiText",
+      "needed": "uiText"
+    }
+  },
+  {
+    "code": "prepare.reason.venvNotChecked",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.venvNotDirectory",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.pythonNotFile",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.pythonNotFound",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.pythonNotChecked",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.previousVenvNotRemoved",
+    "params": {
+      "error": "text",
+      "path": "text",
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "prepare.reason.requirementsNotRead",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.requirementsNotFile",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.requirementsNotFound",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.requirementsNotChecked",
+    "params": {
+      "error": "text",
+      "path": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.pipTooOld",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "prepare.reason.phaseEnded",
+    "params": {
+      "detail": "uiText",
+      "phase": "uiText"
+    }
+  },
+  {
+    "code": "operation.label.otherPrepare",
+    "params": {}
+  },
+  {
+    "code": "prepare.reason.engineNoManifest",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "prepare.reason.receiptEntrypoint",
+    "params": {}
+  },
+  {
+    "code": "prepare.reason.nothingToPrepare",
+    "params": {}
+  },
+  {
+    "code": "registry.error.invalidId",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "registry.error.duplicateId",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "registry.error.unknownEngine",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "registry.error.notImplemented",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "registry.error.missingAdapter",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "registry.error.unexpectedAdapter",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "registry.error.adapterMismatch",
+    "params": {
+      "adapter": "text",
+      "engine": "text"
+    }
+  },
+  {
+    "code": "registry.verified.startupFlags",
+    "params": {}
+  },
+  {
+    "code": "registry.verified.realInference",
+    "params": {}
+  },
+  {
+    "code": "registry.verified.strataRelease",
+    "params": {}
+  },
+  {
+    "code": "compat.scope.all",
+    "params": {}
+  },
+  {
+    "code": "compat.scope.platform",
+    "params": {
+      "platform": "text"
+    }
+  },
+  {
+    "code": "compat.resource.totalRam",
+    "params": {}
+  },
+  {
+    "code": "compat.resource.freeDisk",
+    "params": {}
+  },
+  {
+    "code": "compat.machine.known",
+    "params": {
+      "arch": "text",
+      "os": "text"
+    }
+  },
+  {
+    "code": "compat.machine.unknownArch",
+    "params": {
+      "os": "text"
+    }
+  },
+  {
+    "code": "compat.machine.unknownOs",
+    "params": {
+      "arch": "text"
+    }
+  },
+  {
+    "code": "compat.machine.unknown",
+    "params": {}
+  },
+  {
+    "code": "compat.gpu.named",
+    "params": {
+      "clauses": "uiTextList",
+      "name": "text"
+    }
+  },
+  {
+    "code": "compat.gpu.unnamed",
+    "params": {
+      "clauses": "uiTextList"
+    }
+  },
+  {
+    "code": "compat.axis.requirement",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "compat.axis.accelerator",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "compat.requirement.notApplicable",
+    "params": {
+      "machine": "uiText",
+      "scope": "uiText"
+    }
+  },
+  {
+    "code": "compat.requirement.scopeUnknown",
+    "params": {
+      "scope": "uiText"
+    }
+  },
+  {
+    "code": "compat.requirement.osMet",
+    "params": {
+      "minimum": "text",
+      "version": "text"
+    }
+  },
+  {
+    "code": "compat.requirement.osNotMet",
+    "params": {
+      "minimum": "text",
+      "version": "text"
+    }
+  },
+  {
+    "code": "compat.requirement.osNotComparable",
+    "params": {
+      "minimum": "text",
+      "version": "text"
+    }
+  },
+  {
+    "code": "compat.requirement.osUnknown",
+    "params": {}
+  },
+  {
+    "code": "compat.requirement.cpuMet",
+    "params": {
+      "extension": "text"
+    }
+  },
+  {
+    "code": "compat.requirement.cpuNotMet",
+    "params": {
+      "extension": "text"
+    }
+  },
+  {
+    "code": "compat.requirement.cpuUndeclared",
+    "params": {}
+  },
+  {
+    "code": "compat.requirement.resourceMet",
+    "params": {
+      "actual": "int",
+      "required": "int",
+      "resource": "uiText"
+    }
+  },
+  {
+    "code": "compat.requirement.resourceNotMet",
+    "params": {
+      "actual": "int",
+      "required": "int",
+      "resource": "uiText"
+    }
+  },
+  {
+    "code": "compat.requirement.resourceUnknown",
+    "params": {
+      "required": "int",
+      "resource": "uiText"
+    }
+  },
+  {
+    "code": "compat.requirement.resourceUndeclared",
+    "params": {
+      "resource": "uiText"
+    }
+  },
+  {
+    "code": "compat.requirement.dependencyUnchecked",
+    "params": {}
+  },
+  {
+    "code": "compat.accelerator.notNvidia",
+    "params": {}
+  },
+  {
+    "code": "compat.accelerator.noNvidiaGpu",
+    "params": {}
+  },
+  {
+    "code": "compat.accelerator.noRadeon",
+    "params": {}
+  },
+  {
+    "code": "compat.gpu.architectureNotCovered",
+    "params": {
+      "architecture": "text"
+    }
+  },
+  {
+    "code": "compat.gpu.architectureUnknown",
+    "params": {}
+  },
+  {
+    "code": "compat.accelerator.gpusNotProbed",
+    "params": {}
+  },
+  {
+    "code": "compat.accelerator.someMeet",
+    "params": {
+      "clauses": "uiTextList"
+    }
+  },
+  {
+    "code": "compat.accelerator.noneConfirmed",
+    "params": {
+      "clauses": "uiTextList"
+    }
+  },
+  {
+    "code": "compat.accelerator.noneMeet",
+    "params": {
+      "clauses": "uiTextList"
+    }
+  },
+  {
+    "code": "compat.gpu.capabilityBelow",
+    "params": {
+      "capability": "text",
+      "minimum": "text"
+    }
+  },
+  {
+    "code": "compat.gpu.capabilityNewer",
+    "params": {
+      "capability": "text",
+      "maximum": "text"
+    }
+  },
+  {
+    "code": "compat.gpu.capabilityNotComparable",
+    "params": {
+      "capability": "text",
+      "minimum": "text"
+    }
+  },
+  {
+    "code": "compat.gpu.capabilityUnreported",
+    "params": {}
+  },
+  {
+    "code": "compat.gpu.driverBelow",
+    "params": {
+      "api": "int",
+      "minimum": "int"
+    }
+  },
+  {
+    "code": "compat.gpu.driverUnreported",
+    "params": {}
+  },
+  {
+    "code": "compat.gpu.meets",
+    "params": {}
+  },
+  {
+    "code": "compat.asset.outOfRange",
+    "params": {}
+  },
+  {
+    "code": "compat.asset.noPackage",
+    "params": {}
+  },
+  {
+    "code": "compat.asset.companion",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "compat.asset.companionMissing",
+    "params": {
+      "pattern": "text"
+    }
+  },
+  {
+    "code": "compat.asset.machineUnknown",
+    "params": {
+      "arch": "text",
+      "os": "text"
+    }
+  },
+  {
+    "code": "compat.asset.otherPlatform",
+    "params": {
+      "arch": "text",
+      "machine": "uiText",
+      "os": "text"
+    }
+  },
+  {
+    "code": "compat.asset.matches",
+    "params": {
+      "arch": "text",
+      "dependencies": "uiText",
+      "hardware": "uiText",
+      "os": "text"
+    }
+  },
+  {
+    "code": "compat.hardware.incompatible",
+    "params": {
+      "items": "uiTextList"
+    }
+  },
+  {
+    "code": "compat.hardware.unverified",
+    "params": {
+      "items": "uiTextList"
+    }
+  },
+  {
+    "code": "compat.hardware.compatible",
+    "params": {}
+  },
+  {
+    "code": "compat.dependencies.missing",
+    "params": {
+      "items": "uiTextList"
+    }
+  },
+  {
+    "code": "compat.dependencies.unverified",
+    "params": {
+      "items": "uiTextList"
+    }
+  },
+  {
+    "code": "compat.dependencies.compatible",
+    "params": {}
+  },
+  {
+    "code": "compat.error.invalidEngineId",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "compat.error.unknownEngine",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "compat.error.noManifest",
+    "params": {
+      "engine": "text"
+    }
+  },
+  {
+    "code": "compat.error.invalidManifest",
+    "params": {
+      "engine": "text",
+      "error": "text"
+    }
+  },
+  {
+    "code": "compat.error.librarySearchFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "speedTest.error.internal",
+    "params": {}
+  },
+  {
+    "code": "speedTest.error.engineFailed",
+    "params": {}
+  },
+  {
+    "code": "speedTest.error.engineFailedBecause",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "speedTest.error.engineStopped",
+    "params": {}
+  },
+  {
+    "code": "speedTest.error.contextSmall",
+    "params": {
+      "limit": "int",
+      "tokens": "int"
+    }
+  },
+  {
+    "code": "speedTest.error.request",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "speedTest.error.noTimings",
+    "params": {}
+  },
+  {
+    "code": "speedTest.error.shortAnswer",
+    "params": {
+      "minimum": "int",
+      "tokens": "int"
+    }
+  },
+  {
+    "code": "speedTest.error.alreadyRunning",
+    "params": {}
+  },
+  {
+    "code": "speedTest.error.busy",
+    "params": {
+      "operation": "uiText"
+    }
+  },
+  {
+    "code": "speedTest.error.engineRunning",
+    "params": {}
+  },
+  {
+    "code": "speedTest.error.sameSettings",
+    "params": {}
+  },
+  {
+    "code": "tuneUp.error.gone",
+    "params": {}
+  },
+  {
+    "code": "tuneUp.error.tooSlow",
+    "params": {
+      "minutes": "int"
+    }
+  },
+  {
+    "code": "tuneUp.error.profileChanged",
+    "params": {
+      "profile": "text"
+    }
+  },
+  {
+    "code": "speedTest.error.storeUnusable",
+    "params": {}
+  },
+  {
+    "code": "speedTest.error.storeUnavailable",
+    "params": {}
+  },
+  {
+    "code": "splitProposal.error.engineRunning",
+    "params": {}
+  },
+  {
+    "code": "splitProposal.error.invalid",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "splitProposal.error.toolMissing",
+    "params": {}
+  },
+  {
+    "code": "splitProposal.error.toolTimeout",
+    "params": {}
+  },
+  {
+    "code": "splitProposal.error.toolUnreadable",
+    "params": {}
+  },
+  {
+    "code": "splitProposal.error.toolFailed",
+    "params": {
+      "detail": "text"
+    }
+  },
+  {
+    "code": "splitProposal.error.noCard",
+    "params": {}
+  },
+  {
+    "code": "splitProposal.error.cardNotResponding",
+    "params": {}
+  },
+  {
+    "code": "splitProposal.error.memoryUnknown",
+    "params": {}
+  },
+  {
+    "code": "profile.error.invalid",
+    "params": {}
+  },
+  {
+    "code": "profile.error.invalidId",
+    "params": {
+      "id": "text",
+      "limit": "int"
+    }
+  },
+  {
+    "code": "profile.error.notFound",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "profile.error.idExists",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "profile.error.cannotSave",
+    "params": {
+      "first": "uiText"
+    }
+  },
+  {
+    "code": "profile.error.corrupted",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "profile.error.schemaVersion",
+    "params": {
+      "found": "int"
+    }
+  },
+  {
+    "code": "profile.error.tooLarge",
+    "params": {}
+  },
+  {
+    "code": "profile.error.storageUnavailable",
+    "params": {}
+  },
+  {
+    "code": "strata.update.rejected",
+    "params": {}
+  },
+  {
+    "code": "strata.update.failed",
+    "params": {}
+  },
+  {
+    "code": "strata.update.modelRunning",
+    "params": {}
+  },
+  {
+    "code": "strata.update.interrupted",
+    "params": {}
+  },
+  {
+    "code": "strata.feed.rejected",
+    "params": {}
+  },
+  {
+    "code": "strata.feed.unavailable",
+    "params": {}
+  },
+  {
+    "code": "strata.feed.modelRunning",
+    "params": {}
+  },
+  {
+    "code": "strata.feed.interrupted",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.setup.noSpace",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.setup.noSpaceMessage",
+    "params": {
+      "message": "text"
+    }
+  },
+  {
+    "code": "strataDownload.setup.noSpaceFigures",
+    "params": {
+      "free": "number",
+      "needed": "number",
+      "path": "text"
+    }
+  },
+  {
+    "code": "strataDownload.setup.interrupted",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.setup.failed",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.setup.failedMessage",
+    "params": {
+      "message": "text"
+    }
+  },
+  {
+    "code": "strataDownload.setup.badArguments",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.setup.refusedMessage",
+    "params": {
+      "message": "text"
+    }
+  },
+  {
+    "code": "strataDownload.setup.refused",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.error.inProgress",
+    "params": {
+      "occupant": "uiText"
+    }
+  },
+  {
+    "code": "strataDownload.error.notAppManaged",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "strataDownload.error.notStrata",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "strataDownload.error.spawn",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "strataDownload.error.internal",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "strataDownload.error.windowsOnly",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.error.noBundledRuntime",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.reason.unexpectedTimeout",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.error.inactivity",
+    "params": {
+      "seconds": "int"
+    }
+  },
+  {
+    "code": "strataDownload.error.cancelled",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.reason.noExitCode",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "strataDownload.reason.doneMismatch",
+    "params": {
+      "declared": "int",
+      "exitCode": "int"
+    }
+  },
+  {
+    "code": "strataDownload.setup.unknownExitCode",
+    "params": {
+      "code": "int"
+    }
+  },
+  {
+    "code": "task.output.jsonlTruncated",
+    "params": {}
+  },
+  {
+    "code": "task.output.humanLines",
+    "params": {
+      "lines": "int"
+    }
+  },
+  {
+    "code": "strataDownload.error.cancelledBeforeLaunch",
+    "params": {}
+  },
+  {
+    "code": "operation.label.otherStrataModel",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.error.unconfirmed",
+    "params": {}
+  },
+  {
+    "code": "strataDownload.error.unknownModel",
+    "params": {
+      "family": "text",
+      "model": "text"
+    }
+  },
+  {
+    "code": "strataDownload.error.invalidContext",
+    "params": {
+      "maximum": "int",
+      "minimum": "int",
+      "tokens": "int"
+    }
+  },
+  {
+    "code": "strataDownload.error.insufficientSpace",
+    "params": {
+      "free": "number",
+      "needed": "number"
+    }
+  },
+  {
+    "code": "strataDownload.error.invalidGpu",
+    "params": {
+      "index": "int"
+    }
+  },
+  {
+    "code": "strataDownload.reason.taskFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "strataDownload.reason.otherEngine",
+    "params": {
+      "engine": "text",
+      "installation": "text"
+    }
+  },
+  {
+    "code": "strataDownload.reason.rewriteFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "strataDownload.error.modelNotPresent",
+    "params": {
+      "family": "text",
+      "model": "text"
+    }
+  },
+  {
+    "code": "strataDownload.error.rewriteInactivity",
+    "params": {
+      "seconds": "int"
+    }
+  },
+  {
+    "code": "strataServe.reason.noRuntime",
+    "params": {}
+  },
+  {
+    "code": "strataServe.reason.noRunConfig",
+    "params": {}
+  },
+  {
+    "code": "strataServe.error.cannotStart",
+    "params": {
+      "id": "text",
+      "reasons": "uiTextList"
+    }
+  },
+  {
+    "code": "strataServe.error.insufficientMemory",
+    "params": {
+      "freeGb": "number",
+      "neededGb": "number"
+    }
+  },
+  {
+    "code": "strataServe.slow.tightRam",
+    "params": {
+      "freeGb": "number",
+      "neededGb": "number"
+    }
+  },
+  {
+    "code": "strataServe.error.ramShort",
+    "params": {
+      "freeGb": "number",
+      "neededGb": "number"
+    }
+  },
+  {
+    "code": "strataServe.error.expertRam",
+    "params": {
+      "freeGb": "number",
+      "wantedGb": "number"
+    }
+  },
+  {
+    "code": "strataServe.error.tunedConfig",
+    "params": {}
+  },
+  {
+    "code": "strataServe.error.wrongCard",
+    "params": {}
+  },
+  {
+    "code": "strataServe.issue.runtimeMissing",
+    "params": {}
+  },
+  {
+    "code": "strataServe.issue.runConfigMissing",
+    "params": {}
+  },
+  {
+    "code": "strataServe.exit.declared",
+    "params": {
+      "message": "text",
+      "phrase": "uiText"
+    }
+  },
+  {
+    "code": "strataServe.exit.refused",
+    "params": {}
+  },
+  {
+    "code": "strataServe.exit.startFailed",
+    "params": {}
+  },
+  {
+    "code": "strataServe.exit.drainTimeout",
+    "params": {}
+  },
+  {
+    "code": "strataServe.exit.interrupted",
+    "params": {}
+  },
+  {
+    "code": "strataServe.exit.endedAlone",
+    "params": {}
+  },
+  {
+    "code": "strataServe.failure.finding",
+    "params": {
+      "observation": "uiText",
+      "title": "uiText"
+    }
+  },
+  {
+    "code": "strataServe.failure.exitCode",
+    "params": {
+      "code": "int"
+    }
+  },
+  {
+    "code": "strataServe.failure.noExitCode",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.error.invalidId",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "strataProfile.error.notFound",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "strataProfile.error.idExists",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "strataProfile.issue.notValid",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.error.cannotSave",
+    "params": {
+      "first": "uiText"
+    }
+  },
+  {
+    "code": "strataProfile.error.corrupted",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "strataProfile.error.schemaVersion",
+    "params": {
+      "found": "int"
+    }
+  },
+  {
+    "code": "strataProfile.error.tooLarge",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.error.storage",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.issue.invalidId",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "strataProfile.issue.nameEmpty",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.issue.nameTooLong",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "strataProfile.field.installRoot",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.field.runConfig",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.field.family",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.field.model",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.issue.notAbsolute",
+    "params": {
+      "field": "uiText"
+    }
+  },
+  {
+    "code": "strataProfile.issue.traversal",
+    "params": {
+      "field": "uiText"
+    }
+  },
+  {
+    "code": "strataProfile.issue.selectorEmpty",
+    "params": {
+      "field": "uiText"
+    }
+  },
+  {
+    "code": "strataProfile.issue.selectorTooLong",
+    "params": {
+      "field": "uiText",
+      "limit": "int"
+    }
+  },
+  {
+    "code": "strataProfile.issue.selectorCharacters",
+    "params": {
+      "field": "uiText",
+      "selector": "text"
+    }
+  },
+  {
+    "code": "strataProfile.issue.contextOutOfRange",
+    "params": {
+      "maximum": "int",
+      "minimum": "int",
+      "tokens": "int"
+    }
+  },
+  {
+    "code": "strataProfile.issue.port",
+    "params": {
+      "minimum": "int"
+    }
+  },
+  {
+    "code": "strataProfile.issue.unknownTuning",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.issue.notAnInstallation",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.issue.configUnreadable",
+    "params": {}
+  },
+  {
+    "code": "strataProfile.issue.configNoContext",
+    "params": {}
+  },
+  {
+    "code": "tuning.issue.notOffered",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "tuning.issue.wrongValue",
+    "params": {}
+  },
+  {
+    "code": "tuning.issue.outOfRange",
+    "params": {
+      "maximum": "number",
+      "minimum": "number"
+    }
+  },
+  {
+    "code": "tuning.issue.tooManyCards",
+    "params": {
+      "maximum": "int"
+    }
+  },
+  {
+    "code": "tuning.issue.required",
+    "params": {}
+  },
+  {
+    "code": "strataServe.slow.someOnDisk",
+    "params": {}
+  },
+  {
+    "code": "strataServe.slow.allOnDisk",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.title.portInUse",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.portInUse",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.possibleCause.portInUse",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.recommendation.portInUse",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.title.outOfMemory",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.outOfMemory",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.possibleCause.outOfMemory",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.recommendation.outOfMemory",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.title.cudaInitFailed",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.cudaInitFailed",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.possibleCause.cudaInitFailed",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.recommendation.cudaInitFailed",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.title.noCudaDevice",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.noCudaDevice",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.possibleCause.noCudaDevice",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.recommendation.noCudaDevice",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.title.cardNotResponding",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.cardNotResponding",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.possibleCause.cardNotResponding",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.recommendation.cardNotResponding",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.title.modelNotFound",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.modelNotFound",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.possibleCause.modelNotFound",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.recommendation.modelNotFound",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.title.permissionDenied",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.permissionDenied",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.possibleCause.permissionDenied",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.recommendation.permissionDenied",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.title.modelFormatIncompatible",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.modelFormatIncompatible",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.possibleCause.modelFormatIncompatible",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.recommendation.modelFormatIncompatible",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.title.unrecognizedArgument",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.unrecognizedArgument",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.possibleCause.unrecognizedArgument",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.recommendation.unrecognizedArgument",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.title.modelLoadFailed",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.modelLoadFailed",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.possibleCause.modelLoadFailed",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.recommendation.modelLoadFailed",
+    "params": {}
+  },
+  {
+    "code": "diagnosis.observation.records",
+    "params": {
+      "fact": "uiText",
+      "matches": "int",
+      "notes": "uiTextList",
+      "sequences": "text"
+    }
+  },
+  {
+    "code": "diagnosis.note.capped",
+    "params": {
+      "cited": "int",
+      "matches": "int"
+    }
+  },
+  {
+    "code": "diagnosis.note.truncated",
+    "params": {}
+  },
+  {
+    "code": "process.error.invalidExePath",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "process.error.invalidWorkingDir",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "process.error.invalidUnicode",
+    "params": {}
+  },
+  {
+    "code": "process.error.invalidEnvironment",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "process.error.executableNotFound",
+    "params": {}
+  },
+  {
+    "code": "process.error.pipeSetup",
+    "params": {}
+  },
+  {
+    "code": "process.error.processGone",
+    "params": {}
+  },
+  {
+    "code": "process.error.native",
+    "params": {
+      "api": "text",
+      "code": "text"
+    }
+  },
+  {
+    "code": "process.error.injected",
+    "params": {
+      "api": "text"
+    }
+  },
+  {
+    "code": "supervisor.work.start",
+    "params": {}
+  },
+  {
+    "code": "supervisor.work.stop",
+    "params": {}
+  },
+  {
+    "code": "supervisor.work.restart",
+    "params": {}
+  },
+  {
+    "code": "supervisor.work.startStrata",
+    "params": {}
+  },
+  {
+    "code": "supervisor.work.startLlama",
+    "params": {}
+  },
+  {
+    "code": "supervisor.work.checkLlama",
+    "params": {}
+  },
+  {
+    "code": "supervisor.error.invalidProfile",
+    "params": {}
+  },
+  {
+    "code": "supervisor.error.invalidProfileBecause",
+    "params": {
+      "id": "text",
+      "message": "uiText"
+    }
+  },
+  {
+    "code": "supervisor.error.pathsGone",
+    "params": {
+      "id": "text"
+    }
+  },
+  {
+    "code": "supervisor.error.portInUse",
+    "params": {
+      "port": "int"
+    }
+  },
+  {
+    "code": "supervisor.error.portNotChecked",
+    "params": {
+      "port": "int"
+    }
+  },
+  {
+    "code": "supervisor.error.workInterrupted",
+    "params": {
+      "what": "uiText"
+    }
+  },
+  {
+    "code": "supervisor.error.portTakenOnRestart",
+    "params": {
+      "port": "int"
+    }
+  },
+  {
+    "code": "supervisor.error.portNotCheckedOnRestart",
+    "params": {
+      "port": "int"
+    }
+  },
+  {
+    "code": "supervisor.service.portNotOwnedYet",
+    "params": {
+      "port": "int"
+    }
+  },
+  {
+    "code": "supervisor.service.portLost",
+    "params": {
+      "port": "int"
+    }
+  },
+  {
+    "code": "supervisor.service.generationChanged",
+    "params": {}
+  },
+  {
+    "code": "supervisor.service.runStopped",
+    "params": {}
+  },
+  {
+    "code": "supervisor.service.notStrata",
+    "params": {}
+  },
+  {
+    "code": "supervisor.service.notLlama",
+    "params": {}
+  },
+  {
+    "code": "supervisor.service.notBasalt",
+    "params": {}
+  },
+  {
+    "code": "supervisor.error.alreadyActive",
+    "params": {}
+  },
+  {
+    "code": "supervisor.error.spawnFailed",
+    "params": {
+      "detail": "uiText"
+    }
+  },
+  {
+    "code": "supervisor.error.stoppedDuringStart",
+    "params": {}
+  },
+  {
+    "code": "supervisor.last.logReaders",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "supervisor.last.watcher",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "supervisor.last.endedStarting",
+    "params": {
+      "code": "int",
+      "pid": "int"
+    }
+  },
+  {
+    "code": "supervisor.last.jobNotQueried",
+    "params": {
+      "error": "text",
+      "pid": "int"
+    }
+  },
+  {
+    "code": "supervisor.last.notOwned",
+    "params": {
+      "pid": "int"
+    }
+  },
+  {
+    "code": "supervisor.last.notReady",
+    "params": {
+      "timeout": "text"
+    }
+  },
+  {
+    "code": "supervisor.last.endedReady",
+    "params": {
+      "code": "int",
+      "pid": "int"
+    }
+  },
+  {
+    "code": "probe.python.unixName",
+    "params": {
+      "minor": "int"
+    }
+  },
+  {
+    "code": "probe.python.dll",
+    "params": {
+      "minor": "int"
+    }
+  },
+  {
+    "code": "probe.python.storeAlias",
+    "params": {}
+  },
+  {
+    "code": "probe.python.stateUnknown",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "probe.python.reparsePoint",
+    "params": {}
+  },
+  {
+    "code": "probe.python.emptyFile",
+    "params": {}
+  },
+  {
+    "code": "probe.python.notAFile",
+    "params": {}
+  },
+  {
+    "code": "probe.error.failed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "live.error.failed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "live.reason.firstReading",
+    "params": {}
+  },
+  {
+    "code": "live.reason.memoryUnknown",
+    "params": {}
+  },
+  {
+    "code": "live.reason.processGone",
+    "params": {}
+  },
+  {
+    "code": "live.reason.engineNotListed",
+    "params": {}
+  },
+  {
+    "code": "live.reason.notReported",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "live.reason.notSupported",
+    "params": {}
+  },
+  {
+    "code": "live.reason.notMounted",
+    "params": {}
+  },
+  {
+    "code": "live.reason.diskNotListed",
+    "params": {}
+  },
+  {
+    "code": "live.reason.gpuDriver",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "live.reason.noGpu",
+    "params": {}
+  },
+  {
+    "code": "live.reason.counterFailed",
+    "params": {
+      "status": "text"
+    }
+  },
+  {
+    "code": "live.reason.windowsOnly",
+    "params": {}
+  },
+  {
+    "code": "live.reason.jobFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "report.error.failed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "report.data.unknown",
+    "params": {}
+  },
+  {
+    "code": "report.data.size",
+    "params": {
+      "bytes": "int"
+    }
+  },
+  {
+    "code": "report.title.app",
+    "params": {}
+  },
+  {
+    "code": "report.title.closings",
+    "params": {}
+  },
+  {
+    "code": "report.closing.none",
+    "params": {}
+  },
+  {
+    "code": "report.title.machine",
+    "params": {}
+  },
+  {
+    "code": "report.title.engines",
+    "params": {}
+  },
+  {
+    "code": "report.title.run",
+    "params": {}
+  },
+  {
+    "code": "report.title.checks",
+    "params": {}
+  },
+  {
+    "code": "report.title.logs",
+    "params": {}
+  },
+  {
+    "code": "report.app.version",
+    "params": {
+      "version": "text"
+    }
+  },
+  {
+    "code": "report.app.system",
+    "params": {
+      "name": "uiText",
+      "version": "uiText"
+    }
+  },
+  {
+    "code": "report.machine.cpu",
+    "params": {
+      "logical": "uiText",
+      "name": "uiText",
+      "physical": "uiText"
+    }
+  },
+  {
+    "code": "report.machine.ram",
+    "params": {
+      "available": "uiText",
+      "total": "uiText"
+    }
+  },
+  {
+    "code": "report.machine.disk",
+    "params": {
+      "free": "uiText"
+    }
+  },
+  {
+    "code": "report.machine.gpuOther",
+    "params": {
+      "architecture": "uiText",
+      "driver": "uiText",
+      "memory": "uiText",
+      "name": "uiText"
+    }
+  },
+  {
+    "code": "report.machine.gpu",
+    "params": {
+      "capability": "uiText",
+      "cuda": "uiText",
+      "driver": "uiText",
+      "memory": "uiText",
+      "name": "uiText"
+    }
+  },
+  {
+    "code": "report.machine.noGpu",
+    "params": {}
+  },
+  {
+    "code": "report.machine.gpuUnknown",
+    "params": {}
+  },
+  {
+    "code": "report.engine.installed",
+    "params": {
+      "engine": "text",
+      "version": "text"
+    }
+  },
+  {
+    "code": "report.engine.none",
+    "params": {}
+  },
+  {
+    "code": "report.run.state",
+    "params": {
+      "state": "text"
+    }
+  },
+  {
+    "code": "report.run.counters",
+    "params": {
+      "ready": "int",
+      "restarts": "int",
+      "starts": "int",
+      "stops": "int",
+      "unexpected": "int"
+    }
+  },
+  {
+    "code": "report.run.uptime",
+    "params": {
+      "seconds": "int"
+    }
+  },
+  {
+    "code": "report.run.exitCode",
+    "params": {
+      "code": "int"
+    }
+  },
+  {
+    "code": "report.run.lastError",
+    "params": {
+      "error": "uiText"
+    }
+  },
+  {
+    "code": "report.checks.none",
+    "params": {}
+  },
+  {
+    "code": "report.checks.incomplete",
+    "params": {}
+  },
+  {
+    "code": "report.logs.withheld",
+    "params": {
+      "count": "int"
+    }
+  },
+  {
+    "code": "report.logs.older",
+    "params": {
+      "count": "int"
+    }
+  },
+  {
+    "code": "report.logs.none",
+    "params": {}
+  },
+  {
+    "code": "report.logs.line",
+    "params": {
+      "message": "text",
+      "source": "text"
+    }
+  },
+  {
+    "code": "room.error.unavailable",
+    "params": {}
+  },
+  {
+    "code": "room.error.busy",
+    "params": {}
+  },
+  {
+    "code": "room.error.gone",
+    "params": {}
+  },
+  {
+    "code": "probe.gpu.windowsNvidia",
+    "params": {}
+  },
+  {
+    "code": "probe.gpu.windowsPartial",
+    "params": {}
+  },
+  {
+    "code": "probe.gpu.reasons",
+    "params": {
+      "items": "uiTextList"
+    }
+  },
+  {
+    "code": "probe.gpu.nameUnreported",
+    "params": {}
+  },
+  {
+    "code": "probe.gpu.nameUnreadable",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "probe.gpu.vramUnreported",
+    "params": {}
+  },
+  {
+    "code": "probe.gpu.vramUnreadable",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "probe.gpu.freeVramUnreadable",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "probe.gpu.capabilityImplausible",
+    "params": {
+      "major": "int",
+      "minor": "int"
+    }
+  },
+  {
+    "code": "probe.gpu.capabilityUnreadable",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "probe.gpu.driverUnreported",
+    "params": {}
+  },
+  {
+    "code": "probe.gpu.driverUnreadable",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "probe.gpu.cudaApiUnreadable",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "probe.gpu.pciUnreported",
+    "params": {}
+  },
+  {
+    "code": "probe.gpu.pciUnreadable",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "probe.note.nvmlUnavailable",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "probe.note.nvmlEnumeration",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "probe.note.pathCapped",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "probe.note.macLibraries",
+    "params": {}
+  },
+  {
+    "code": "probe.note.osName",
+    "params": {}
+  },
+  {
+    "code": "probe.note.windowsBuild",
+    "params": {
+      "build": "text"
+    }
+  },
+  {
+    "code": "probe.note.osVersion",
+    "params": {}
+  },
+  {
+    "code": "probe.note.cpuModel",
+    "params": {}
+  },
+  {
+    "code": "probe.note.logicalCores",
+    "params": {}
+  },
+  {
+    "code": "probe.note.physicalCores",
+    "params": {}
+  },
+  {
+    "code": "probe.note.ramTotal",
+    "params": {}
+  },
+  {
+    "code": "probe.note.ramAvailable",
+    "params": {}
+  },
+  {
+    "code": "probe.note.dataFolder",
+    "params": {}
+  },
+  {
+    "code": "probe.volume.kindUnknown",
+    "params": {}
+  },
+  {
+    "code": "probe.volume.notMounted",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "probe.note.windowsCards",
+    "params": {
+      "status": "text"
+    }
+  },
+  {
+    "code": "probe.note.macIntelGpu",
+    "params": {}
+  },
+  {
+    "code": "probe.gpu.appleIntegrated",
+    "params": {}
+  },
+  {
+    "code": "probe.note.noDrm",
+    "params": {}
+  },
+  {
+    "code": "probe.note.drmNvidia",
+    "params": {
+      "number": "int"
+    }
+  },
+  {
+    "code": "probe.gpu.sysfs",
+    "params": {}
+  },
+  {
+    "code": "probe.gpu.sysfsNvidia",
+    "params": {}
+  },
+  {
+    "code": "performance.error.storage",
+    "params": {
+      "code": "text"
+    }
+  },
+  {
+    "code": "performance.error.write",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "performance.error.failed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "projectPage.error.none",
+    "params": {}
+  },
+  {
+    "code": "projectPage.error.open",
+    "params": {
+      "address": "text"
+    }
+  },
+  {
+    "code": "closing.reason.own",
+    "params": {}
+  },
+  {
+    "code": "closing.reason.native",
+    "params": {}
+  },
+  {
+    "code": "closing.reason.memory",
+    "params": {}
+  },
+  {
+    "code": "closing.reason.window",
+    "params": {}
+  },
+  {
+    "code": "closing.reason.unknown",
+    "params": {}
+  },
+  {
+    "code": "closing.detail.own",
+    "params": {
+      "message": "text",
+      "place": "text"
+    }
+  },
+  {
+    "code": "closing.detail.native",
+    "params": {
+      "code": "text",
+      "module": "text"
+    }
+  },
+  {
+    "code": "report.closing.detailed",
+    "params": {
+      "atMs": "int",
+      "detail": "uiText",
+      "reason": "uiText",
+      "version": "text"
+    }
+  },
+  {
+    "code": "report.closing.plain",
+    "params": {
+      "atMs": "int",
+      "reason": "uiText",
+      "version": "text"
+    }
+  },
+  {
+    "code": "update.problem.noConnection",
+    "params": {}
+  },
+  {
+    "code": "update.problem.limitedUntil",
+    "params": {
+      "untilMs": "int"
+    }
+  },
+  {
+    "code": "update.problem.noAnswer",
+    "params": {
+      "code": "text"
+    }
+  },
+  {
+    "code": "update.problem.gone",
+    "params": {}
+  },
+  {
+    "code": "update.problem.busy",
+    "params": {
+      "what": "uiText"
+    }
+  },
+  {
+    "code": "update.problem.disk",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "update.problem.cancelled",
+    "params": {}
+  },
+  {
+    "code": "update.problem.changed",
+    "params": {}
+  },
+  {
+    "code": "update.problem.notDownloaded",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "update.problem.blocked",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "conversation.export.storage",
+    "params": {
+      "code": "text"
+    }
+  },
+  {
+    "code": "conversation.export.write",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "conversation.export.failed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "project.error.wholeDrive",
+    "params": {}
+  },
+  {
+    "code": "project.error.windows",
+    "params": {}
+  },
+  {
+    "code": "project.error.wholeUser",
+    "params": {}
+  },
+  {
+    "code": "project.error.appData",
+    "params": {}
+  },
+  {
+    "code": "project.error.credentials",
+    "params": {}
+  },
+  {
+    "code": "project.error.network",
+    "params": {}
+  },
+  {
+    "code": "project.error.missing",
+    "params": {}
+  },
+  {
+    "code": "project.error.missingZip",
+    "params": {}
+  },
+  {
+    "code": "project.error.notFolder",
+    "params": {}
+  },
+  {
+    "code": "project.error.unreadable",
+    "params": {}
+  },
+  {
+    "code": "project.error.badZip",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "project.zip.unsafePath",
+    "params": {}
+  },
+  {
+    "code": "project.zip.link",
+    "params": {}
+  },
+  {
+    "code": "project.zip.encrypted",
+    "params": {}
+  },
+  {
+    "code": "project.zip.tooMany",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "project.zip.tooBig",
+    "params": {
+      "mb": "int"
+    }
+  },
+  {
+    "code": "project.zip.broken",
+    "params": {}
+  },
+  {
+    "code": "project.zip.network",
+    "params": {}
+  },
+  {
+    "code": "project.zip.cloud",
+    "params": {}
+  },
+  {
+    "code": "project.zip.unreadable",
+    "params": {}
+  },
+  {
+    "code": "project.error.notOpen",
+    "params": {}
+  },
+  {
+    "code": "project.error.badName",
+    "params": {}
+  },
+  {
+    "code": "project.error.unavailable",
+    "params": {
+      "code": "text"
+    }
+  },
+  {
+    "code": "project.error.failed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "project.refusal.notFound",
+    "params": {}
+  },
+  {
+    "code": "project.refusal.link",
+    "params": {}
+  },
+  {
+    "code": "project.refusal.cloud",
+    "params": {}
+  },
+  {
+    "code": "project.refusal.denied",
+    "params": {}
+  },
+  {
+    "code": "project.refusal.inUse",
+    "params": {}
+  },
+  {
+    "code": "project.refusal.unreadable",
+    "params": {}
+  },
+  {
+    "code": "attachment.problem.unknown",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.password",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.tooOld",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.damaged",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.empty",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.noReader",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.tooBig",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.nested",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.picture",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.tooSlow",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.stopped",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.notStarted",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "attachment.problem.notSaved",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "change.refused.missing",
+    "params": {}
+  },
+  {
+    "code": "change.refused.link",
+    "params": {}
+  },
+  {
+    "code": "change.refused.hidden",
+    "params": {}
+  },
+  {
+    "code": "change.refused.cloud",
+    "params": {}
+  },
+  {
+    "code": "change.refused.inUse",
+    "params": {}
+  },
+  {
+    "code": "change.refused.denied",
+    "params": {}
+  },
+  {
+    "code": "change.refused.tooBig",
+    "params": {}
+  },
+  {
+    "code": "change.refused.unreadable",
+    "params": {}
+  },
+  {
+    "code": "change.refused.changed",
+    "params": {}
+  },
+  {
+    "code": "change.refused.exists",
+    "params": {}
+  },
+  {
+    "code": "change.refused.readOnly",
+    "params": {}
+  },
+  {
+    "code": "change.refused.linked",
+    "params": {}
+  },
+  {
+    "code": "change.refused.noSpace",
+    "params": {}
+  },
+  {
+    "code": "change.refused.badName",
+    "params": {}
+  },
+  {
+    "code": "change.refused.unfit",
+    "params": {}
+  },
+  {
+    "code": "change.refused.encoding",
+    "params": {}
+  },
+  {
+    "code": "change.refused.noCopy",
+    "params": {}
+  },
+  {
+    "code": "change.refused.zip",
+    "params": {}
+  },
+  {
+    "code": "change.error.gone",
+    "params": {}
+  },
+  {
+    "code": "change.error.copy",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "project.unpack.taken",
+    "params": {}
+  },
+  {
+    "code": "project.unpack.notEmpty",
+    "params": {}
+  },
+  {
+    "code": "project.unpack.folder",
+    "params": {}
+  },
+  {
+    "code": "project.unpack.failed",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "packages.error.notOfficial",
+    "params": {}
+  },
+  {
+    "code": "packages.error.stopped",
+    "params": {}
+  },
+  {
+    "code": "packages.error.tooLong",
+    "params": {}
+  },
+  {
+    "code": "packages.error.tooBig",
+    "params": {}
+  },
+  {
+    "code": "packages.error.changed",
+    "params": {}
+  },
+  {
+    "code": "packages.error.inUse",
+    "params": {}
+  },
+  {
+    "code": "packages.error.offline",
+    "params": {}
+  },
+  {
+    "code": "packages.error.failed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "app.error.already",
+    "params": {}
+  },
+  {
+    "code": "app.error.blank",
+    "params": {}
+  },
+  {
+    "code": "app.error.changesCode",
+    "params": {
+      "folder": "text",
+      "name": "text"
+    }
+  },
+  {
+    "code": "app.error.changedMeanwhile",
+    "params": {}
+  },
+  {
+    "code": "app.error.folderInside",
+    "params": {
+      "folder": "text"
+    }
+  },
+  {
+    "code": "app.error.gone",
+    "params": {}
+  },
+  {
+    "code": "app.error.manyFolders",
+    "params": {
+      "limit": "int"
+    }
+  },
+  {
+    "code": "app.error.needsFolder",
+    "params": {}
+  },
+  {
+    "code": "app.error.notReady",
+    "params": {}
+  },
+  {
+    "code": "app.error.programMissing",
+    "params": {
+      "program": "text"
+    }
+  },
+  {
+    "code": "app.error.tooLate",
+    "params": {}
+  },
+  {
+    "code": "app.error.unconfirmed",
+    "params": {}
+  },
+  {
+    "code": "app.trouble.cancelled",
+    "params": {}
+  },
+  {
+    "code": "app.trouble.changed",
+    "params": {}
+  },
+  {
+    "code": "app.trouble.died",
+    "params": {}
+  },
+  {
+    "code": "app.trouble.nonsense",
+    "params": {}
+  },
+  {
+    "code": "app.trouble.notStarted",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "app.trouble.off",
+    "params": {}
+  },
+  {
+    "code": "app.trouble.refused",
+    "params": {
+      "reason": "text"
+    }
+  },
+  {
+    "code": "app.trouble.silent",
+    "params": {}
+  },
+  {
+    "code": "app.trouble.tooLong",
+    "params": {}
+  },
+  {
+    "code": "app.trouble.version",
+    "params": {}
+  },
+  {
+    "code": "app.error.noName",
+    "params": {}
+  },
+  {
+    "code": "app.error.notSaved",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "app.config.empty",
+    "params": {}
+  },
+  {
+    "code": "app.config.tooLong",
+    "params": {}
+  },
+  {
+    "code": "app.config.badJson",
+    "params": {}
+  },
+  {
+    "code": "app.config.noServers",
+    "params": {}
+  },
+  {
+    "code": "app.config.remote",
+    "params": {}
+  },
+  {
+    "code": "app.config.noCommand",
+    "params": {}
+  },
+  {
+    "code": "app.config.badArgs",
+    "params": {}
+  },
+  {
+    "code": "app.config.badVariables",
+    "params": {}
+  },
+  {
+    "code": "app.config.loadsCode",
+    "params": {
+      "name": "text"
+    }
+  },
+  {
+    "code": "app.config.shell",
+    "params": {}
+  },
+  {
+    "code": "app.config.docker",
+    "params": {}
+  },
+  {
+    "code": "app.config.installs",
+    "params": {
+      "command": "text"
+    }
+  },
+  {
+    "code": "app.config.runtime",
+    "params": {
+      "command": "text"
+    }
+  },
+  {
+    "code": "app.config.option",
+    "params": {
+      "option": "text"
+    }
+  },
+  {
+    "code": "app.config.notPackage",
+    "params": {
+      "package": "text"
+    }
+  },
+  {
+    "code": "app.config.badVersion",
+    "params": {
+      "version": "text"
+    }
+  },
+  {
+    "code": "app.error.orderTooLong",
+    "params": {}
+  },
+  {
+    "code": "app.error.noInternet",
+    "params": {}
+  },
+  {
+    "code": "app.error.noPackage",
+    "params": {}
+  },
+  {
+    "code": "app.error.elsewhere",
+    "params": {}
+  },
+  {
+    "code": "app.error.noSpace",
+    "params": {}
+  },
+  {
+    "code": "app.error.stopped",
+    "params": {}
+  },
+  {
+    "code": "app.error.installFailed",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "app.error.noProgram",
+    "params": {}
+  },
+  {
+    "code": "app.error.inUse",
+    "params": {
+      "error": "text"
+    }
+  },
+  {
+    "code": "app.error.programGone",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "app.error.programFolder",
+    "params": {
+      "reason": "uiText"
+    }
+  },
+  {
+    "code": "app.error.notInstalled",
+    "params": {}
+  },
+  {
+    "code": "app.error.noNode",
+    "params": {}
+  },
+  {
+    "code": "app.cage.container",
+    "params": {
+      "code": "text"
+    }
+  },
+  {
+    "code": "app.cage.gone",
+    "params": {
+      "folder": "text"
+    }
+  },
+  {
+    "code": "app.cage.notYours",
+    "params": {
+      "folder": "text"
+    }
+  },
+  {
+    "code": "app.cage.noPermissions",
+    "params": {
+      "folder": "text"
+    }
+  },
+  {
+    "code": "app.cage.failed",
+    "params": {
+      "code": "int",
+      "folder": "text"
+    }
+  },
+  {
+    "code": "app.error.keysUnreadable",
+    "params": {}
+  },
+  {
+    "code": "app.error.keysNotSaved",
+    "params": {}
+  },
+  {
+    "code": "skill.error.badName",
+    "params": {}
+  },
+  {
+    "code": "skill.error.longDescription",
+    "params": {}
+  },
+  {
+    "code": "skill.error.noBody",
+    "params": {}
+  },
+  {
+    "code": "skill.error.taken",
+    "params": {}
+  },
+  {
+    "code": "skill.error.notYours",
+    "params": {}
+  },
+  {
+    "code": "skill.error.changed",
+    "params": {}
+  },
+  {
+    "code": "skill.error.file",
+    "params": {
+      "path": "text"
+    }
+  },
+  {
+    "code": "skill.error.unreadable",
+    "params": {}
+  },
+  {
+    "code": "skill.error.tooMuch",
+    "params": {
+      "each": "int",
+      "files": "int",
+      "mb": "int"
+    }
+  },
+  {
+    "code": "skill.error.noMain",
+    "params": {}
+  },
+  {
+    "code": "skill.error.noHeader",
+    "params": {}
+  },
+  {
+    "code": "skill.error.noDescription",
+    "params": {}
+  },
+  {
+    "code": "skill.error.noName",
+    "params": {}
+  },
+  {
+    "code": "skill.error.gone",
+    "params": {}
+  },
+  {
+    "code": "skill.error.noSpace",
+    "params": {}
+  },
+  {
+    "code": "skill.error.save",
+    "params": {
+      "error": "text"
+    }
+  }
+]

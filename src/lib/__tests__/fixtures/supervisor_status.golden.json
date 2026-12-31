@@ -1,0 +1,193 @@
+[
+  {
+    "state": "stopped",
+    "generation": 0,
+    "pid": null,
+    "exitCode": null,
+    "uptimeMs": null,
+    "lastError": null,
+    "profileId": null,
+    "startRequests": 0,
+    "stopRequests": 0,
+    "restartRequests": 0,
+    "readyCount": 0,
+    "unexpectedTerminations": 0,
+    "active": false
+  },
+  {
+    "state": "error",
+    "generation": 1,
+    "pid": null,
+    "exitCode": null,
+    "uptimeMs": null,
+    "lastError": {
+      "code": "process.error.executableNotFound",
+      "params": {}
+    },
+    "profileId": null,
+    "startRequests": 1,
+    "stopRequests": 0,
+    "restartRequests": 0,
+    "readyCount": 0,
+    "unexpectedTerminations": 0,
+    "active": false
+  },
+  {
+    "state": "ready",
+    "generation": 7,
+    "pid": 4242,
+    "exitCode": null,
+    "uptimeMs": 12345,
+    "lastError": null,
+    "profileId": "perfil-de-prueba",
+    "startRequests": 4,
+    "stopRequests": 2,
+    "restartRequests": 1,
+    "readyCount": 2,
+    "unexpectedTerminations": 1,
+    "active": true
+  },
+  {
+    "state": "error",
+    "generation": 7,
+    "pid": null,
+    "exitCode": 3,
+    "uptimeMs": 12345,
+    "lastError": {
+      "code": "supervisor.last.endedStarting",
+      "params": {
+        "code": 3,
+        "pid": 4242
+      }
+    },
+    "profileId": "perfil-de-prueba",
+    "startRequests": 4,
+    "stopRequests": 2,
+    "restartRequests": 1,
+    "readyCount": 2,
+    "unexpectedTerminations": 1,
+    "active": false
+  },
+  {
+    "state": "error",
+    "generation": 7,
+    "pid": null,
+    "exitCode": 3,
+    "uptimeMs": 12345,
+    "lastError": {
+      "code": "supervisor.last.endedReady",
+      "params": {
+        "code": 3,
+        "pid": 4242
+      }
+    },
+    "profileId": "perfil-de-prueba",
+    "startRequests": 4,
+    "stopRequests": 2,
+    "restartRequests": 1,
+    "readyCount": 2,
+    "unexpectedTerminations": 1,
+    "active": false
+  },
+  {
+    "state": "error",
+    "generation": 7,
+    "pid": null,
+    "exitCode": 3,
+    "uptimeMs": 12345,
+    "lastError": {
+      "code": "supervisor.last.notReady",
+      "params": {
+        "timeout": "120s"
+      }
+    },
+    "profileId": "perfil-de-prueba",
+    "startRequests": 4,
+    "stopRequests": 2,
+    "restartRequests": 1,
+    "readyCount": 2,
+    "unexpectedTerminations": 1,
+    "active": false
+  },
+  {
+    "state": "error",
+    "generation": 7,
+    "pid": null,
+    "exitCode": 3,
+    "uptimeMs": 12345,
+    "lastError": {
+      "code": "supervisor.last.notOwned",
+      "params": {
+        "pid": 4242
+      }
+    },
+    "profileId": "perfil-de-prueba",
+    "startRequests": 4,
+    "stopRequests": 2,
+    "restartRequests": 1,
+    "readyCount": 2,
+    "unexpectedTerminations": 1,
+    "active": false
+  },
+  {
+    "state": "error",
+    "generation": 7,
+    "pid": null,
+    "exitCode": 3,
+    "uptimeMs": 12345,
+    "lastError": {
+      "code": "supervisor.last.jobNotQueried",
+      "params": {
+        "error": "os error 5",
+        "pid": 4242
+      }
+    },
+    "profileId": "perfil-de-prueba",
+    "startRequests": 4,
+    "stopRequests": 2,
+    "restartRequests": 1,
+    "readyCount": 2,
+    "unexpectedTerminations": 1,
+    "active": false
+  },
+  {
+    "state": "error",
+    "generation": 7,
+    "pid": null,
+    "exitCode": 3,
+    "uptimeMs": 12345,
+    "lastError": {
+      "code": "supervisor.last.logReaders",
+      "params": {
+        "error": "os error 5"
+      }
+    },
+    "profileId": "perfil-de-prueba",
+    "startRequests": 4,
+    "stopRequests": 2,
+    "restartRequests": 1,
+    "readyCount": 2,
+    "unexpectedTerminations": 1,
+    "active": false
+  },
+  {
+    "state": "error",
+    "generation": 7,
+    "pid": null,
+    "exitCode": 3,
+    "uptimeMs": 12345,
+    "lastError": {
+      "code": "supervisor.last.watcher",
+      "params": {
+        "error": "os error 5"
+      }
+    },
+    "profileId": "perfil-de-prueba",
+    "startRequests": 4,
+    "stopRequests": 2,
+    "restartRequests": 1,
+    "readyCount": 2,
+    "unexpectedTerminations": 1,
+    "active": false
+  }
+]

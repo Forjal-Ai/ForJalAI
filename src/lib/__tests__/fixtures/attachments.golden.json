@@ -1,0 +1,123 @@
+{
+  "attachment": {
+    "bytes": 1234,
+    "facts": {
+      "documents": [
+        {
+          "cut": true,
+          "format": "pdf",
+          "letters": 12,
+          "name": "papeles/contrato.pdf",
+          "parts": 2,
+          "scanned": 1,
+          "tables": [],
+          "unit": "page",
+          "unread": 1
+        },
+        {
+          "cut": false,
+          "format": "sheet",
+          "letters": 29,
+          "name": "ventas.xlsx",
+          "parts": 0,
+          "scanned": 0,
+          "tables": [
+            {
+              "columns": 2,
+              "name": "Enero",
+              "rows": 2
+            }
+          ],
+          "unit": "part",
+          "unread": 0
+        },
+        {
+          "cut": false,
+          "format": "text",
+          "letters": 2,
+          "name": "notas.txt",
+          "parts": 2,
+          "scanned": 0,
+          "tables": [],
+          "unit": "part",
+          "unread": 0
+        }
+      ],
+      "skipped": [
+        {
+          "name": "foto.png",
+          "why": "unknown"
+        }
+      ]
+    },
+    "format": "zip",
+    "id": "18f-0",
+    "kind": "document",
+    "name": "papeles.zip"
+  },
+  "problem": {
+    "code": "attachment.problem.password",
+    "params": {
+      "name": "nomina.pdf"
+    }
+  },
+  "progress": {
+    "done": 3,
+    "total": 112
+  },
+  "shown": [
+    {
+      "cut": false,
+      "lines": [],
+      "name": "papeles/contrato.pdf",
+      "parts": [
+        "Uno",
+        "La fianza"
+      ],
+      "tables": [],
+      "unit": "page"
+    },
+    {
+      "cut": false,
+      "lines": [],
+      "name": "ventas.xlsx",
+      "parts": [],
+      "tables": [
+        {
+          "columns": [
+            "Vendedor",
+            "Importe"
+          ],
+          "name": "Enero",
+          "rows": [
+            [
+              "Marta",
+              10.5
+            ],
+            [
+              null,
+              1000.0
+            ]
+          ],
+          "title": "Ventas de 2026",
+          "total": 2
+        }
+      ],
+      "unit": "part"
+    },
+    {
+      "cut": false,
+      "lines": [
+        1,
+        41
+      ],
+      "name": "notas.txt",
+      "parts": [
+        "a",
+        "b"
+      ],
+      "tables": [],
+      "unit": "part"
+    }
+  ]
+}

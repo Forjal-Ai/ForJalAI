@@ -1,0 +1,49 @@
+/* «Tu motor no usa tu tarjeta» (T11, fase 2). */
+
+.law-engine-swap {
+  display: flex;
+  flex: 1 1 100%;
+  align-items: flex-start;
+  gap: var(--law-space-3);
+  padding: var(--law-space-3) var(--law-space-4);
+  border: 1px solid color-mix(in srgb, var(--law-warning) 45%, transparent);
+  border-radius: var(--law-radius-md);
+  background: color-mix(in srgb, var(--law-warning) 9%, transparent);
+  font-size: var(--law-text-sm);
+}
+.law-engine-swap[data-problem="slower"] {
+  border-color: var(--law-border-strong);
+  background: var(--law-surface-raised);
+}
+.law-engine-swap__icon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--law-warning-text);
+}
+.law-engine-swap[data-problem="slower"] .law-engine-swap__icon {
+  color: var(--law-primary-text);
+}
+.law-engine-swap__body {
+  display: grid;
+  flex: 1;
+  gap: var(--law-space-2);
+  min-width: 0;
+}
+.law-engine-swap__body p {
+  margin: 0;
+}
+.law-engine-swap__title {
+  font-weight: 600;
+}
+.law-engine-swap__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-2);
+}
+.law-engine-swap__fine {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-engine-swap__error {
+  color: var(--law-danger-text);
+}

@@ -1,0 +1,47 @@
+{
+  "closed": [
+    {
+      "freeRamBytes": 24536678400,
+      "outcome": "closed"
+    },
+    {
+      "freeRamBytes": 24536678400,
+      "outcome": "asking"
+    },
+    {
+      "freeRamBytes": 24536678400,
+      "outcome": "background"
+    },
+    {
+      "freeRamBytes": 24536678400,
+      "outcome": "refused"
+    }
+  ],
+  "room": {
+    "freeRamBytes": 22020096000,
+    "programs": [
+      {
+        "cardBytes": 325058560,
+        "id": "d40c2d3c5d893f93",
+        "name": "Estudio",
+        "ramBytes": 2516582400,
+        "windows": 1
+      },
+      {
+        "cardBytes": null,
+        "id": "ada6408fab438d4d",
+        "name": "navegador",
+        "ramBytes": 1992294400,
+        "windows": 2
+      },
+      {
+        "cardBytes": null,
+        "id": "3d194cbd8038270c",
+        "name": "Razer Synapse",
+        "ramBytes": 1677721600,
+        "windows": 0
+      }
+    ],
+    "systemRamBytes": 4980736000
+  }
+}

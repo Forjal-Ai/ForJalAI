@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "engineId": "strata",
+  "appliesTo": {
+    "minVersion": "0.2.0-beta"
+  },
+  "packages": [
+    {
+      "namePattern": "strata-control-*-windows-x86_64.zip",
+      "os": "windows",
+      "arch": "x64",
+      "accelerator": {
+        "vendor": "nvidia",
+        "minComputeCapability": "7.5",
+        "maxComputeCapability": "12.0",
+        "minCudaDriverApi": 12,
+        "evidence": {
+          "source": "README.md de Niko1221/Strata (tabla Hardware): «NVIDIA GeForce RTX 20 / 30 / 40 / 50 series»; docs/OLDER_GPUS.md (Support matrix): «RTX 20 (Turing) | 7.5 | supported, the ready-made engine» y «RTX 50 / RTX PRO Blackwell card (compute capability 12.0)»; docs/INSTALL.md (What you need): «CUDA 13 packages require NVIDIA driver 580 or newer; older NVIDIA cards use CUDA 12»; feed firmado strata-feed.json de la release v0.2.29 (paquetes engine windows-x86_64 cuda-cuda12/cuda-cuda13: min_driver nvidia 576.02/580.65). El mínimo (7.5) es la serie más antigua SOPORTADA con motor preparado; las tarjetas anteriores (Maxwell/Pascal/Volta) son rutas experimentales opt-in (docs/OLDER_GPUS.md: «source build», «Opt-in»), no el camino soportado, y no se afirman como compatibilidad. El máximo documentado (12.0) es RTX 50/Blackwell: una arquitectura más nueva queda sin verificar. minCudaDriverApi 12: el driver mínimo documentado (575.51 Linux / 576.02 Windows, motor CUDA 12) sirve la API CUDA 12 y los 580+ (CUDA 13) sirven la 13; la granularidad del esquema (versión MAYOR de la API CUDA del driver) no distingue 576.02 de un driver 52x que también sirva CUDA 12: el mínimo exacto por tarjeta lo aplica el propio actualizador de Strata (min_driver del feed firmado, verificado en cada selección de motor). Las cifras de driver se citan TAL CUAL las documenta la fuente (son números de driver NVIDIA, no la API CUDA del driver). Las cifras de este acelerador son las del camino NVIDIA; las AMD van aparte (alsoFor, T11). Intel (SYCL): la documentación lo declara, pero la app no lo comprueba y NUNCA lo anuncia como compatible",
+          "verifiedAt": "2026-12-26"
+        }
+      },
+      "alsoFor": [
+        {
+          "vendor": "amd",
+          "architectures": ["gfx1030", "gfx1031", "gfx1032", "gfx1100", "gfx1101", "gfx1102", "gfx1200", "gfx1201"],
+          "evidence": {
+            "source": "feed firmado strata-feed.json de la release v0.2.34 (el motor principal y el de cada forma de modelo, windows-x86_64): hip-rdna2 para gfx1030, gfx1031 y gfx1032; hip-rdna3 para gfx1100, gfx1101 y gfx1102; hip-rx9070 para gfx1200 y gfx1201. docs/AMD_HIP.md: «The engine package carries the HIP runtime, so only the AMD graphics driver must be installed». El programa es el mismo que con NVIDIA: `strata update` baja aparte el motor de la tarjeta que haya. Comprobado con Inkling 2 Mini en una RX 6650 XT (gfx1032); las demás, según la documentación. Las Radeon que van en el procesador no se ofrecen: no se han probado",
+            "verifiedAt": "2026-12-26"
+          }
+        }
+      ],
+      "entrypoint": "bin/strata.cmd",
+      "archiveKind": "zip"
+    },
+    {
+      "namePattern": "strata-control-*-linux-x86_64.tar.gz",
+      "os": "linux",
+      "arch": "x64",
+      "accelerator": {
+        "vendor": "nvidia",
+        "minComputeCapability": "7.5",
+        "maxComputeCapability": "12.0",
+        "minCudaDriverApi": 12,
+        "evidence": {
+          "source": "README.md de Niko1221/Strata (tabla Hardware): «NVIDIA GeForce RTX 20 / 30 / 40 / 50 series»; docs/INSTALL.md (What you need): «Windows 10/11 or Linux x86-64 with an NVIDIA RTX GPU» y «CUDA 13 packages require NVIDIA driver 580 or newer; older NVIDIA cards use CUDA 12»; feed firmado strata-feed.json de la release v0.2.29 (paquete engine linux-x86_64 cuda-cuda12: min_driver nvidia 575.51; cuda-cuda13: 580.65). MISMA política que el paquete Windows (mismo camino soportado: mínimo 7.5 = RTX 20, máximo 12.0 = RTX 50/Blackwell documentada; AMD (HIP) e Intel (SYCL) DECLARADOS pero sin verificar por la app —misma declaración que en el paquete Windows—). Linux no se valida de verdad en esta tarea (declarado en docs/ARCHITECTURE.md)",
+          "verifiedAt": "2026-12-12"
+        }
+      },
+      "entrypoint": "bin/strata",
+      "archiveKind": "tar.gz"
+    },
+    {
+      "namePattern": "strata-control-*-linux-aarch64.tar.gz",
+      "os": "linux",
+      "arch": "arm64",
+      "entrypoint": "bin/strata",
+      "archiveKind": "tar.gz"
+    },
+    {
+      "namePattern": "strata-control-*-macos-arm64.tar.gz",
+      "os": "macos",
+      "arch": "arm64",
+      "accelerator": {
+        "vendor": "apple",
+        "evidence": {
+          "source": "README.md de Niko1221/Strata (tabla Hardware): «Apple Silicon · M1 or newer»; docs/INSTALL.md (What you need): «Apple Silicon Mac, macOS 15 or newer». Sin cifras de acelerador: la documentación no fija ninguna compute capability para macOS (ese concepto no existe en Metal) y no se inventa ninguna; macOS no se valida de verdad en esta tarea (declarado en docs/ARCHITECTURE.md)",
+          "verifiedAt": "2026-12-12"
+        }
+      },
+      "entrypoint": "bin/strata",
+      "archiveKind": "tar.gz"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "windows-os-minimum",
+      "kind": "osVersion",
+      "minVersion": "10.0",
+      "scope": { "os": "windows", "arch": "x64" },
+      "note": "La documentación fija «Windows 10/11» (64-bit) SIN build concreto: la versión NT del kernel es 10.0 en todo Windows 10/11 y el equipo la reporta como «10.0.{build}» (misma política que el manifiesto de Basalt, cuya fuente sí documentaba «1903+»). No se inventa un build mínimo no documentado: cualquier Windows 10/11 x64 cumple el requisito documentado. install.ps1 de la release rechaza Windows on ARM («Strata needs an NVIDIA or AMD graphics card and has no engine for ARM processors»)",
+      "evidence": {
+        "source": "README.md de Niko1221/Strata (tabla Hardware): «one-click install for Windows / Linux / Mac»; docs/INSTALL.md (tabla What you need): «Windows 10/11 or Linux x86-64 with an NVIDIA RTX GPU»; docs/AMD_HIP.md: «You need Windows 10 or 11 (64-bit), a supported card and a current AMD driver»; install.ps1 de la release v0.2.29: rechaza Windows on ARM",
+        "verifiedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "macos-os-minimum",
+      "kind": "osVersion",
+      "minVersion": "15",
+      "scope": { "os": "macos" },
+      "note": "Cifra documentada tal cual («macOS 15 or newer»). macOS no se valida de verdad en esta tarea (declarado en docs/ARCHITECTURE.md).",
+      "evidence": {
+        "source": "docs/INSTALL.md (tabla What you need): «Apple Silicon Mac, macOS 15 or newer»; README.md (tabla Hardware): «Apple Silicon · M1 or newer»",
+        "verifiedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "x64-cpu-avx2",
+      "kind": "cpuExtension",
+      "extension": "avx2",
+      "scope": { "arch": "x64" },
+      "note": "El motor muere con instrucción ilegal si la CPU no puede ejecutarlas y el diagnóstico documentado enumera las banderas que faltan. Alcance x64: el diagnóstico documentado lista banderas de CPU x86 (AVX, AVX2, FMA, F16C) y aplica a las máquinas x86-64 (Windows y Linux x64); en ARM (macOS, Linux aarch64) el concepto de extensión x86 no aplica. LÍMITE DECLARADO: el diagnóstico documenta también FMA y F16C, pero el catálogo de extensiones de CPU de esta fase solo tiene «avx2» y «avx512f»: FMA/F16C quedan DECLARADAS como no comprobadas (nunca se afirma lo no comprobado).",
+      "evidence": {
+        "source": "docs/TROUBLESHOOTING.md (sección While installing or starting): «exit code 0xC000001D: illegal instruction on Windows … An illegal instruction means the engine ran an instruction the CPU cannot execute; the error lists the AVX, AVX2, FMA and F16C flags the CPU lacks» (el motor exige esas banderas de CPU x86; sin AVX2 el proceso muere con 0xC000001D/SIGILL)",
+        "verifiedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "terminal-disk-windows",
+      "kind": "diskMinimum",
+      "bytes": 208509610,
+      "scope": { "os": "windows", "arch": "x64" },
+      "note": "Cifra documentada = tamaño INSTALADO del Terminal en el feed firmado de la release (control/packages platform windows-x86_64: installed_bytes). La documentación no fija ninguna otra cifra de disco para el Terminal en sí (los mínimos de memoria/disco de docs/MODELS.md son POR MODELO, no del Terminal; el motor y el Control actualizado se descargan a las carpetas de datos de Strata, fuera de esta instalación). La app además comprueba espacio antes de instalar (3× el tamaño publicado del archive, T1.5A). Linux x86-64 tiene su propia cifra instalada documentada (requisito terminal-disk-linux-x64); macOS y Linux aarch64 NO tienen cifra instalada en el feed (solo el tamaño comprimido del archive en install-manifest.txt: 43839840 / 80234932 bytes): no se declara requisito no documentado.",
+      "evidence": {
+        "source": "feed firmado strata-feed.json de la release v0.2.29 (miembro control, platform windows-x86_64): installed_bytes 208509610, archive strata-control-0.1.78-windows-x86_64.zip de 63667055 bytes; install-manifest.txt de la misma release",
+        "verifiedAt": "2026-12-12"
+      }
+    },
+    {
+      "id": "terminal-disk-linux-x64",
+      "kind": "diskMinimum",
+      "bytes": 340573075,
+      "scope": { "os": "linux", "arch": "x64" },
+      "note": "Cifra documentada = tamaño INSTALADO del Terminal en el feed firmado (control/packages platform linux-x86_64: installed_bytes). Linux no se valida de verdad en esta tarea (declarado en docs/ARCHITECTURE.md).",
+      "evidence": {
+        "source": "feed firmado strata-feed.json de la release v0.2.29 (miembro control, platform linux-x86_64): installed_bytes 340573075, archive strata-control-0.1.78-linux-x86_64.tar.gz de 96682154 bytes",
+        "verifiedAt": "2026-12-12"
+      }
+    }
+  ]
+}

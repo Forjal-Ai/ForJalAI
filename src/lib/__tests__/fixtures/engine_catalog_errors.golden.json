@@ -1,0 +1,93 @@
+[
+  {
+    "code": "unreachable",
+    "message": {
+      "code": "catalog.error.unreachable",
+      "params": {}
+    }
+  },
+  {
+    "code": "timeout",
+    "message": {
+      "code": "catalog.error.timeout",
+      "params": {}
+    }
+  },
+  {
+    "code": "httpStatus",
+    "message": {
+      "code": "catalog.error.httpStatus",
+      "params": {
+        "code": 503
+      }
+    }
+  },
+  {
+    "code": "rateLimited",
+    "message": {
+      "code": "catalog.error.rateLimited",
+      "params": {}
+    }
+  },
+  {
+    "code": "rateLimited",
+    "message": {
+      "code": "catalog.error.limitedUntil",
+      "params": {
+        "untilMs": 1700000000000
+      }
+    }
+  },
+  {
+    "code": "tooLarge",
+    "message": {
+      "code": "catalog.error.tooLarge",
+      "params": {}
+    }
+  },
+  {
+    "code": "redirect",
+    "message": {
+      "code": "catalog.error.redirect",
+      "params": {}
+    }
+  },
+  {
+    "code": "invalidResponse",
+    "message": {
+      "code": "catalog.error.invalidResponse",
+      "params": {}
+    }
+  },
+  {
+    "code": "sourceRejected",
+    "message": {
+      "code": "catalog.error.sourceRejected",
+      "params": {
+        "reason": {
+          "code": "source.policy.notHttps",
+          "params": {
+            "scheme": "http"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "cooldown",
+    "message": {
+      "code": "catalog.error.cooldown",
+      "params": {
+        "interval": 60,
+        "remaining": 13
+      }
+    }
+  },
+  {
+    "code": "other",
+    "message": {
+      "code": "catalog.error.other",
+      "params": {}
+    }
+  }
+]

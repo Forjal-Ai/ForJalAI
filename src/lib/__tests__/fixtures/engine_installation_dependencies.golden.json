@@ -1,0 +1,616 @@
+{
+  "reports": [
+    {
+      "exePath": "C:\\ficticio\\instalaciones\\engines\\basalt\\0.7.2\\bin\\basalt.exe",
+      "engineId": "basalt",
+      "version": "0.7.2",
+      "appManaged": true,
+      "ready": true,
+      "pendingCount": 0,
+      "checks": [
+        {
+          "requirementId": "cuda-13-runtime-libraries-windows",
+          "name": {
+            "code": "manifest.basaltName.cudaLibrariesWindows",
+            "params": {}
+          },
+          "checkType": "sharedLibrary",
+          "minVersion": null,
+          "status": "satisfied",
+          "provision": "userAction",
+          "detail": {
+            "code": "dependency.detail.librariesFound",
+            "params": {
+              "items": [
+                {
+                  "code": "dependency.item.library",
+                  "params": {
+                    "directory": "C:\\ficticio\\cuda\\bin\\x64",
+                    "file": "cudart64_13.dll"
+                  }
+                },
+                {
+                  "code": "dependency.item.library",
+                  "params": {
+                    "directory": "C:\\ficticio\\cuda\\bin",
+                    "file": "cublas64_13.dll"
+                  }
+                }
+              ]
+            }
+          },
+          "foundPaths": [
+            "C:\\ficticio\\cuda\\bin\\x64",
+            "C:\\ficticio\\cuda\\bin"
+          ],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.cudaLibrariesWindows",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.cudaVersion",
+            "params": {
+              "major": "13"
+            }
+          }
+        },
+        {
+          "requirementId": "python-base",
+          "name": {
+            "code": "manifest.basaltName.pythonBase",
+            "params": {}
+          },
+          "checkType": "pythonBase",
+          "minVersion": "3.12",
+          "status": "satisfied",
+          "provision": "userAction",
+          "detail": {
+            "code": "dependency.detail.pythonFoundOne",
+            "params": {
+              "minimum": "3.12",
+              "paths": "C:\\ficticio\\Python312\\python.exe",
+              "versions": "3.12"
+            }
+          },
+          "foundPaths": [
+            "C:\\ficticio\\Python312\\python.exe"
+          ],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonBase",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonBase",
+            "params": {
+              "minimum": "3.12"
+            }
+          }
+        },
+        {
+          "requirementId": "python-venv",
+          "name": {
+            "code": "manifest.basaltName.pythonVenv",
+            "params": {}
+          },
+          "checkType": "pythonVenv",
+          "minVersion": "3.12",
+          "status": "satisfied",
+          "provision": "appManaged",
+          "detail": {
+            "code": "dependency.detail.venvReady",
+            "params": {
+              "minimum": "3.12",
+              "python": "C:\\ficticio\\instalacion\\.venv\\Scripts\\python.exe",
+              "venv": "C:\\ficticio\\instalacion\\.venv",
+              "version": "3.12.10"
+            }
+          },
+          "foundPaths": [
+            "C:\\ficticio\\instalacion\\.venv",
+            "C:\\ficticio\\instalacion\\.venv\\Scripts\\python.exe"
+          ],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonVenv",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonVenv",
+            "params": {}
+          }
+        },
+        {
+          "requirementId": "python-requirements",
+          "name": {
+            "code": "manifest.basaltName.pythonRequirements",
+            "params": {}
+          },
+          "checkType": "pythonRequirements",
+          "minVersion": null,
+          "status": "satisfied",
+          "provision": "appManaged",
+          "detail": {
+            "code": "dependency.detail.pinnedPresent",
+            "params": {
+              "count": 1,
+              "file": "C:\\ficticio\\instalacion\\requirements.txt"
+            }
+          },
+          "foundPaths": [
+            "C:\\ficticio\\instalacion\\.venv\\Lib\\site-packages"
+          ],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonRequirements",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonRequirements",
+            "params": {}
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "exePath": "C:\\ficticio\\instalaciones\\engines\\basalt\\0.7.3\\bin\\basalt.exe",
+      "engineId": "basalt",
+      "version": "0.7.3",
+      "appManaged": true,
+      "ready": false,
+      "pendingCount": 1,
+      "checks": [
+        {
+          "requirementId": "cuda-13-runtime-libraries-windows",
+          "name": {
+            "code": "manifest.basaltName.cudaLibrariesWindows",
+            "params": {}
+          },
+          "checkType": "sharedLibrary",
+          "minVersion": null,
+          "status": "missing",
+          "provision": "userAction",
+          "detail": {
+            "code": "dependency.detail.librariesMissing",
+            "params": {
+              "patterns": "cudart64_13*.dll, cublas64_13*.dll",
+              "searched": "C:\\ficticio\\cuda\\bin"
+            }
+          },
+          "foundPaths": [],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.cudaLibrariesWindows",
+            "params": {}
+          },
+          "guidance": {
+            "code": "dependency.guidance.cudaVersion",
+            "params": {
+              "major": "13"
+            }
+          },
+          "simpleLabel": {
+            "code": "dependency.label.cudaVersion",
+            "params": {
+              "major": "13"
+            }
+          }
+        },
+        {
+          "requirementId": "python-base",
+          "name": {
+            "code": "manifest.basaltName.pythonBase",
+            "params": {}
+          },
+          "checkType": "pythonBase",
+          "minVersion": "3.12",
+          "status": "satisfied",
+          "provision": "userAction",
+          "detail": {
+            "code": "dependency.detail.pythonFoundOne",
+            "params": {
+              "minimum": "3.12",
+              "paths": "C:\\ficticio\\Python312\\python.exe",
+              "versions": "3.12"
+            }
+          },
+          "foundPaths": [
+            "C:\\ficticio\\Python312\\python.exe"
+          ],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonBase",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonBase",
+            "params": {
+              "minimum": "3.12"
+            }
+          }
+        },
+        {
+          "requirementId": "python-venv",
+          "name": {
+            "code": "manifest.basaltName.pythonVenv",
+            "params": {}
+          },
+          "checkType": "pythonVenv",
+          "minVersion": "3.12",
+          "status": "provisionable",
+          "provision": "appManaged",
+          "detail": {
+            "code": "dependency.detail.venvMissingPreparable",
+            "params": {
+              "expected": "C:\\ficticio\\instalacion\\.venv"
+            }
+          },
+          "foundPaths": [],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonVenv",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonVenv",
+            "params": {}
+          }
+        },
+        {
+          "requirementId": "python-requirements",
+          "name": {
+            "code": "manifest.basaltName.pythonRequirements",
+            "params": {}
+          },
+          "checkType": "pythonRequirements",
+          "minVersion": null,
+          "status": "provisionable",
+          "provision": "appManaged",
+          "detail": {
+            "code": "dependency.detail.pinnedNotPrepared",
+            "params": {
+              "file": "C:\\ficticio\\instalacion\\requirements.txt"
+            }
+          },
+          "foundPaths": [],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonRequirements",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonRequirements",
+            "params": {}
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "exePath": "C:\\ficticio\\carpeta-usuario\\bin\\basalt.exe",
+      "engineId": "basalt",
+      "version": "carpeta-usuario",
+      "appManaged": false,
+      "ready": false,
+      "pendingCount": 3,
+      "checks": [
+        {
+          "requirementId": "cuda-13-runtime-libraries-windows",
+          "name": {
+            "code": "manifest.basaltName.cudaLibrariesWindows",
+            "params": {}
+          },
+          "checkType": "sharedLibrary",
+          "minVersion": null,
+          "status": "satisfied",
+          "provision": "userAction",
+          "detail": {
+            "code": "dependency.detail.librariesFound",
+            "params": {
+              "items": [
+                {
+                  "code": "dependency.item.library",
+                  "params": {
+                    "directory": "C:\\ficticio\\cuda\\bin\\x64",
+                    "file": "cudart64_13.dll"
+                  }
+                },
+                {
+                  "code": "dependency.item.library",
+                  "params": {
+                    "directory": "C:\\ficticio\\cuda\\bin",
+                    "file": "cublas64_13.dll"
+                  }
+                }
+              ]
+            }
+          },
+          "foundPaths": [
+            "C:\\ficticio\\cuda\\bin\\x64",
+            "C:\\ficticio\\cuda\\bin"
+          ],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.cudaLibrariesWindows",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.cudaVersion",
+            "params": {
+              "major": "13"
+            }
+          }
+        },
+        {
+          "requirementId": "python-base",
+          "name": {
+            "code": "manifest.basaltName.pythonBase",
+            "params": {}
+          },
+          "checkType": "pythonBase",
+          "minVersion": "3.12",
+          "status": "unknown",
+          "provision": "userAction",
+          "detail": {
+            "code": "dependency.detail.pythonUnknown",
+            "params": {
+              "count": 1,
+              "minimum": "3.12"
+            }
+          },
+          "foundPaths": [],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonBase",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonBase",
+            "params": {
+              "minimum": "3.12"
+            }
+          }
+        },
+        {
+          "requirementId": "python-venv",
+          "name": {
+            "code": "manifest.basaltName.pythonVenv",
+            "params": {}
+          },
+          "checkType": "pythonVenv",
+          "minVersion": "3.12",
+          "status": "missing",
+          "provision": "appManaged",
+          "detail": {
+            "code": "dependency.detail.venvTooOld",
+            "params": {
+              "minimum": "3.12",
+              "version": "3.11.10"
+            }
+          },
+          "foundPaths": [],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonVenv",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonVenv",
+            "params": {}
+          }
+        },
+        {
+          "requirementId": "python-requirements",
+          "name": {
+            "code": "manifest.basaltName.pythonRequirements",
+            "params": {}
+          },
+          "checkType": "pythonRequirements",
+          "minVersion": null,
+          "status": "unknown",
+          "provision": "appManaged",
+          "detail": {
+            "code": "dependency.detail.notVerifiable",
+            "params": {
+              "file": "C:\\ficticio\\instalacion\\requirements.txt",
+              "parts": [
+                {
+                  "code": "dependency.detail.partNotVerifiable",
+                  "params": {
+                    "items": {
+                      "code": "dependency.item.all",
+                      "params": {
+                        "items": [
+                          {
+                            "code": "dependency.item.literal",
+                            "params": {
+                              "text": "-r extra.txt"
+                            }
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "foundPaths": [],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonRequirements",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonRequirements",
+            "params": {}
+          }
+        }
+      ],
+      "notes": []
+    },
+    {
+      "exePath": "C:\\ficticio\\instalaciones\\engines\\basalt\\0.7.4\\bin\\basalt.exe",
+      "engineId": "basalt",
+      "version": "0.7.4",
+      "appManaged": true,
+      "ready": false,
+      "pendingCount": 0,
+      "checks": [
+        {
+          "requirementId": "cuda-13-runtime-libraries-windows",
+          "name": {
+            "code": "manifest.basaltName.cudaLibrariesWindows",
+            "params": {}
+          },
+          "checkType": "sharedLibrary",
+          "minVersion": null,
+          "status": "satisfied",
+          "provision": "userAction",
+          "detail": {
+            "code": "dependency.detail.librariesFound",
+            "params": {
+              "items": [
+                {
+                  "code": "dependency.item.library",
+                  "params": {
+                    "directory": "C:\\ficticio\\cuda\\bin\\x64",
+                    "file": "cudart64_13.dll"
+                  }
+                },
+                {
+                  "code": "dependency.item.library",
+                  "params": {
+                    "directory": "C:\\ficticio\\cuda\\bin",
+                    "file": "cublas64_13.dll"
+                  }
+                }
+              ]
+            }
+          },
+          "foundPaths": [
+            "C:\\ficticio\\cuda\\bin\\x64",
+            "C:\\ficticio\\cuda\\bin"
+          ],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.cudaLibrariesWindows",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.cudaVersion",
+            "params": {
+              "major": "13"
+            }
+          }
+        },
+        {
+          "requirementId": "python-base",
+          "name": {
+            "code": "manifest.basaltName.pythonBase",
+            "params": {}
+          },
+          "checkType": "pythonBase",
+          "minVersion": "3.12",
+          "status": "satisfied",
+          "provision": "userAction",
+          "detail": {
+            "code": "dependency.detail.pythonFoundOne",
+            "params": {
+              "minimum": "3.12",
+              "paths": "C:\\ficticio\\Python312\\python.exe",
+              "versions": "3.12"
+            }
+          },
+          "foundPaths": [
+            "C:\\ficticio\\Python312\\python.exe"
+          ],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonBase",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonBase",
+            "params": {
+              "minimum": "3.12"
+            }
+          }
+        },
+        {
+          "requirementId": "python-venv",
+          "name": {
+            "code": "manifest.basaltName.pythonVenv",
+            "params": {}
+          },
+          "checkType": "pythonVenv",
+          "minVersion": "3.12",
+          "status": "provisionable",
+          "provision": "appManaged",
+          "detail": {
+            "code": "dependency.detail.venvIncomplete",
+            "params": {
+              "venv": "C:\\ficticio\\instalacion\\.venv"
+            }
+          },
+          "foundPaths": [
+            "C:\\ficticio\\instalacion\\.venv"
+          ],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonVenv",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonVenv",
+            "params": {}
+          }
+        },
+        {
+          "requirementId": "python-requirements",
+          "name": {
+            "code": "manifest.basaltName.pythonRequirements",
+            "params": {}
+          },
+          "checkType": "pythonRequirements",
+          "minVersion": null,
+          "status": "provisionable",
+          "provision": "appManaged",
+          "detail": {
+            "code": "dependency.detail.pinnedNotPrepared",
+            "params": {
+              "file": "C:\\ficticio\\instalacion\\requirements.txt"
+            }
+          },
+          "foundPaths": [],
+          "evidenceSource": {
+            "code": "manifest.basaltSource.pythonRequirements",
+            "params": {}
+          },
+          "guidance": null,
+          "simpleLabel": {
+            "code": "dependency.label.pythonRequirements",
+            "params": {}
+          }
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "searchNotes": [
+    {
+      "code": "dependency.note.directoryMissing",
+      "params": {
+        "path": "C:\\ficticio\\no-existe"
+      }
+    },
+    {
+      "code": "dependency.note.directoryCapped",
+      "params": {
+        "limit": 1024,
+        "path": "C:\\WINDOWS\\system32"
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+/** Existencias del almacén {n}: qué hay, qué falta y qué se ha prometido. */
+
+export interface Articulo {
+  referencia: string;
+  nombre: string;
+  unidades: number;
+  minimo: number;
+  precio: number;
+}
+
+export interface Reserva {
+  referencia: string;
+  cliente: string;
+  unidades: number;
+  hasta: Date;
+}
+
+/** Busca un artículo por su referencia. Sin distinguir mayúsculas. */
+export function buscarArticulo{n}(articulos: Articulo[], referencia: string): Articulo | null {
+  const buscada = referencia.trim().toUpperCase();
+  for (const articulo of articulos) {
+    if (articulo.referencia.toUpperCase() === buscada) {
+      return articulo;
+    }
+  }
+  return null;
+}
+
+/** Unidades que quedan sin prometer a nadie. Una reserva caducada no cuenta. */
+export function unidadesLibres{n}(articulo: Articulo, reservas: Reserva[], hoy: Date): number {
+  let prometidas = 0;
+  for (const reserva of reservas) {
+    const esSuya = reserva.referencia === articulo.referencia;
+    if (esSuya && reserva.hasta.getTime() >= hoy.getTime()) {
+      prometidas += reserva.unidades;
+    }
+  }
+  return Math.max(0, articulo.unidades - prometidas);
+}
+
+/** Los artículos que hay que pedir, del que más falta hace al que menos. */
+export function porPedir{n}(articulos: Articulo[], reservas: Reserva[], hoy: Date): Articulo[] {
+  const faltan = articulos.filter((articulo) => {
+    return unidadesLibres{n}(articulo, reservas, hoy) < articulo.minimo;
+  });
+  faltan.sort((a, b) => {
+    const faltaA = a.minimo - unidadesLibres{n}(a, reservas, hoy);
+    const faltaB = b.minimo - unidadesLibres{n}(b, reservas, hoy);
+    return faltaB - faltaA;
+  });
+  return faltan;
+}
+
+/** Lo que vale todo lo que hay, con dos decimales. */
+export function valorDelAlmacen{n}(articulos: Articulo[]): number {
+  let total = 0;
+  for (const articulo of articulos) {
+    if (articulo.unidades > 0) {
+      total += articulo.unidades * articulo.precio;
+    }
+  }
+  return Math.round(total * 100) / 100;
+}
+
+/** Aparta unidades para un cliente durante unos días. Falla si no hay bastantes. */
+export function reservar{n}(
+  articulo: Articulo,
+  reservas: Reserva[],
+  cliente: string,
+  unidades: number,
+  dias: number,
+  hoy: Date,
+): Reserva {
+  if (unidades <= 0) {
+    throw new Error("Hay que reservar al menos una unidad.");
+  }
+  if (unidadesLibres{n}(articulo, reservas, hoy) < unidades) {
+    throw new Error("No quedan bastantes unidades de " + articulo.nombre + ".");
+  }
+  const hasta = new Date(hoy.getTime() + dias * 24 * 60 * 60 * 1000);
+  const reserva = { referencia: articulo.referencia, cliente, unidades, hasta };
+  reservas.push(reserva);
+  return reserva;
+}

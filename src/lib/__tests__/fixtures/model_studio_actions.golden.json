@@ -1,0 +1,61 @@
+{
+  "delete": {
+    "freedBytes": 14386134288,
+    "keptProfiles": [],
+    "packId": "Gemma-4-12B-it-F8",
+    "path": "C:\\Datos\\ForJalAI\\models\\basalt\\Gemma-4-12B-it-F8\\Gemma-4-12B-it-F8.basalt",
+    "pendingCleanup": false,
+    "profileErrors": [
+      {
+        "code": "modelStudio.delete.profileNotRemoved",
+        "params": {
+          "error": {
+            "code": "modelStudio.error.storage",
+            "params": {
+              "error": "acceso denegado"
+            }
+          },
+          "profile": "Otro"
+        }
+      }
+    ],
+    "removedProfiles": [
+      {
+        "engineId": "basalt",
+        "profileId": "diario",
+        "profileName": "Diario"
+      }
+    ]
+  },
+  "errors": [
+    {
+      "code": "inUse",
+      "message": {
+        "code": "modelStudio.error.inUse",
+        "params": {
+          "profile": "Diario"
+        }
+      }
+    },
+    {
+      "code": "driveRoot",
+      "message": {
+        "code": "modelFolders.error.driveRoot",
+        "params": {
+          "path": "C:\\"
+        }
+      }
+    }
+  ],
+  "folders": {
+    "folders": [
+      {
+        "path": "D:\\IA",
+        "reason": null,
+        "status": "ok"
+      }
+    ],
+    "hidden": [],
+    "maxFolders": 16
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "assetId": 853000362,
+  "digest": "sha256:bc39b60e2929ca274f693b7c7a76e988698a052a37c36f90765d9bac1aebe65c",
+  "downloadUrl": "https://github.com/jesdga95/basalt/releases/download/x/basalt-v0.7.1-windows-x64.zip",
+  "name": "basalt-v0.7.1-windows-x64.zip",
+  "platform": {
+    "arch": "x64",
+    "os": "windows"
+  },
+  "sizeBytes": 113947537
+}

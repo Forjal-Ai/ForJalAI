@@ -1,0 +1,274 @@
+[
+  {
+    "code": "notAppManaged",
+    "message": {
+      "code": "prepare.error.notAppManaged",
+      "params": {
+        "id": "app-basalt-0123456789abcdef"
+      }
+    }
+  },
+  {
+    "code": "pythonBaseMissing",
+    "message": {
+      "code": "dependency.guidance.python",
+      "params": {
+        "minimum": "3.12"
+      }
+    }
+  },
+  {
+    "code": "inUse",
+    "message": {
+      "code": "prepare.error.inUse",
+      "params": {
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "el perfil guardado «Mi motor» (id: perfil-1) apunta a esta carpeta."
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "outsideScope",
+    "message": {
+      "code": "prepare.error.outsideScope",
+      "params": {
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "queda fuera de la raíz autorizada"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "cancelled",
+    "message": {
+      "code": "prepare.error.cancelled",
+      "params": {}
+    }
+  },
+  {
+    "code": "operationInProgress",
+    "message": {
+      "code": "prepare.error.inProgress",
+      "params": {
+        "occupant": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "instalación de Basalt 0.7.2"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "venvCreationFailed",
+    "message": {
+      "code": "prepare.error.venvCreation",
+      "params": {
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "código de salida 1 · stderr: ficticio"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "packageInstallFailed",
+    "message": {
+      "code": "prepare.error.packageInstall",
+      "params": {
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "código de salida 1 · stderr: ficticio"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "noBinaryWheel",
+    "message": {
+      "code": "prepare.error.noBinaryWheel",
+      "params": {
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "código de salida 1 · stderr: ficticio"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "networkUnavailable",
+    "message": {
+      "code": "prepare.error.network",
+      "params": {
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "código de salida 1 · stderr: ficticio"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "inactivityTimeout",
+    "message": {
+      "code": "prepare.error.inactivity",
+      "params": {
+        "phase": {
+          "code": "prepare.phase.installingPackages",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "code": "timeout",
+    "message": {
+      "code": "prepare.error.timeout",
+      "params": {
+        "phase": {
+          "code": "prepare.phase.creatingEnvironment",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "code": "insufficientSpace",
+    "message": {
+      "code": "prepare.error.insufficientSpace",
+      "params": {
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "la estimación declarada provisional es 2 GiB y el volumen declara 1 GiB libres"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "unsupportedPlatform",
+    "message": {
+      "code": "prepare.error.unsupportedPlatform",
+      "params": {
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "la capa de procesos solo tiene implementación en Windows"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "pipCheckFailed",
+    "message": {
+      "code": "prepare.error.pipCheck",
+      "params": {
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "código de salida 1 · stdout: ficticio"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "spawnFailed",
+    "message": {
+      "code": "prepare.error.spawn",
+      "params": {
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "el proceso no pudo lanzarse"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "storageError",
+    "message": {
+      "code": "prepare.error.storage",
+      "params": {
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "fallo de lectura ficticio"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "manifestIncomplete",
+    "message": {
+      "code": "prepare.error.manifestIncomplete",
+      "params": {
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "el manifiesto no declara el esquema esperado"
+          }
+        }
+      }
+    }
+  },
+  {
+    "code": "updateFailed",
+    "message": {
+      "code": "prepare.error.strataUpdate",
+      "params": {
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "código de salida 5 · stderr: ficticio"
+          }
+        },
+        "phrase": {
+          "code": "strata.update.rejected",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "code": "bundledRuntimeMissing",
+    "message": {
+      "code": "common.data.literal",
+      "params": {
+        "text": "la instalación no trae el runtime incluido (falta python\\python.exe o strata.py). Vuelve a instalar el paquete desde el catálogo: la app no lo descarga."
+      }
+    }
+  },
+  {
+    "code": "internalError",
+    "message": {
+      "code": "prepare.error.internal",
+      "params": {
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "fallo interno ficticio"
+          }
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,137 @@
+[
+  {
+    "code": "invalidProfile",
+    "message": {
+      "code": "supervisor.error.invalidProfileBecause",
+      "params": {
+        "id": "manipulado",
+        "message": {
+          "code": "profile.issue.portTooLow",
+          "params": {
+            "port": 80
+          }
+        }
+      }
+    },
+    "issues": [
+      {
+        "field": "port",
+        "code": "portTooLow",
+        "message": {
+          "code": "profile.issue.portTooLow",
+          "params": {
+            "port": 80
+          }
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  {
+    "code": "pathsInvalid",
+    "message": {
+      "code": "supervisor.error.pathsGone",
+      "params": {
+        "id": "puerto-ocupado"
+      }
+    },
+    "issues": [
+      {
+        "field": "exePath",
+        "code": "exePathMissing",
+        "message": {
+          "code": "profile.path.missing",
+          "params": {
+            "path": "C:\\ficticio\\basalt.exe"
+          }
+        },
+        "severity": "error"
+      },
+      {
+        "field": "modelPath",
+        "code": "modelPathMissing",
+        "message": {
+          "code": "profile.path.missing",
+          "params": {
+            "path": "C:\\ficticio\\modelo.basalt"
+          }
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  {
+    "code": "portOccupied",
+    "message": {
+      "code": "supervisor.error.portInUse",
+      "params": {
+        "port": 8123
+      }
+    }
+  },
+  {
+    "code": "profileNotFound",
+    "message": {
+      "code": "profile.error.notFound",
+      "params": {
+        "id": "no-existe"
+      }
+    }
+  },
+  {
+    "code": "invalidProfile",
+    "message": {
+      "code": "profile.issue.pythonNotDetected",
+      "params": {}
+    },
+    "issues": [
+      {
+        "field": "pythonPath",
+        "code": "pythonNotDetected",
+        "message": {
+          "code": "profile.issue.pythonNotDetected",
+          "params": {}
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  {
+    "code": "spawnFailed",
+    "message": {
+      "code": "supervisor.error.spawnFailed",
+      "params": {
+        "detail": {
+          "code": "process.error.executableNotFound",
+          "params": {}
+        }
+      }
+    }
+  },
+  {
+    "code": "alreadyActive",
+    "message": {
+      "code": "supervisor.error.alreadyActive",
+      "params": {}
+    }
+  },
+  {
+    "code": "stoppedDuringStart",
+    "message": {
+      "code": "supervisor.error.stoppedDuringStart",
+      "params": {}
+    }
+  },
+  {
+    "code": "internalError",
+    "message": {
+      "code": "supervisor.error.workInterrupted",
+      "params": {
+        "what": {
+          "code": "supervisor.work.start",
+          "params": {}
+        }
+      }
+    }
+  }
+]

@@ -1,0 +1,1614 @@
+[
+  {
+    "appliesToMax": null,
+    "appliesToMin": "0.6.2",
+    "dependencies": [
+      {
+        "checkType": "sharedLibrary",
+        "detail": {
+          "code": "dependency.detail.librariesFound",
+          "params": {
+            "items": [
+              {
+                "code": "dependency.item.library",
+                "params": {
+                  "directory": "C:\\ficticio\\cuda\\bin",
+                  "file": "cudart64_13.dll"
+                }
+              },
+              {
+                "code": "dependency.item.library",
+                "params": {
+                  "directory": "C:\\ficticio\\cuda\\bin",
+                  "file": "cublas64_13.dll"
+                }
+              }
+            ]
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.cudaLibrariesWindows",
+          "params": {}
+        },
+        "foundPaths": [
+          "C:\\ficticio\\cuda\\bin"
+        ],
+        "guidance": null,
+        "minVersion": null,
+        "name": {
+          "code": "manifest.basaltName.cudaLibrariesWindows",
+          "params": {}
+        },
+        "provision": "userAction",
+        "requirementId": "cuda-13-runtime-libraries-windows",
+        "simpleLabel": {
+          "code": "dependency.label.cudaVersion",
+          "params": {
+            "major": "13"
+          }
+        },
+        "status": "satisfied"
+      },
+      {
+        "checkType": "pythonBase",
+        "detail": {
+          "code": "dependency.detail.pythonFoundOne",
+          "params": {
+            "minimum": "3.12",
+            "paths": "C:\\ficticio\\Python312\\python.exe",
+            "versions": "3.12"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonBase",
+          "params": {}
+        },
+        "foundPaths": [
+          "C:\\ficticio\\Python312\\python.exe"
+        ],
+        "guidance": null,
+        "minVersion": "3.12",
+        "name": {
+          "code": "manifest.basaltName.pythonBase",
+          "params": {}
+        },
+        "provision": "userAction",
+        "requirementId": "python-base",
+        "simpleLabel": {
+          "code": "dependency.label.pythonBase",
+          "params": {
+            "minimum": "3.12"
+          }
+        },
+        "status": "satisfied"
+      },
+      {
+        "checkType": "pythonVenv",
+        "detail": {
+          "code": "dependency.detail.venvWillBePrepared",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonVenv",
+          "params": {}
+        },
+        "foundPaths": [],
+        "guidance": null,
+        "minVersion": "3.12",
+        "name": {
+          "code": "manifest.basaltName.pythonVenv",
+          "params": {}
+        },
+        "provision": "appManaged",
+        "requirementId": "python-venv",
+        "simpleLabel": {
+          "code": "dependency.label.pythonVenv",
+          "params": {}
+        },
+        "status": "provisionable"
+      },
+      {
+        "checkType": "pythonRequirements",
+        "detail": {
+          "code": "dependency.detail.pinnedWillBeInstalled",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonRequirements",
+          "params": {}
+        },
+        "foundPaths": [],
+        "guidance": null,
+        "minVersion": null,
+        "name": {
+          "code": "manifest.basaltName.pythonRequirements",
+          "params": {}
+        },
+        "provision": "appManaged",
+        "requirementId": "python-requirements",
+        "simpleLabel": {
+          "code": "dependency.label.pythonRequirements",
+          "params": {}
+        },
+        "status": "provisionable"
+      }
+    ],
+    "dependencyNotes": [],
+    "engineId": "basalt",
+    "facts": {
+      "arch": "x64",
+      "cpuExtensions": [
+        "avx2"
+      ],
+      "cpuModel": null,
+      "diskFreeBytes": null,
+      "gpus": [],
+      "librarySearchDirectories": [
+        "C:\\ficticio\\cuda\\bin"
+      ],
+      "logicalCores": null,
+      "nvidiaDetectionConclusive": false,
+      "os": "windows",
+      "osName": null,
+      "osVersion": "10.0.26100",
+      "physicalCores": null,
+      "probeNotes": [],
+      "pythonBase": [
+        {
+          "exePath": "C:\\ficticio\\Python312\\python.exe",
+          "source": "knownDirectory",
+          "version": "3.12",
+          "versionEvidence": {
+            "code": "probe.python.dll",
+            "params": {
+              "minor": 12
+            }
+          }
+        }
+      ],
+      "pythonBaseExcluded": [],
+      "ramAvailableBytes": null,
+      "ramSlots": null,
+      "ramTotalBytes": null
+    },
+    "releases": [
+      {
+        "assets": [
+          {
+            "assetName": "basalt-v0.7.1-windows-x64.zip",
+            "dependencies": {
+              "detail": {
+                "code": "compat.dependencies.compatible",
+                "params": {}
+              },
+              "status": "compatible"
+            },
+            "detail": {
+              "code": "compat.asset.matches",
+              "params": {
+                "arch": "x64",
+                "dependencies": {
+                  "code": "compat.dependencies.compatible",
+                  "params": {}
+                },
+                "hardware": {
+                  "code": "compat.hardware.unverified",
+                  "params": {
+                    "items": [
+                      {
+                        "code": "compat.axis.accelerator",
+                        "params": {
+                          "detail": {
+                            "code": "compat.accelerator.gpusNotProbed",
+                            "params": {}
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "os": "Windows"
+              }
+            },
+            "hardware": {
+              "detail": {
+                "code": "compat.hardware.unverified",
+                "params": {
+                  "items": [
+                    {
+                      "code": "compat.axis.accelerator",
+                      "params": {
+                        "detail": {
+                          "code": "compat.accelerator.gpusNotProbed",
+                          "params": {}
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "status": "unverified"
+            },
+            "packageIndex": 0,
+            "status": "unverified"
+          },
+          {
+            "assetName": "basalt-v0.7.1-linux-x64.tar.gz",
+            "dependencies": null,
+            "detail": {
+              "code": "compat.asset.otherPlatform",
+              "params": {
+                "arch": "x64",
+                "machine": {
+                  "code": "compat.machine.known",
+                  "params": {
+                    "arch": "x64",
+                    "os": "Windows"
+                  }
+                },
+                "os": "Linux"
+              }
+            },
+            "hardware": null,
+            "packageIndex": 1,
+            "status": "otherPlatform"
+          },
+          {
+            "assetName": "basalt-v0.7.1-linux-arm64.tar.gz",
+            "dependencies": null,
+            "detail": {
+              "code": "compat.asset.otherPlatform",
+              "params": {
+                "arch": "arm64",
+                "machine": {
+                  "code": "compat.machine.known",
+                  "params": {
+                    "arch": "x64",
+                    "os": "Windows"
+                  }
+                },
+                "os": "Linux"
+              }
+            },
+            "hardware": null,
+            "packageIndex": 2,
+            "status": "otherPlatform"
+          }
+        ],
+        "inRange": true,
+        "installableAnyway": null,
+        "recommended": {
+          "assetName": "basalt-v0.7.1-windows-x64.zip",
+          "detail": {
+            "code": "compat.asset.matches",
+            "params": {
+              "arch": "x64",
+              "dependencies": {
+                "code": "compat.dependencies.compatible",
+                "params": {}
+              },
+              "hardware": {
+                "code": "compat.hardware.unverified",
+                "params": {
+                  "items": [
+                    {
+                      "code": "compat.axis.accelerator",
+                      "params": {
+                        "detail": {
+                          "code": "compat.accelerator.gpusNotProbed",
+                          "params": {}
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "os": "Windows"
+            }
+          },
+          "packageIndex": 0,
+          "status": "unverified"
+        },
+        "releaseId": 471621045,
+        "tag": "v0.7.1",
+        "version": "0.7.1",
+        "versionRecognized": true
+      }
+    ],
+    "requirements": [
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.osMet",
+          "params": {
+            "minimum": "10.0.18362",
+            "version": "10.0.26100"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.windowsOs",
+          "params": {}
+        },
+        "id": "windows-os-minimum",
+        "kind": "osVersion",
+        "note": {
+          "code": "manifest.basaltNote.windowsOs",
+          "params": {}
+        },
+        "status": "met"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.notApplicable",
+          "params": {
+            "machine": {
+              "code": "compat.machine.known",
+              "params": {
+                "arch": "x64",
+                "os": "Windows"
+              }
+            },
+            "scope": {
+              "code": "compat.scope.platform",
+              "params": {
+                "platform": "Linux x64"
+              }
+            }
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.linuxAvx2",
+          "params": {}
+        },
+        "id": "linux-x64-avx2",
+        "kind": "cpuExtension",
+        "note": {
+          "code": "manifest.basaltNote.linuxAvx2",
+          "params": {}
+        },
+        "status": "notApplicable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.librariesFound",
+          "params": {
+            "items": [
+              {
+                "code": "dependency.item.library",
+                "params": {
+                  "directory": "C:\\ficticio\\cuda\\bin",
+                  "file": "cudart64_13.dll"
+                }
+              },
+              {
+                "code": "dependency.item.library",
+                "params": {
+                  "directory": "C:\\ficticio\\cuda\\bin",
+                  "file": "cublas64_13.dll"
+                }
+              }
+            ]
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.cudaLibrariesWindows",
+          "params": {}
+        },
+        "id": "cuda-13-runtime-libraries-windows",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.cudaLibrariesWindows",
+          "params": {}
+        },
+        "status": "met"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.notApplicable",
+          "params": {
+            "machine": {
+              "code": "compat.machine.known",
+              "params": {
+                "arch": "x64",
+                "os": "Windows"
+              }
+            },
+            "scope": {
+              "code": "compat.scope.platform",
+              "params": {
+                "platform": "Linux"
+              }
+            }
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.cudaLibrariesLinux",
+          "params": {}
+        },
+        "id": "cuda-13-runtime-libraries-linux",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.cudaLibrariesLinux",
+          "params": {}
+        },
+        "status": "notApplicable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.pythonFoundOne",
+          "params": {
+            "minimum": "3.12",
+            "paths": "C:\\ficticio\\Python312\\python.exe",
+            "versions": "3.12"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonBase",
+          "params": {}
+        },
+        "id": "python-base",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.pythonBase",
+          "params": {}
+        },
+        "status": "met"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.venvWillBePrepared",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonVenv",
+          "params": {}
+        },
+        "id": "python-venv",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.pythonVenv",
+          "params": {}
+        },
+        "status": "preparable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.pinnedWillBeInstalled",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonRequirements",
+          "params": {}
+        },
+        "id": "python-requirements",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.pythonRequirements",
+          "params": {}
+        },
+        "status": "preparable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.notApplicable",
+          "params": {
+            "machine": {
+              "code": "compat.machine.known",
+              "params": {
+                "arch": "x64",
+                "os": "Windows"
+              }
+            },
+            "scope": {
+              "code": "compat.scope.platform",
+              "params": {
+                "platform": "Linux"
+              }
+            }
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.glibc",
+          "params": {}
+        },
+        "id": "linux-glibc-libstdcxx",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.glibc",
+          "params": {}
+        },
+        "status": "notApplicable"
+      }
+    ],
+    "schemaVersion": 1
+  },
+  {
+    "appliesToMax": null,
+    "appliesToMin": "0.6.2",
+    "dependencies": [
+      {
+        "checkType": "sharedLibrary",
+        "detail": {
+          "code": "dependency.detail.librariesMissing",
+          "params": {
+            "patterns": "cudart64_13*.dll, cublas64_13*.dll",
+            "searched": "C:\\ficticio\\cuda\\bin"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.cudaLibrariesWindows",
+          "params": {}
+        },
+        "foundPaths": [],
+        "guidance": {
+          "code": "dependency.guidance.cudaVersion",
+          "params": {
+            "major": "13"
+          }
+        },
+        "minVersion": null,
+        "name": {
+          "code": "manifest.basaltName.cudaLibrariesWindows",
+          "params": {}
+        },
+        "provision": "userAction",
+        "requirementId": "cuda-13-runtime-libraries-windows",
+        "simpleLabel": {
+          "code": "dependency.label.cudaVersion",
+          "params": {
+            "major": "13"
+          }
+        },
+        "status": "missing"
+      },
+      {
+        "checkType": "pythonBase",
+        "detail": {
+          "code": "dependency.detail.pythonUnknown",
+          "params": {
+            "count": 1,
+            "minimum": "3.12"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonBase",
+          "params": {}
+        },
+        "foundPaths": [],
+        "guidance": null,
+        "minVersion": "3.12",
+        "name": {
+          "code": "manifest.basaltName.pythonBase",
+          "params": {}
+        },
+        "provision": "userAction",
+        "requirementId": "python-base",
+        "simpleLabel": {
+          "code": "dependency.label.pythonBase",
+          "params": {
+            "minimum": "3.12"
+          }
+        },
+        "status": "unknown"
+      },
+      {
+        "checkType": "pythonVenv",
+        "detail": {
+          "code": "dependency.detail.venvWillBePrepared",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonVenv",
+          "params": {}
+        },
+        "foundPaths": [],
+        "guidance": null,
+        "minVersion": "3.12",
+        "name": {
+          "code": "manifest.basaltName.pythonVenv",
+          "params": {}
+        },
+        "provision": "appManaged",
+        "requirementId": "python-venv",
+        "simpleLabel": {
+          "code": "dependency.label.pythonVenv",
+          "params": {}
+        },
+        "status": "provisionable"
+      },
+      {
+        "checkType": "pythonRequirements",
+        "detail": {
+          "code": "dependency.detail.pinnedWillBeInstalled",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonRequirements",
+          "params": {}
+        },
+        "foundPaths": [],
+        "guidance": null,
+        "minVersion": null,
+        "name": {
+          "code": "manifest.basaltName.pythonRequirements",
+          "params": {}
+        },
+        "provision": "appManaged",
+        "requirementId": "python-requirements",
+        "simpleLabel": {
+          "code": "dependency.label.pythonRequirements",
+          "params": {}
+        },
+        "status": "provisionable"
+      }
+    ],
+    "dependencyNotes": [],
+    "engineId": "basalt",
+    "facts": {
+      "arch": "x64",
+      "cpuExtensions": [
+        "avx2"
+      ],
+      "cpuModel": null,
+      "diskFreeBytes": null,
+      "gpus": [],
+      "librarySearchDirectories": [
+        "C:\\ficticio\\cuda\\bin"
+      ],
+      "logicalCores": null,
+      "nvidiaDetectionConclusive": false,
+      "os": "windows",
+      "osName": null,
+      "osVersion": "10.0.26100",
+      "physicalCores": null,
+      "probeNotes": [],
+      "pythonBase": [
+        {
+          "exePath": "C:\\ficticio\\Python312\\python.exe",
+          "source": "knownDirectory",
+          "version": null,
+          "versionEvidence": null
+        }
+      ],
+      "pythonBaseExcluded": [],
+      "ramAvailableBytes": null,
+      "ramSlots": null,
+      "ramTotalBytes": null
+    },
+    "releases": [
+      {
+        "assets": [
+          {
+            "assetName": "basalt-v0.7.1-windows-x64.zip",
+            "dependencies": {
+              "detail": {
+                "code": "compat.dependencies.missing",
+                "params": {
+                  "items": [
+                    {
+                      "code": "dependency.label.cudaVersion",
+                      "params": {
+                        "major": "13"
+                      }
+                    }
+                  ]
+                }
+              },
+              "status": "incompatible"
+            },
+            "detail": {
+              "code": "compat.asset.matches",
+              "params": {
+                "arch": "x64",
+                "dependencies": {
+                  "code": "compat.dependencies.missing",
+                  "params": {
+                    "items": [
+                      {
+                        "code": "dependency.label.cudaVersion",
+                        "params": {
+                          "major": "13"
+                        }
+                      }
+                    ]
+                  }
+                },
+                "hardware": {
+                  "code": "compat.hardware.unverified",
+                  "params": {
+                    "items": [
+                      {
+                        "code": "compat.axis.accelerator",
+                        "params": {
+                          "detail": {
+                            "code": "compat.accelerator.gpusNotProbed",
+                            "params": {}
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "os": "Windows"
+              }
+            },
+            "hardware": {
+              "detail": {
+                "code": "compat.hardware.unverified",
+                "params": {
+                  "items": [
+                    {
+                      "code": "compat.axis.accelerator",
+                      "params": {
+                        "detail": {
+                          "code": "compat.accelerator.gpusNotProbed",
+                          "params": {}
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "status": "unverified"
+            },
+            "packageIndex": 0,
+            "status": "incompatible"
+          },
+          {
+            "assetName": "basalt-v0.7.1-linux-x64.tar.gz",
+            "dependencies": null,
+            "detail": {
+              "code": "compat.asset.otherPlatform",
+              "params": {
+                "arch": "x64",
+                "machine": {
+                  "code": "compat.machine.known",
+                  "params": {
+                    "arch": "x64",
+                    "os": "Windows"
+                  }
+                },
+                "os": "Linux"
+              }
+            },
+            "hardware": null,
+            "packageIndex": 1,
+            "status": "otherPlatform"
+          },
+          {
+            "assetName": "basalt-v0.7.1-linux-arm64.tar.gz",
+            "dependencies": null,
+            "detail": {
+              "code": "compat.asset.otherPlatform",
+              "params": {
+                "arch": "arm64",
+                "machine": {
+                  "code": "compat.machine.known",
+                  "params": {
+                    "arch": "x64",
+                    "os": "Windows"
+                  }
+                },
+                "os": "Linux"
+              }
+            },
+            "hardware": null,
+            "packageIndex": 2,
+            "status": "otherPlatform"
+          }
+        ],
+        "inRange": true,
+        "installableAnyway": null,
+        "recommended": null,
+        "releaseId": 471621045,
+        "tag": "v0.7.1",
+        "version": "0.7.1",
+        "versionRecognized": true
+      }
+    ],
+    "requirements": [
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.osMet",
+          "params": {
+            "minimum": "10.0.18362",
+            "version": "10.0.26100"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.windowsOs",
+          "params": {}
+        },
+        "id": "windows-os-minimum",
+        "kind": "osVersion",
+        "note": {
+          "code": "manifest.basaltNote.windowsOs",
+          "params": {}
+        },
+        "status": "met"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.notApplicable",
+          "params": {
+            "machine": {
+              "code": "compat.machine.known",
+              "params": {
+                "arch": "x64",
+                "os": "Windows"
+              }
+            },
+            "scope": {
+              "code": "compat.scope.platform",
+              "params": {
+                "platform": "Linux x64"
+              }
+            }
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.linuxAvx2",
+          "params": {}
+        },
+        "id": "linux-x64-avx2",
+        "kind": "cpuExtension",
+        "note": {
+          "code": "manifest.basaltNote.linuxAvx2",
+          "params": {}
+        },
+        "status": "notApplicable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.librariesMissing",
+          "params": {
+            "patterns": "cudart64_13*.dll, cublas64_13*.dll",
+            "searched": "C:\\ficticio\\cuda\\bin"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.cudaLibrariesWindows",
+          "params": {}
+        },
+        "id": "cuda-13-runtime-libraries-windows",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.cudaLibrariesWindows",
+          "params": {}
+        },
+        "status": "notMet"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.notApplicable",
+          "params": {
+            "machine": {
+              "code": "compat.machine.known",
+              "params": {
+                "arch": "x64",
+                "os": "Windows"
+              }
+            },
+            "scope": {
+              "code": "compat.scope.platform",
+              "params": {
+                "platform": "Linux"
+              }
+            }
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.cudaLibrariesLinux",
+          "params": {}
+        },
+        "id": "cuda-13-runtime-libraries-linux",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.cudaLibrariesLinux",
+          "params": {}
+        },
+        "status": "notApplicable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.pythonUnknown",
+          "params": {
+            "count": 1,
+            "minimum": "3.12"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonBase",
+          "params": {}
+        },
+        "id": "python-base",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.pythonBase",
+          "params": {}
+        },
+        "status": "unknown"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.venvWillBePrepared",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonVenv",
+          "params": {}
+        },
+        "id": "python-venv",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.pythonVenv",
+          "params": {}
+        },
+        "status": "preparable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.pinnedWillBeInstalled",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonRequirements",
+          "params": {}
+        },
+        "id": "python-requirements",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.pythonRequirements",
+          "params": {}
+        },
+        "status": "preparable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.notApplicable",
+          "params": {
+            "machine": {
+              "code": "compat.machine.known",
+              "params": {
+                "arch": "x64",
+                "os": "Windows"
+              }
+            },
+            "scope": {
+              "code": "compat.scope.platform",
+              "params": {
+                "platform": "Linux"
+              }
+            }
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.glibc",
+          "params": {}
+        },
+        "id": "linux-glibc-libstdcxx",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.glibc",
+          "params": {}
+        },
+        "status": "notApplicable"
+      }
+    ],
+    "schemaVersion": 1
+  },
+  {
+    "appliesToMax": null,
+    "appliesToMin": "0.6.2",
+    "dependencies": [
+      {
+        "checkType": "sharedLibrary",
+        "detail": {
+          "code": "dependency.detail.librariesFound",
+          "params": {
+            "items": [
+              {
+                "code": "dependency.item.library",
+                "params": {
+                  "directory": "C:\\ficticio\\cuda\\bin",
+                  "file": "cudart64_13.dll"
+                }
+              },
+              {
+                "code": "dependency.item.library",
+                "params": {
+                  "directory": "C:\\ficticio\\cuda\\bin",
+                  "file": "cublas64_13.dll"
+                }
+              }
+            ]
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.cudaLibrariesWindows",
+          "params": {}
+        },
+        "foundPaths": [
+          "C:\\ficticio\\cuda\\bin"
+        ],
+        "guidance": null,
+        "minVersion": null,
+        "name": {
+          "code": "manifest.basaltName.cudaLibrariesWindows",
+          "params": {}
+        },
+        "provision": "userAction",
+        "requirementId": "cuda-13-runtime-libraries-windows",
+        "simpleLabel": {
+          "code": "dependency.label.cudaVersion",
+          "params": {
+            "major": "13"
+          }
+        },
+        "status": "satisfied"
+      },
+      {
+        "checkType": "pythonBase",
+        "detail": {
+          "code": "dependency.detail.pythonFoundOne",
+          "params": {
+            "minimum": "3.12",
+            "paths": "C:\\ficticio\\Python312\\python.exe",
+            "versions": "3.12"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonBase",
+          "params": {}
+        },
+        "foundPaths": [
+          "C:\\ficticio\\Python312\\python.exe"
+        ],
+        "guidance": null,
+        "minVersion": "3.12",
+        "name": {
+          "code": "manifest.basaltName.pythonBase",
+          "params": {}
+        },
+        "provision": "userAction",
+        "requirementId": "python-base",
+        "simpleLabel": {
+          "code": "dependency.label.pythonBase",
+          "params": {
+            "minimum": "3.12"
+          }
+        },
+        "status": "satisfied"
+      },
+      {
+        "checkType": "pythonVenv",
+        "detail": {
+          "code": "dependency.detail.venvWillBePrepared",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonVenv",
+          "params": {}
+        },
+        "foundPaths": [],
+        "guidance": null,
+        "minVersion": "3.12",
+        "name": {
+          "code": "manifest.basaltName.pythonVenv",
+          "params": {}
+        },
+        "provision": "appManaged",
+        "requirementId": "python-venv",
+        "simpleLabel": {
+          "code": "dependency.label.pythonVenv",
+          "params": {}
+        },
+        "status": "provisionable"
+      },
+      {
+        "checkType": "pythonRequirements",
+        "detail": {
+          "code": "dependency.detail.pinnedWillBeInstalled",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonRequirements",
+          "params": {}
+        },
+        "foundPaths": [],
+        "guidance": null,
+        "minVersion": null,
+        "name": {
+          "code": "manifest.basaltName.pythonRequirements",
+          "params": {}
+        },
+        "provision": "appManaged",
+        "requirementId": "python-requirements",
+        "simpleLabel": {
+          "code": "dependency.label.pythonRequirements",
+          "params": {}
+        },
+        "status": "provisionable"
+      }
+    ],
+    "dependencyNotes": [],
+    "engineId": "basalt",
+    "facts": {
+      "arch": "x64",
+      "cpuExtensions": [
+        "avx2"
+      ],
+      "cpuModel": null,
+      "diskFreeBytes": null,
+      "gpus": [
+        {
+          "architecture": null,
+          "computeCapability": "8.6",
+          "cudaDriverApi": 13,
+          "driverVersion": "581.42",
+          "index": 0,
+          "memoryFreeBytes": null,
+          "memoryKind": "vram",
+          "memoryTotalBytes": 12884901888,
+          "name": "NVIDIA GeForce RTX 3060",
+          "pciBus": "0000:00:00.0",
+          "unknownReason": null,
+          "vendor": "nvidia"
+        }
+      ],
+      "librarySearchDirectories": [
+        "C:\\ficticio\\cuda\\bin"
+      ],
+      "logicalCores": null,
+      "nvidiaDetectionConclusive": true,
+      "os": "windows",
+      "osName": null,
+      "osVersion": "10.0.26100",
+      "physicalCores": null,
+      "probeNotes": [],
+      "pythonBase": [
+        {
+          "exePath": "C:\\ficticio\\Python312\\python.exe",
+          "source": "knownDirectory",
+          "version": "3.12",
+          "versionEvidence": {
+            "code": "probe.python.dll",
+            "params": {
+              "minor": 12
+            }
+          }
+        }
+      ],
+      "pythonBaseExcluded": [],
+      "ramAvailableBytes": null,
+      "ramSlots": null,
+      "ramTotalBytes": null
+    },
+    "releases": [
+      {
+        "assets": [
+          {
+            "assetName": "basalt-v0.7.1-windows-x64.zip",
+            "dependencies": {
+              "detail": {
+                "code": "compat.dependencies.compatible",
+                "params": {}
+              },
+              "status": "compatible"
+            },
+            "detail": {
+              "code": "compat.asset.matches",
+              "params": {
+                "arch": "x64",
+                "dependencies": {
+                  "code": "compat.dependencies.compatible",
+                  "params": {}
+                },
+                "hardware": {
+                  "code": "compat.hardware.incompatible",
+                  "params": {
+                    "items": [
+                      {
+                        "code": "compat.axis.accelerator",
+                        "params": {
+                          "detail": {
+                            "code": "compat.accelerator.noneMeet",
+                            "params": {
+                              "clauses": [
+                                {
+                                  "code": "compat.gpu.named",
+                                  "params": {
+                                    "clauses": [
+                                      {
+                                        "code": "compat.gpu.capabilityBelow",
+                                        "params": {
+                                          "capability": "8.6",
+                                          "minimum": "12.0"
+                                        }
+                                      }
+                                    ],
+                                    "name": "NVIDIA GeForce RTX 3060"
+                                  }
+                                }
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    ]
+                  }
+                },
+                "os": "Windows"
+              }
+            },
+            "hardware": {
+              "detail": {
+                "code": "compat.hardware.incompatible",
+                "params": {
+                  "items": [
+                    {
+                      "code": "compat.axis.accelerator",
+                      "params": {
+                        "detail": {
+                          "code": "compat.accelerator.noneMeet",
+                          "params": {
+                            "clauses": [
+                              {
+                                "code": "compat.gpu.named",
+                                "params": {
+                                  "clauses": [
+                                    {
+                                      "code": "compat.gpu.capabilityBelow",
+                                      "params": {
+                                        "capability": "8.6",
+                                        "minimum": "12.0"
+                                      }
+                                    }
+                                  ],
+                                  "name": "NVIDIA GeForce RTX 3060"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "status": "incompatible"
+            },
+            "packageIndex": 0,
+            "status": "incompatible"
+          },
+          {
+            "assetName": "basalt-v0.7.1-linux-x64.tar.gz",
+            "dependencies": null,
+            "detail": {
+              "code": "compat.asset.otherPlatform",
+              "params": {
+                "arch": "x64",
+                "machine": {
+                  "code": "compat.machine.known",
+                  "params": {
+                    "arch": "x64",
+                    "os": "Windows"
+                  }
+                },
+                "os": "Linux"
+              }
+            },
+            "hardware": null,
+            "packageIndex": 1,
+            "status": "otherPlatform"
+          },
+          {
+            "assetName": "basalt-v0.7.1-linux-arm64.tar.gz",
+            "dependencies": null,
+            "detail": {
+              "code": "compat.asset.otherPlatform",
+              "params": {
+                "arch": "arm64",
+                "machine": {
+                  "code": "compat.machine.known",
+                  "params": {
+                    "arch": "x64",
+                    "os": "Windows"
+                  }
+                },
+                "os": "Linux"
+              }
+            },
+            "hardware": null,
+            "packageIndex": 2,
+            "status": "otherPlatform"
+          }
+        ],
+        "inRange": true,
+        "installableAnyway": {
+          "assetName": "basalt-v0.7.1-windows-x64.zip",
+          "detail": {
+            "code": "compat.asset.matches",
+            "params": {
+              "arch": "x64",
+              "dependencies": {
+                "code": "compat.dependencies.compatible",
+                "params": {}
+              },
+              "hardware": {
+                "code": "compat.hardware.incompatible",
+                "params": {
+                  "items": [
+                    {
+                      "code": "compat.axis.accelerator",
+                      "params": {
+                        "detail": {
+                          "code": "compat.accelerator.noneMeet",
+                          "params": {
+                            "clauses": [
+                              {
+                                "code": "compat.gpu.named",
+                                "params": {
+                                  "clauses": [
+                                    {
+                                      "code": "compat.gpu.capabilityBelow",
+                                      "params": {
+                                        "capability": "8.6",
+                                        "minimum": "12.0"
+                                      }
+                                    }
+                                  ],
+                                  "name": "NVIDIA GeForce RTX 3060"
+                                }
+                              }
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  ]
+                }
+              },
+              "os": "Windows"
+            }
+          },
+          "packageIndex": 0,
+          "status": "incompatible"
+        },
+        "recommended": null,
+        "releaseId": 471621045,
+        "tag": "v0.7.1",
+        "version": "0.7.1",
+        "versionRecognized": true
+      }
+    ],
+    "requirements": [
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.osMet",
+          "params": {
+            "minimum": "10.0.18362",
+            "version": "10.0.26100"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.windowsOs",
+          "params": {}
+        },
+        "id": "windows-os-minimum",
+        "kind": "osVersion",
+        "note": {
+          "code": "manifest.basaltNote.windowsOs",
+          "params": {}
+        },
+        "status": "met"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.notApplicable",
+          "params": {
+            "machine": {
+              "code": "compat.machine.known",
+              "params": {
+                "arch": "x64",
+                "os": "Windows"
+              }
+            },
+            "scope": {
+              "code": "compat.scope.platform",
+              "params": {
+                "platform": "Linux x64"
+              }
+            }
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.linuxAvx2",
+          "params": {}
+        },
+        "id": "linux-x64-avx2",
+        "kind": "cpuExtension",
+        "note": {
+          "code": "manifest.basaltNote.linuxAvx2",
+          "params": {}
+        },
+        "status": "notApplicable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.librariesFound",
+          "params": {
+            "items": [
+              {
+                "code": "dependency.item.library",
+                "params": {
+                  "directory": "C:\\ficticio\\cuda\\bin",
+                  "file": "cudart64_13.dll"
+                }
+              },
+              {
+                "code": "dependency.item.library",
+                "params": {
+                  "directory": "C:\\ficticio\\cuda\\bin",
+                  "file": "cublas64_13.dll"
+                }
+              }
+            ]
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.cudaLibrariesWindows",
+          "params": {}
+        },
+        "id": "cuda-13-runtime-libraries-windows",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.cudaLibrariesWindows",
+          "params": {}
+        },
+        "status": "met"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.notApplicable",
+          "params": {
+            "machine": {
+              "code": "compat.machine.known",
+              "params": {
+                "arch": "x64",
+                "os": "Windows"
+              }
+            },
+            "scope": {
+              "code": "compat.scope.platform",
+              "params": {
+                "platform": "Linux"
+              }
+            }
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.cudaLibrariesLinux",
+          "params": {}
+        },
+        "id": "cuda-13-runtime-libraries-linux",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.cudaLibrariesLinux",
+          "params": {}
+        },
+        "status": "notApplicable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.pythonFoundOne",
+          "params": {
+            "minimum": "3.12",
+            "paths": "C:\\ficticio\\Python312\\python.exe",
+            "versions": "3.12"
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonBase",
+          "params": {}
+        },
+        "id": "python-base",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.pythonBase",
+          "params": {}
+        },
+        "status": "met"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.venvWillBePrepared",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonVenv",
+          "params": {}
+        },
+        "id": "python-venv",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.pythonVenv",
+          "params": {}
+        },
+        "status": "preparable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "dependency.detail.pinnedWillBeInstalled",
+          "params": {}
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.pythonRequirements",
+          "params": {}
+        },
+        "id": "python-requirements",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.pythonRequirements",
+          "params": {}
+        },
+        "status": "preparable"
+      },
+      {
+        "assumed": false,
+        "detail": {
+          "code": "compat.requirement.notApplicable",
+          "params": {
+            "machine": {
+              "code": "compat.machine.known",
+              "params": {
+                "arch": "x64",
+                "os": "Windows"
+              }
+            },
+            "scope": {
+              "code": "compat.scope.platform",
+              "params": {
+                "platform": "Linux"
+              }
+            }
+          }
+        },
+        "evidenceSource": {
+          "code": "manifest.basaltSource.glibc",
+          "params": {}
+        },
+        "id": "linux-glibc-libstdcxx",
+        "kind": "runtimeDependency",
+        "note": {
+          "code": "manifest.basaltNote.glibc",
+          "params": {}
+        },
+        "status": "notApplicable"
+      }
+    ],
+    "schemaVersion": 1
+  }
+]

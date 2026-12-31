@@ -1,0 +1,135 @@
+[
+  {
+    "present": false,
+    "state": "stopped",
+    "generation": null,
+    "profileId": null,
+    "engine": null,
+    "port": null,
+    "url": null,
+    "checkedAtMs": 1700000000000,
+    "httpStatus": null,
+    "identity": "notChecked",
+    "serviceVerified": false,
+    "models": [],
+    "errorCode": null,
+    "error": null
+  },
+  {
+    "present": true,
+    "state": "ready",
+    "generation": 1,
+    "profileId": "perfil-gestionado",
+    "engine": "basalt",
+    "port": 45100,
+    "url": "http://127.0.0.1:45100/v1/models",
+    "checkedAtMs": 1700000000000,
+    "httpStatus": 200,
+    "identity": "verified",
+    "serviceVerified": true,
+    "models": [
+      {
+        "id": "modelo-a",
+        "created": 1795899167,
+        "ownedBy": "basalt",
+        "status": "loaded",
+        "asleep": false,
+        "contextTokens": 1024,
+        "inputModalities": null,
+        "outputModalities": null
+      },
+      {
+        "id": "modelo-b",
+        "created": null,
+        "ownedBy": "basalt",
+        "status": null,
+        "asleep": null,
+        "contextTokens": null,
+        "inputModalities": null,
+        "outputModalities": null
+      }
+    ],
+    "errorCode": null,
+    "error": null
+  },
+  {
+    "present": true,
+    "state": "ready",
+    "generation": 1,
+    "profileId": "perfil-gestionado",
+    "engine": "basalt",
+    "port": 45100,
+    "url": "http://127.0.0.1:45100/v1/models",
+    "checkedAtMs": 1700000000000,
+    "httpStatus": null,
+    "identity": "notChecked",
+    "serviceVerified": false,
+    "models": [],
+    "errorCode": "portNotOwned",
+    "error": {
+      "code": "supervisor.service.portNotOwnedYet",
+      "params": {
+        "port": 45100
+      }
+    }
+  },
+  {
+    "present": true,
+    "state": "ready",
+    "generation": 1,
+    "profileId": "perfil-gestionado",
+    "engine": "basalt",
+    "port": 45100,
+    "url": "http://127.0.0.1:45100/v1/models",
+    "checkedAtMs": 1700000000000,
+    "httpStatus": 200,
+    "identity": "mismatch",
+    "serviceVerified": false,
+    "models": [],
+    "errorCode": "notBasalt",
+    "error": {
+      "code": "supervisor.service.notBasalt",
+      "params": {}
+    }
+  },
+  {
+    "present": true,
+    "state": "ready",
+    "generation": 1,
+    "profileId": "perfil-gestionado",
+    "engine": "basalt",
+    "port": 45100,
+    "url": "http://127.0.0.1:45100/v1/models",
+    "checkedAtMs": 1700000000000,
+    "httpStatus": null,
+    "identity": "notChecked",
+    "serviceVerified": false,
+    "models": [],
+    "errorCode": "invalidJson",
+    "error": {
+      "code": "engine.error.invalidJson",
+      "params": {}
+    }
+  },
+  {
+    "present": true,
+    "state": "ready",
+    "generation": 1,
+    "profileId": "perfil-gestionado",
+    "engine": "basalt",
+    "port": 45100,
+    "url": "http://127.0.0.1:45100/v1/models",
+    "checkedAtMs": 1700000000000,
+    "httpStatus": 500,
+    "identity": "notChecked",
+    "serviceVerified": false,
+    "models": [],
+    "errorCode": "httpStatus",
+    "error": {
+      "code": "engine.error.httpStatus",
+      "params": {
+        "code": 500
+      }
+    }
+  }
+]

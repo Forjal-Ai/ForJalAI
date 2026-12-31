@@ -1,0 +1,132 @@
+{
+  "installations": [
+    {
+      "id": "app-basalt-0123456789abcdef",
+      "engineId": "basalt",
+      "exePath": "C:\\ficticio\\engines\\basalt\\0.7.2\\bin\\basalt.exe",
+      "version": "0.7.2",
+      "versionBasis": "known",
+      "platform": "windows",
+      "verification": "exeExists",
+      "compatibility": "unknown",
+      "source": "appInstallation"
+    },
+    {
+      "id": "det-basalt-0000000000000001",
+      "engineId": "basalt",
+      "exePath": "C:\\ficticio\\borrado\\basalt.exe",
+      "version": null,
+      "versionBasis": "unknown",
+      "platform": "windows",
+      "verification": "exeMissing",
+      "compatibility": "unknown",
+      "source": "profile"
+    },
+    {
+      "id": "det-basalt-0000000000000002",
+      "engineId": "basalt",
+      "exePath": "C:\\ficticio\\conocidos\\basalt-v0.5.7\\bin\\basalt.exe",
+      "version": "0.5.7",
+      "versionBasis": "inferred",
+      "platform": "windows",
+      "verification": "exeExists",
+      "compatibility": "unknown",
+      "source": "knownDirectory"
+    }
+  ],
+  "warnings": [
+    {
+      "source": "userDirectory",
+      "path": null,
+      "code": "invalidUserDirectory",
+      "message": {
+        "code": "discovery.warning.userFolderEmpty",
+        "params": {}
+      }
+    },
+    {
+      "source": "userDirectory",
+      "path": "carpeta\\relativa",
+      "code": "invalidUserDirectory",
+      "message": {
+        "code": "discovery.warning.userFolderRelative",
+        "params": {
+          "path": "carpeta\\relativa"
+        }
+      }
+    },
+    {
+      "source": "userDirectory",
+      "path": "\\\\servidor\\motores",
+      "code": "networkDirectorySkipped",
+      "message": {
+        "code": "discovery.warning.userFolderNetwork",
+        "params": {
+          "path": "\\\\servidor\\motores"
+        }
+      }
+    },
+    {
+      "source": "userDirectory",
+      "path": null,
+      "code": "tooManyUserDirectories",
+      "message": {
+        "code": "discovery.warning.userFolderCapped",
+        "params": {
+          "limit": 16
+        }
+      }
+    },
+    {
+      "source": "appInstallation",
+      "path": "C:\\ficticio\\engines\\motor-prueba\\1.0.0",
+      "code": "engineNotRegistered",
+      "message": {
+        "code": "discovery.warning.receiptNotInstallable",
+        "params": {
+          "path": "C:\\ficticio\\engines\\motor-prueba\\1.0.0"
+        }
+      }
+    },
+    {
+      "source": "profile",
+      "path": "C:\\ficticio\\otro\\programa.exe",
+      "code": "exeNameNotRecognized",
+      "message": {
+        "code": "discovery.warning.profileNotAnEngine",
+        "params": {
+          "path": "C:\\ficticio\\otro\\programa.exe"
+        }
+      }
+    },
+    {
+      "source": "profile",
+      "path": "\\\\servidor\\motores\\basalt.exe",
+      "code": "outsideScope",
+      "message": {
+        "code": "discovery.warning.profileOutsideScope",
+        "params": {
+          "path": "\\\\servidor\\motores\\basalt.exe",
+          "reason": {
+            "code": "scope.reason.network",
+            "params": {}
+          }
+        }
+      }
+    },
+    {
+      "source": "userDirectory",
+      "path": "C:\\ficticio\\archivo.txt",
+      "code": "directoryUnreadable",
+      "message": {
+        "code": "discovery.warning.directoryNotRead",
+        "params": {
+          "error": "system error (os error 267)",
+          "path": "C:\\ficticio\\archivo.txt"
+        }
+      }
+    }
+  ],
+  "scannedAtMs": 1700000000000,
+  "truncated": false
+}

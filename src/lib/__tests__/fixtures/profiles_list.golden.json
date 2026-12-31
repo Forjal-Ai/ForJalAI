@@ -1,0 +1,53 @@
+{
+  "basalt": [
+    {
+      "createdAtMs": 1,
+      "origin": "external",
+      "profile": {
+        "exePath": "C:\\app\\engines\\basalt\\0.7.2\\bin\\basalt.exe",
+        "expertCache": {
+          "mode": "auto"
+        },
+        "gpu": {
+          "kind": "auto"
+        },
+        "gpuMode": null,
+        "gpuShare": [],
+        "id": "perfil",
+        "kv": "int8",
+        "kvResident": 0,
+        "maxContext": 32768,
+        "modelPath": "E:\\suelto\\c.basalt",
+        "name": "Perfil",
+        "parallel": 1,
+        "peerReserveMib": 0,
+        "port": 8099,
+        "pythonPath": null,
+        "ramReserveMib": 0,
+        "residentExperts": false,
+        "slotFullContext": false,
+        "vramReserveMib": 0
+      },
+      "schemaVersion": 1,
+      "updatedAtMs": 2
+    }
+  ],
+  "strata": [
+    {
+      "createdAtMs": 1,
+      "origin": "app",
+      "profile": {
+        "contextTokens": 32768,
+        "family": "qwen36",
+        "id": "strata-1",
+        "installRoot": "C:\\app\\engines\\strata\\0.2.29",
+        "model": "UD-Q4_K_XL",
+        "name": "Strata",
+        "port": 8100,
+        "runConfig": "C:\\datos\\Strata\\install\\strata-a.json"
+      },
+      "schemaVersion": 1,
+      "updatedAtMs": 2
+    }
+  ]
+}

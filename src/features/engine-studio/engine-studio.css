@@ -1,0 +1,1746 @@
+/* Engine Studio (Fase 2.0) — referencias exclusivas a tokens. */
+
+.law-engine {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-4);
+}
+
+.law-engine__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+}
+
+.law-engine__field-label {
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+.law-engine__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-2);
+}
+
+/* T1.5A (corrección) — progreso de la instalación en curso: texto de fase
+ * (datos reales del backend) + medidor de bytes de descarga + cancelación. */
+.law-engine__install-progress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  width: 100%;
+  min-width: 180px;
+}
+
+.law-engine__install-progress-text {
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+.law-engine__install-meter {
+  width: 100%;
+  height: 6px;
+}
+
+.law-engine__status {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--law-space-4) var(--law-space-5);
+  margin: var(--law-space-4) 0 0;
+}
+
+.law-engine__status-item dt {
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+.law-engine__status-item dd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.law-engine__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  margin: var(--law-space-3) 0 0;
+  padding: 10px var(--law-space-3);
+  border: 1px solid color-mix(in srgb, var(--law-danger) 35%, transparent);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-danger-soft);
+  color: var(--law-danger-text);
+  font-size: 0.875rem;
+}
+
+.law-engine__hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  margin: var(--law-space-3) 0 0;
+  padding: 10px var(--law-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+}
+
+:is(.law-engine__hint, .law-engine__error, .law-supervisor__hint) > svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+/* ── Editor de perfiles (Fase 2.1E.1) — solo tokens ── */
+
+.law-profiles__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+}
+
+.law-profiles__toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--law-space-3);
+  flex-wrap: wrap;
+}
+
+.law-profiles__select {
+  min-width: 240px;
+  flex: 1 1 240px;
+  max-width: 420px;
+}
+
+.law-profiles__select--invalid .law-select__control {
+  border-color: var(--law-danger);
+}
+
+.law-profiles__buttons {
+  display: flex;
+  gap: var(--law-space-2);
+  flex-wrap: wrap;
+}
+
+.law-profiles__id {
+  margin: var(--law-space-3) 0 0;
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+.law-profiles__id code {
+  font-family: var(--law-font-mono);
+  color: var(--law-text);
+}
+
+.law-profiles__banner {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  flex-wrap: wrap;
+  margin: var(--law-space-3) 0 0;
+  padding: var(--law-space-2) var(--law-space-3);
+  border: 1px solid color-mix(in srgb, var(--law-warning) 40%, transparent);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-warning-soft);
+  color: var(--law-text);
+  font-size: var(--law-text-sm);
+}
+
+.law-profiles__banner--danger {
+  border-color: color-mix(in srgb, var(--law-danger) 40%, transparent);
+  background-color: var(--law-danger-soft);
+}
+
+.law-profiles__banner-actions {
+  display: flex;
+  gap: var(--law-space-2);
+  margin-left: auto;
+}
+
+.law-profiles__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--law-space-4) var(--law-space-3);
+  margin-top: var(--law-space-4);
+}
+
+.law-profiles__field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+}
+
+.law-profiles__field--wide {
+  grid-column: 1 / -1;
+}
+
+.law-profiles__field-label {
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+.law-profiles__input {
+  width: 100%;
+  min-height: 36px;
+  background-color: var(--law-surface-raised);
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-md);
+  padding: 0 var(--law-space-3);
+  color: var(--law-text);
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  transition: border-color var(--law-duration-fast) var(--law-ease);
+}
+
+.law-profiles__input:hover,
+.law-profiles__input:focus {
+  border-color: var(--law-text-muted);
+  outline: none;
+}
+
+.law-profiles__input--invalid,
+.law-profiles__input--invalid:focus {
+  border-color: var(--law-danger);
+}
+
+.law-profiles__advanced {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  margin-top: var(--law-space-3);
+  padding-top: var(--law-space-3);
+  border-top: 1px solid var(--law-border);
+}
+
+.law-profiles__advanced .law-profiles__grid {
+  margin-top: 0;
+}
+
+.law-profiles__hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  margin: var(--law-space-3) 0 0;
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+/* Pista dentro de un campo: sin margen superior para no agrandar el bloque. */
+.law-profiles__field .law-profiles__hint {
+  margin-top: 0;
+}
+
+.law-profiles__msg {
+  display: block;
+  font-size: var(--law-text-sm);
+}
+
+.law-profiles__msg--error {
+  color: var(--law-danger-text);
+}
+
+.law-profiles__msg--warning {
+  color: var(--law-warning-text);
+}
+
+/* ── 2.1E.1A: agrupación, rutas y foco de teclado — solo tokens ── */
+
+/* Título de grupo dentro de la rejilla: ocupa toda la fila y separa secciones
+ * sin añadir tarjetas ni encabezados duplicados. */
+.law-profiles__section-title {
+  grid-column: 1 / -1;
+  margin: var(--law-space-2) 0 0;
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--law-text);
+}
+
+/* Primer título del bloque: sin divisor superior. */
+.law-profiles__grid > .law-profiles__section-title:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
+.law-profiles__path-row {
+  display: flex;
+  gap: var(--law-space-2);
+  align-items: stretch;
+}
+
+.law-profiles__path-row .law-profiles__input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.law-profiles__path-actions {
+  display: flex;
+  gap: var(--law-space-2);
+  margin-top: var(--law-space-1);
+}
+
+/* Estado de la autodetección de Python: verde=verificado en disco,
+ * ámbar=derivado pero no encontrado, neutro=informativo. */
+.law-profiles__path-status {
+  display: block;
+  font-size: var(--law-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.law-profiles__path-status--ok {
+  color: var(--law-success-text);
+}
+
+.law-profiles__path-status--warn {
+  color: var(--law-warning-text);
+}
+
+.law-profiles__path-status--info {
+  color: var(--law-text-muted);
+}
+
+/* Foco visible para navegación por teclado (los campos propios no lo dibujan). */
+.law-profiles__input:focus-visible {
+  outline: 2px solid var(--law-focus);
+  outline-offset: 1px;
+}
+
+/* ── Supervisor de procesos (Fase 2.1E.2A) — solo tokens ── */
+
+/* Encabezado de la tarjeta: badge de estado junto al botón de actualizar,
+ * alineados y con salto de línea si el espacio no basta. */
+.law-supervisor .law-card__actions {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.law-supervisor__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--law-space-4) var(--law-space-5);
+  margin: var(--law-space-4) 0 0;
+}
+.law-supervisor__grid dt {
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+.law-supervisor__grid dd {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Contadores acumulados del supervisor: misma rejilla que los datos de
+ * estado, pero separada por su propio divisor. */
+.law-supervisor__counters {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--law-space-4) var(--law-space-5);
+  margin: var(--law-space-4) 0 0;
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+}
+
+/* T1.7B-3: bloque del servicio de Strata en marcha (motor, modelo, puerto
+ * y estado): misma rejilla que los datos de estado, con su propio divisor. */
+.law-supervisor__strata {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: var(--law-space-4) var(--law-space-5);
+  margin: var(--law-space-4) 0 0;
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+}
+
+/* Fila de control (Fase 2.1E.2B): selección del perfil y órdenes, alineadas
+ * al pie para que el botón no quede flotando sobre la etiqueta del select. */
+.law-supervisor__controls {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--law-space-2);
+  flex-wrap: wrap;
+  margin-top: var(--law-space-3);
+}
+
+/* Rechazo de una orden de control: caja de peligro con el código estable y,
+ * cuando aplica, los hallazgos del perfil que lo motivaron. */
+.law-supervisor__error {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  margin-top: var(--law-space-3);
+  padding: 10px var(--law-space-3);
+  border: 1px solid color-mix(in srgb, var(--law-danger) 35%, transparent);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-danger-soft);
+  color: var(--law-danger-text);
+  font-size: 0.875rem;
+}
+
+.law-supervisor__error > p {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  margin: 0;
+}
+
+.law-supervisor__error code,
+.law-supervisor__issues code {
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-xs);
+}
+
+/* Hallazgos de validación (rechazo de orden o perfil inválido). */
+.law-supervisor__issues {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--law-text-sm);
+}
+
+.law-supervisor__issues li {
+  display: flex;
+  align-items: baseline;
+  gap: var(--law-space-2);
+  flex-wrap: wrap;
+  padding: var(--law-space-1) var(--law-space-2);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+  color: var(--law-text);
+}
+
+/* Confirmación de arranque: decisión explícita antes de ocupar VRAM/RAM. */
+.law-supervisor__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  margin-top: var(--law-space-3);
+  padding: var(--law-space-4);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+  font-size: 0.875rem;
+}
+
+.law-supervisor__confirm p {
+  margin: 0;
+}
+
+/* Por qué va a ir despacio: es lo que hay que leer, no una nota (decisión 199). */
+.law-slow-start__why {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  line-height: 1.5;
+}
+.law-slow-start__why > svg {
+  flex: none;
+  margin-top: 3px;
+}
+.law-guided__buttons > .law-programs {
+  flex: 1 0 100%;
+}
+
+/* Aviso neutro/informativo del panel (validación, sondeo agotado…). */
+.law-supervisor__hint {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  margin: var(--law-space-3) 0 0;
+  padding: 10px var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+}
+
+.law-supervisor__hint code {
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-xs);
+}
+
+/* ── Versiones instaladas ── */
+
+/* Carpetas personalizadas elegidas en el diálogo seguro: fila por carpeta
+ * con su botón de quitar, sin heredar el estilo de los campos de perfil. */
+/* Avisos parciales del descubrimiento: no descartan candidatos, se listan
+ * con su procedencia. */
+.law-engine__warnings {
+  margin-top: var(--law-space-3);
+}
+
+/* Resumen sencillo + botón de detalles: el resumen nunca se oculta (no se
+ * tapan errores relevantes), los detalles técnicos se aplazan. */
+.law-engine__warnings-summary {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--law-space-2);
+  flex-wrap: wrap;
+}
+
+/* Aviso (T6, D8): borde y fondo ámbar; el icono, en global.css. */
+.law-engine__hint--notice {
+  border-color: color-mix(in srgb, var(--law-warning) 40%, transparent);
+  background-color: var(--law-warning-soft);
+}
+.law-engine__hint--notice::before {
+  background-color: var(--law-warning-text);
+}
+
+.law-engine__warnings-summary .law-engine__hint {
+  flex: 1 1 320px;
+  margin-top: 0;
+}
+
+.law-engine__warnings ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+  margin: var(--law-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+.law-engine__warnings li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+}
+
+/* Detalles técnicos del aviso (código estable y ruta): línea aparte y en
+ * tipografía mono, sin competir con el mensaje legible. */
+.law-engine__warning-detail {
+  display: block;
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-xs);
+  overflow-wrap: anywhere;
+}
+
+/* ── Catálogo remoto de motores (T1.3) — solo tokens ── */
+
+/* Paquetes de una versión (modo avanzado, T1.8): el recomendado para este
+ * equipo y, plegada, la lista completa (una línea por paquete con su
+ * nombre, tamaño y digest truncado; el completo viaja en el `title`). */
+.law-engine__catalog-packages {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--law-space-1);
+  font-size: var(--law-text-sm);
+  overflow-wrap: anywhere;
+}
+
+.law-engine__catalog-recommended {
+  margin: 0;
+}
+
+.law-engine__catalog-packages ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-family: var(--law-font-mono);
+}
+
+.law-engine__catalog-digest {
+  color: var(--law-text-muted);
+}
+
+/* Sección de posibles actualizaciones: encabezado propio y lista con la
+ * ruta de la instalación en mono y el veredicto comparable en texto. */
+.law-engine__catalog-updates {
+  margin-top: var(--law-space-5);
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+}
+
+.law-engine__catalog-updates-title {
+  margin: 0 0 var(--law-space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.law-engine__catalog-updates-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  margin: var(--law-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--law-text-sm);
+}
+
+.law-engine__catalog-updates-list li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+  padding: 10px var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+}
+
+.law-engine__catalog-updates-path {
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-xs);
+  color: var(--law-text-muted);
+  overflow-wrap: anywhere;
+}
+
+/* ── Compatibilidad con este equipo (T1.4A) — solo tokens ── */
+
+/* Sección de compatibilidad del catálogo conservado con este equipo:
+ * encabezado propio, lista de releases recomendadas y lista de requisitos
+ * del manifiesto con su estado (misma language visual que las secciones de
+ * arriba: tarjetas con borde y superficie elevada). */
+.law-engine__compat {
+  margin-top: var(--law-space-5);
+  padding-top: var(--law-space-4);
+  border-top: 1px solid var(--law-border);
+}
+
+.law-engine__compat-title {
+  margin: 0 0 var(--law-space-2);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.law-engine__compat-subtitle {
+  margin: var(--law-space-4) 0 var(--law-space-1);
+  font-size: var(--law-text-sm);
+  font-weight: 600;
+  color: var(--law-text-muted);
+}
+
+.law-engine__compat-releases,
+.law-engine__compat-requirements {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  margin: var(--law-space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--law-text-sm);
+}
+
+.law-engine__compat-releases li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--law-space-1) var(--law-space-3);
+  padding: 10px var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+}
+
+.law-engine__compat-release-version {
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-xs);
+  color: var(--law-text-muted);
+}
+
+.law-engine__compat-release-asset {
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-xs);
+  overflow-wrap: anywhere;
+}
+
+.law-engine__compat-requirements li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--law-space-2);
+  padding: 10px var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+}
+
+.law-engine__compat-requirement-text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+  flex: 1 1 240px;
+}
+
+/* T1.6 — Configuración guiada «Configurar y arrancar» (asistente de 3
+ * pasos). Referencias exclusivas a tokens. */
+
+.law-guided__steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-2) var(--law-space-5);
+  list-style: none;
+  margin: 0 0 var(--law-space-5);
+  padding: 0;
+  font-size: 0.875rem;
+  color: var(--law-text-muted);
+}
+
+.law-guided__steps li {
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--law-border-strong);
+}
+
+.law-guided__steps li.is-active {
+  border-bottom-color: var(--law-primary-text);
+  color: var(--law-text);
+  font-weight: 600;
+}
+
+.law-guided__steps li.is-done {
+  border-bottom-color: var(--law-success);
+  color: var(--law-text);
+}
+
+.law-guided__step {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-4);
+}
+
+.law-guided__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  max-height: 260px;
+  overflow-y: auto;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.law-guided__list legend {
+  margin-bottom: var(--law-space-2);
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.law-guided__option {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.law-guided__option input {
+  margin-top: 3px;
+}
+
+/* En una lista, cada opción es una tarjeta que se marca. */
+:is(.law-guided__list, .law-start__group) .law-guided__option {
+  padding: 10px var(--law-space-3);
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-md);
+  transition:
+    background-color var(--law-duration-fast) var(--law-ease),
+    border-color var(--law-duration-fast) var(--law-ease);
+}
+:is(.law-guided__list, .law-start__group) .law-guided__option:hover {
+  background-color: var(--law-surface-hover);
+}
+:is(.law-guided__list, .law-start__group) .law-guided__option:has(input:checked) {
+  border-color: var(--law-primary-text);
+  background-color: var(--law-primary-soft);
+}
+/* El anillo del teclado, en la tarjeta entera (hacia dentro: la lista recorta
+ * lo que se sale). */
+:is(.law-guided__list, .law-start__group) .law-guided__option:has(input:focus-visible) {
+  outline: 2px solid var(--law-focus);
+  outline-offset: -2px;
+}
+:is(.law-guided__list, .law-start__group) .law-guided__option input:focus-visible {
+  outline: none;
+}
+
+.law-guided__option--custom {
+  cursor: default;
+}
+
+.law-guided__option small {
+  color: var(--law-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.law-guided__buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-2);
+  align-items: center;
+}
+
+.law-guided__setup {
+  margin-bottom: var(--law-space-4);
+}
+
+.law-guided__simple {
+  margin: 0;
+  padding-inline-start: var(--law-space-5);
+  list-style: disc;
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  font-size: 0.875rem;
+}
+
+.law-guided__entries {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.law-guided__entry {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--law-space-3) 0;
+  border-top: 1px solid var(--law-border);
+}
+
+.law-guided__entry:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.law-guided__entry-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--law-space-2);
+}
+
+.law-guided__entry-label {
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.law-guided__entry-value {
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.law-guided__entry-explanation {
+  margin: 0;
+  font-size: var(--law-text-sm);
+}
+
+.law-guided__entry-evidence {
+  margin: 0;
+  font-size: var(--law-text-xs);
+  color: var(--law-text-muted);
+}
+
+/* T1.6B: reparto de memoria en 3 niveles (modo avanzado). */
+.law-guided__plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  margin-top: var(--law-space-3);
+  padding: var(--law-space-3) var(--law-space-4);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+}
+
+.law-guided__issues {
+  margin: 0;
+  padding-inline-start: var(--law-space-4);
+  font-size: var(--law-text-sm);
+}
+
+.law-guided__detail {
+  font-size: var(--law-text-sm);
+}
+
+.law-guided__detail ul {
+  margin: var(--law-space-2) 0 0;
+  padding-inline-start: var(--law-space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+}
+
+/* T1.7B-3: paso 2 de Strata (catálogo documentado + descarga confirmada)
+ * y fase de descarga. Referencias exclusivas a tokens. */
+.law-guided__catalog {
+  gap: var(--law-space-3);
+  /* T3b (fallo de pantalla visto en la app): el catálogo tiene decenas de
+   * tarjetas; con el tope de 260 px de las listas de opciones se veía por
+   * una ventanita (una tarjeta y el pie de otra, que parecía vacía). Crece
+   * con la página, sin desplazamiento propio. */
+  max-height: none;
+  overflow: visible;
+}
+
+.law-guided__catalog-row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  padding: var(--law-space-3) var(--law-space-4);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+}
+
+.law-guided__download {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  padding: var(--law-space-4);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+  font-size: 0.875rem;
+}
+
+.law-guided__download p {
+  margin: 0;
+}
+
+/* T6: el motor elegido en el desplegable, con sus pestañas, y lo pendiente de
+ * los demás. Referencias exclusivas a tokens. */
+.law-engines__row {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-4);
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-lg);
+  background-color: var(--law-surface);
+  box-shadow: inset 0 1px 0 var(--law-edge);
+}
+.law-engines__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--law-space-3);
+}
+.law-engines__select {
+  flex: 0 1 260px;
+}
+.law-engines__facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-2) var(--law-space-3);
+  min-height: 38px;
+  font-size: 0.875rem;
+  color: var(--law-text-muted);
+}
+/* Lo de cada pestaña ya está dentro del panel: sin otra tarjeta alrededor. */
+.law-engines__row .law-card {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.law-engines__overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+}
+.law-engines__others {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  margin: var(--law-space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+  color: var(--law-text-muted);
+}
+.law-engines__others li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-2);
+  padding: var(--law-space-2) var(--law-space-2) var(--law-space-2) var(--law-space-4);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+}
+.law-engines__row .law-engine__hint {
+  margin: 0;
+}
+
+.law-engines__confirm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  padding: var(--law-space-4);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+  font-size: 0.875rem;
+}
+.law-engines__confirm p {
+  margin: 0;
+}
+.law-engines__confirm ul {
+  margin: 0;
+  padding-left: var(--law-space-5);
+  list-style: disc;
+}
+
+/* Perfiles guardados que no se pueden leer. */
+.law-unreadable > ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-4);
+  padding: 0;
+  font-size: var(--law-text-sm);
+  list-style: none;
+}
+.law-unreadable li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  overflow-wrap: anywhere;
+}
+
+.law-engines__versions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-6);
+}
+
+.law-engine__installed {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+}
+.law-engine__installed-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.law-engine__installed-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-1) var(--law-space-3);
+  padding: 10px 10px 10px var(--law-space-4);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+}
+
+/* T1.8: secciones plegables de Avanzado, paginación y registros.
+ * Referencias exclusivas a tokens. */
+.law-section {
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-lg);
+  background-color: var(--law-surface);
+}
+
+.law-section__toggle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--law-space-1) var(--law-space-2);
+  width: 100%;
+  padding: var(--law-space-4) 20px;
+  border: 0;
+  border-radius: var(--law-radius-lg);
+  background: none;
+  color: var(--law-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.law-section__toggle:hover .law-section__title {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.law-section__toggle:focus-visible {
+  outline: 2px solid var(--law-focus);
+  outline-offset: -2px;
+}
+
+.law-section__title {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.law-section__summary {
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+.law-section__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-5);
+  padding: 0 20px 20px;
+}
+
+.law-pager {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--law-space-3);
+  margin-top: var(--law-space-3);
+}
+
+.law-pager__status {
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+.law-supervisor__running {
+  margin: 0;
+  align-self: center;
+  font-weight: 600;
+}
+
+.law-run-logs__lines {
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-xs);
+  overflow-wrap: anywhere;
+}
+
+/* T1.8 (ajustes 11 y 12) — «Perfiles guardados»: grupos por motor, una
+ * línea por perfil y detalle plegado. */
+.law-profiles-overview__group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-2);
+}
+
+.law-profiles-overview__group + .law-profiles-overview__group {
+  margin-top: var(--law-space-5);
+}
+
+.law-profiles-overview__engine {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  margin: 0;
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.law-profiles-overview__list {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+}
+
+.law-profiles-overview__row + .law-profiles-overview__row {
+  border-top: 1px solid var(--law-border);
+}
+
+.law-profiles-overview__line {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--law-space-1) var(--law-space-2);
+  width: 100%;
+  padding: 10px var(--law-space-3);
+  border: 0;
+  border-radius: var(--law-radius-md);
+  background: none;
+  color: var(--law-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.law-profiles-overview__line:hover {
+  background-color: var(--law-surface-raised);
+}
+
+.law-profiles-overview__line:focus-visible {
+  outline: 2px solid var(--law-focus);
+  outline-offset: -2px;
+}
+
+.law-profiles-overview__model {
+  font-weight: 600;
+}
+
+.law-profiles-overview__facts {
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+.law-profiles-overview__detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  padding: var(--law-space-1) var(--law-space-3) var(--law-space-4);
+}
+
+.law-profiles-overview__detail > .law-button {
+  align-self: flex-start;
+}
+
+.law-profiles-overview__detail code,
+.law-profiles-overview__plan code {
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-xs);
+  overflow-wrap: anywhere;
+}
+
+.law-profiles-overview__plan {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  margin-bottom: var(--law-space-4);
+  padding: var(--law-space-4);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background-color: var(--law-surface-raised);
+}
+
+.law-profiles-overview__plan p,
+.law-profiles-overview__plan ul {
+  margin: 0;
+}
+
+/* T6: la lista de perfiles y su editor se turnan; el que aparece recibe el
+ * foco. */
+.law-profiles__anchor:focus {
+  outline: none;
+}
+.law-profiles__anchor:focus-visible {
+  outline: 2px solid var(--law-focus);
+  outline-offset: var(--law-space-1);
+  border-radius: var(--law-radius-md);
+}
+.law-profiles__back,
+.law-profiles__pending {
+  margin: 0 0 var(--law-space-2);
+}
+
+/* ── Ajustes finos de un perfil (decisión 107) — solo tokens ── */
+/* Columnas más anchas: las opciones son frases. */
+.law-tuning__grid {
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+
+.law-tuning__title {
+  margin: 0;
+  font-size: var(--law-text-md);
+}
+
+.law-tuning__reset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-3);
+  font-size: var(--law-text-sm);
+}
+
+.law-tuning__notice {
+  display: flex;
+  gap: var(--law-space-2);
+  margin: 0 0 var(--law-space-3);
+  padding: var(--law-space-3);
+  border-radius: var(--law-radius-md);
+  color: var(--law-warning-text);
+  background-color: var(--law-warning-soft);
+  font-size: var(--law-text-sm);
+}
+
+.law-tuning__notice svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.law-tuning__sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-1);
+}
+
+.law-tuning__size {
+  padding: var(--law-space-1) var(--law-space-2);
+  background-color: var(--law-surface-raised);
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-sm);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  cursor: pointer;
+}
+
+.law-tuning__size:hover {
+  border-color: var(--law-text-muted);
+}
+
+.law-tuning__size[aria-pressed="true"] {
+  border-color: var(--law-primary);
+  color: var(--law-text);
+}
+
+.law-tuning__size:focus-visible {
+  outline: 2px solid var(--law-focus);
+  outline-offset: 1px;
+}
+
+.law-tuning__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.law-tuning__card {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  font-size: var(--law-text-sm);
+}
+
+.law-tuning__note {
+  font-size: var(--law-text-sm);
+  font-weight: 600;
+}
+
+/* ── Reparto propuesto (llama.cpp) ── */
+.law-split {
+  display: grid;
+  gap: var(--law-space-4);
+  margin: var(--law-space-4) 0;
+  padding: 20px;
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-lg);
+  background: linear-gradient(var(--law-primary-soft), transparent 120px) var(--law-surface);
+  font-size: var(--law-text-sm);
+  scroll-margin-top: var(--law-space-4);
+}
+.law-split p {
+  margin: 0;
+}
+
+.law-split__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--law-space-1) var(--law-space-4);
+}
+.law-split__intro {
+  color: var(--law-text-muted);
+}
+.law-split .law-split__intro {
+  margin-top: var(--law-space-1);
+}
+.law-split__head > small {
+  grid-column: 1 / -1;
+  margin: 0;
+}
+.law-split__done {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  padding: var(--law-space-3) var(--law-space-4);
+  border: 1px solid color-mix(in srgb, var(--law-success) 40%, transparent);
+  border-radius: var(--law-radius-md);
+  background: var(--law-success-soft);
+}
+.law-split__done > svg {
+  flex: none;
+  color: var(--law-success-text);
+}
+
+.law-split__answer {
+  display: grid;
+  gap: var(--law-space-4);
+}
+
+/* La respuesta, en una línea. */
+.law-split__verdict {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-3);
+  padding: var(--law-space-4);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+}
+.law-split__verdict > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--law-neon-text);
+}
+.law-split__verdict--ok > svg {
+  color: var(--law-success-text);
+}
+.law-split__verdict--warning {
+  border-color: color-mix(in srgb, var(--law-warning) 45%, transparent);
+  background: var(--law-warning-soft);
+}
+.law-split__verdict--warning > svg {
+  color: var(--law-warning-text);
+}
+.law-split__verdict p + p {
+  margin-top: 2px;
+  color: var(--law-text-muted);
+}
+.law-split__headline {
+  font-size: var(--law-text-lg);
+  font-weight: 650;
+}
+
+/* Lo de ahora y lo propuesto, uno al lado del otro. */
+.law-split__sides {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--law-space-3);
+}
+.law-split__side {
+  display: grid;
+  align-content: start;
+  gap: var(--law-space-3);
+  padding: var(--law-space-4);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface-raised);
+}
+.law-split__side--proposed {
+  border-color: var(--law-primary);
+}
+.law-split__side-name {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  font-weight: 600;
+}
+.law-split__side--proposed > .law-split__side-name {
+  color: var(--law-primary-text);
+}
+.law-split__share {
+  color: var(--law-text-muted);
+}
+.law-split__share > strong {
+  color: var(--law-text);
+  font-family: var(--law-font-display);
+  font-size: var(--law-text-xl);
+  font-weight: 650;
+}
+.law-split__change {
+  margin-left: var(--law-space-2);
+  padding: 1px var(--law-space-2);
+  border-radius: var(--law-radius-pill);
+  background: var(--law-notice-soft);
+  color: var(--law-text);
+  font-size: var(--law-text-xs);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.law-split__memory > p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px var(--law-space-3);
+  color: var(--law-text-muted);
+}
+.law-split__memory > p > span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--law-text);
+}
+.law-split__memory > p > .law-split__missing {
+  color: var(--law-danger-text);
+  font-weight: 600;
+}
+/* Todo lo que pone el motor, en tonos del mismo color, con un hueco entre partes. */
+.law-split__bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  margin-top: 6px;
+  overflow: hidden;
+  border-radius: var(--law-radius-pill);
+}
+.law-split__bar > span {
+  flex-basis: 0;
+  min-width: 3px;
+}
+[data-split="weights"] {
+  background: var(--law-neon);
+}
+[data-split="conversation"] {
+  background: color-mix(in srgb, var(--law-neon) 60%, var(--law-surface));
+}
+[data-split="working"] {
+  background: color-mix(in srgb, var(--law-neon) 32%, var(--law-surface));
+}
+[data-split="left"] {
+  background: var(--law-surface-hover);
+}
+[data-split="missing"] {
+  background: var(--law-danger);
+}
+.law-split__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-1) var(--law-space-4);
+  margin: 0;
+  padding: 0;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  list-style: none;
+}
+.law-split__legend > li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.law-split__legend span {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.law-split__legend [data-split="left"] {
+  border: 1px solid var(--law-control-border);
+}
+
+/* Qué se puede hacer: cada opción, un botón entero que se explica. */
+.law-split__menu {
+  display: grid;
+  gap: var(--law-space-2);
+}
+.law-split__next {
+  font-weight: 600;
+}
+.law-split__option {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--law-space-3);
+  width: 100%;
+  padding: var(--law-space-3) var(--law-space-4);
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface);
+  color: var(--law-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--law-duration-fast) var(--law-ease),
+    border-color var(--law-duration-fast) var(--law-ease);
+}
+.law-split__option:hover:not(:disabled) {
+  border-color: var(--law-primary);
+  background: var(--law-primary-soft);
+}
+.law-split__option:disabled {
+  border-color: var(--law-border);
+  cursor: default;
+}
+.law-split__option:disabled strong,
+.law-split__option:disabled > svg {
+  color: var(--law-text-muted);
+}
+.law-split__option:not(:disabled) > svg:first-child {
+  color: var(--law-primary-text);
+}
+.law-split__option > svg:last-child {
+  color: var(--law-text-muted);
+}
+.law-split__option > span {
+  display: grid;
+  gap: 2px;
+}
+.law-split__option small {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+.law-split__menu > .law-button {
+  justify-self: start;
+}
+
+.law-split__why ul {
+  display: grid;
+  gap: var(--law-space-1);
+  margin: 0;
+  padding-left: var(--law-space-4);
+  list-style: disc;
+}
+
+.law-split__spin {
+  animation: law-split-spin 1s steps(12) infinite;
+}
+
+@keyframes law-split-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.law-split__table {
+  width: 100%;
+  max-width: 560px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.law-split__table th,
+.law-split__table td {
+  padding: var(--law-space-1) var(--law-space-2);
+  text-align: left;
+}
+
+.law-split__table th[scope="row"] {
+  color: var(--law-text-muted);
+  font-weight: 400;
+}
+
+.law-split__table tbody tr + tr {
+  border-top: 1px solid var(--law-border);
+}
+
+.law-split__why > * + * {
+  margin-top: var(--law-space-3);
+}
+
+.law-split__why summary {
+  cursor: pointer;
+}
+
+/* ── Ritmo dentro de una tarjeta (T6) ──
+ * Los botones se separan de lo que tienen encima; los datos que siguen a la
+ * cabecera no repiten su margen. */
+.law-card > .law-guided__buttons:not(:first-child),
+.law-section__body > .law-guided__buttons:not(:first-child) {
+  margin-top: var(--law-space-4);
+}
+.law-card__header + .law-engine__status,
+.law-card__header + .law-engine__hint,
+.law-card__header + .law-supervisor__grid {
+  margin-top: 0;
+}
+
+/* «Tu motor»: motor y modelo juntos y grandes, no cada uno en una punta. */
+/* Con un motor en marcha, la tarjeta está encendida: el tubo de la izquierda y
+   su resplandor, quietos. */
+.law-running {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-3) var(--law-space-4);
+  padding: var(--law-space-4) 20px;
+  border: 1px solid color-mix(in srgb, var(--law-neon) 38%, transparent);
+  border-radius: var(--law-radius-lg);
+  background: linear-gradient(100deg, var(--law-neon-soft), transparent 42%) var(--law-surface);
+}
+.law-running__what {
+  display: grid;
+  flex: 1 1 16rem;
+  gap: 2px;
+  min-width: 0;
+}
+.law-running__title {
+  display: flex;
+  align-items: center;
+  gap: var(--law-space-2);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  font-weight: 600;
+}
+.law-running__model {
+  font-size: var(--law-text-lg);
+  overflow-wrap: anywhere;
+}
+.law-running__engine {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-running__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-2);
+}
+.law-running > .law-engine__hint,
+.law-running > .law-engine__error {
+  flex: 1 1 100%;
+}
+.law-engines__close {
+  justify-content: flex-end;
+}
+.law-running::before {
+  content: "";
+  position: absolute;
+  top: 18px;
+  bottom: 18px;
+  left: -1px;
+  width: 3px;
+  border-radius: var(--law-radius-pill);
+  background: var(--law-neon);
+  box-shadow: var(--law-neon-glow);
+  animation: law-ignite 520ms 200ms backwards;
+}
+
+.law-engine__status-item .law-engine__warning-detail {
+  color: var(--law-text-muted);
+  font-family: inherit;
+  font-weight: 400;
+}
+
+/* Versión instalada: cuál es y dónde está; a la derecha, qué se puede hacer. */
+.law-engine__installed-list .law-engine__compat-release-version {
+  color: var(--law-text);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.law-engine__installed-list .law-engine__warning-detail {
+  flex: 1 1 16rem;
+  min-width: 0;
+  color: var(--law-text-muted);
+}
+.law-engine__installed-list .law-engine__buttons {
+  order: 1;
+  margin-left: auto;
+}
+
+/* Un apartado plegable ya es una tarjeta: lo de dentro se separa con una raya,
+ * no con otra caja. */
+.law-section__body > .law-card {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+.law-section__body > .law-card + .law-card {
+  padding-top: var(--law-space-5);
+  border-top: 1px solid var(--law-border);
+}

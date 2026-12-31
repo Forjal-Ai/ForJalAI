@@ -1,0 +1,303 @@
+[
+  {
+    "code": "unknownPack",
+    "message": {
+      "code": "modelDownload.error.unknownPack",
+      "params": {}
+    },
+    "detail": {
+      "code": "modelDownload.detail.unknownPack",
+      "params": {
+        "pack": "Paquete-Inventado"
+      }
+    },
+    "resumable": false
+  },
+  {
+    "code": "licenseRequired",
+    "message": {
+      "code": "modelDownload.error.licenseRequired",
+      "params": {}
+    },
+    "detail": {
+      "code": "modelDownload.detail.licenseRequired",
+      "params": {
+        "url": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt"
+      }
+    },
+    "resumable": false
+  },
+  {
+    "code": "insufficientSpace",
+    "message": {
+      "code": "modelDownload.error.insufficientSpace",
+      "params": {
+        "free": 20.0,
+        "needed": 35.458008337
+      }
+    },
+    "detail": {
+      "code": "modelDownload.detail.space",
+      "params": {
+        "free": 20000000000,
+        "margin": 1073741824,
+        "needed": 35458008337
+      }
+    },
+    "resumable": false
+  },
+  {
+    "code": "operationInProgress",
+    "message": {
+      "code": "modelDownload.error.inProgress",
+      "params": {
+        "occupant": {
+          "code": "operation.label.strataModel",
+          "params": {}
+        }
+      }
+    },
+    "detail": {
+      "code": "modelDownload.detail.occupied",
+      "params": {
+        "occupant": {
+          "code": "operation.label.strataModel",
+          "params": {}
+        }
+      }
+    },
+    "resumable": false
+  },
+  {
+    "code": "dataFolderUnavailable",
+    "message": {
+      "code": "modelDownload.error.dataFolder",
+      "params": {}
+    },
+    "detail": {
+      "code": "common.data.literal",
+      "params": {
+        "text": "unidad de red"
+      }
+    },
+    "resumable": false
+  },
+  {
+    "code": "existingFileDiffers",
+    "message": {
+      "code": "modelDownload.error.existingFile",
+      "params": {}
+    },
+    "detail": {
+      "code": "modelDownload.detail.existingFile",
+      "params": {
+        "path": "C:\\ficticio\\x.basalt"
+      }
+    },
+    "resumable": false
+  },
+  {
+    "code": "incomplete",
+    "message": {
+      "code": "modelDownload.error.incomplete",
+      "params": {}
+    },
+    "detail": {
+      "code": "modelDownload.detail.received",
+      "params": {
+        "expected": 2000,
+        "received": 1000
+      }
+    },
+    "resumable": true
+  },
+  {
+    "code": "unexpectedSize",
+    "message": {
+      "code": "modelDownload.error.unexpectedSize",
+      "params": {}
+    },
+    "detail": {
+      "code": "modelDownload.detail.announced",
+      "params": {
+        "announced": 2001,
+        "expected": 2000
+      }
+    },
+    "resumable": false
+  },
+  {
+    "code": "headerInvalid",
+    "message": {
+      "code": "modelDownload.error.headerInvalid",
+      "params": {}
+    },
+    "detail": {
+      "code": "common.data.literal",
+      "params": {
+        "text": "comprobación de la cabecera: Unrecognized"
+      }
+    },
+    "resumable": false
+  },
+  {
+    "code": "cancelled",
+    "message": {
+      "code": "modelDownload.error.cancelled",
+      "params": {}
+    },
+    "detail": {
+      "code": "download.error.cancelled",
+      "params": {}
+    },
+    "resumable": true
+  },
+  {
+    "code": "unreachable",
+    "message": {
+      "code": "modelDownload.error.unreachable",
+      "params": {}
+    },
+    "detail": {
+      "code": "download.error.unreachable",
+      "params": {}
+    },
+    "resumable": true
+  },
+  {
+    "code": "timeout",
+    "message": {
+      "code": "modelDownload.error.timeout",
+      "params": {}
+    },
+    "detail": {
+      "code": "download.error.timeout",
+      "params": {}
+    },
+    "resumable": true
+  },
+  {
+    "code": "rateLimited",
+    "message": {
+      "code": "modelDownload.error.rateLimited",
+      "params": {}
+    },
+    "detail": {
+      "code": "download.error.rateLimited",
+      "params": {}
+    },
+    "resumable": true
+  },
+  {
+    "code": "httpStatus",
+    "message": {
+      "code": "modelDownload.error.other",
+      "params": {}
+    },
+    "detail": {
+      "code": "download.error.httpStatus",
+      "params": {
+        "code": 500
+      }
+    },
+    "resumable": true
+  },
+  {
+    "code": "redirect",
+    "message": {
+      "code": "modelDownload.error.redirectRejected",
+      "params": {}
+    },
+    "detail": {
+      "code": "download.error.redirect",
+      "params": {}
+    },
+    "resumable": true
+  },
+  {
+    "code": "redirectRejected",
+    "message": {
+      "code": "modelDownload.error.redirectRejected",
+      "params": {}
+    },
+    "detail": {
+      "code": "download.error.redirectRejected",
+      "params": {
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "el host «evil.test» no es una CDN"
+          }
+        }
+      }
+    },
+    "resumable": true
+  },
+  {
+    "code": "sourceRejected",
+    "message": {
+      "code": "modelDownload.error.redirectRejected",
+      "params": {}
+    },
+    "detail": {
+      "code": "download.error.sourceRejected",
+      "params": {
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "el host «evil.test» no es la fuente"
+          }
+        }
+      }
+    },
+    "resumable": false
+  },
+  {
+    "code": "digestMismatch",
+    "message": {
+      "code": "modelDownload.error.digestMismatch",
+      "params": {}
+    },
+    "detail": {
+      "code": "download.error.digestMismatch",
+      "params": {
+        "computed": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "expected": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    },
+    "resumable": false
+  },
+  {
+    "code": "io",
+    "message": {
+      "code": "modelDownload.error.io",
+      "params": {}
+    },
+    "detail": {
+      "code": "download.error.io",
+      "params": {
+        "reason": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "disco lleno"
+          }
+        }
+      }
+    },
+    "resumable": true
+  },
+  {
+    "code": "internal",
+    "message": {
+      "code": "modelDownload.error.internal",
+      "params": {}
+    },
+    "detail": {
+      "code": "common.data.literal",
+      "params": {
+        "text": "fallo interno"
+      }
+    },
+    "resumable": false
+  }
+]

@@ -1,0 +1,162 @@
+{
+  "best": {
+    "freeCardBytes": 11966349312,
+    "freeRamBytes": 10900000000,
+    "now": {
+      "card": {
+        "conversationBytes": 824180736,
+        "leftBytes": 674234368,
+        "missingBytes": 0,
+        "weightsBytes": 9998172160,
+        "workingBytes": 469762048
+      },
+      "contextTokens": 32768,
+      "ram": {
+        "conversationBytes": 0,
+        "leftBytes": 8745176320,
+        "missingBytes": 0,
+        "weightsBytes": 2097152000,
+        "workingBytes": 57671680
+      }
+    },
+    "proposed": null,
+    "readAtStartBytes": 12109566624
+  },
+  "better": {
+    "freeCardBytes": 11966349312,
+    "freeRamBytes": 10900000000,
+    "now": {
+      "card": {
+        "conversationBytes": 824180736,
+        "leftBytes": 1098907648,
+        "missingBytes": 0,
+        "weightsBytes": 9573498880,
+        "workingBytes": 469762048
+      },
+      "contextTokens": 32768,
+      "ram": {
+        "conversationBytes": 0,
+        "leftBytes": 8320503040,
+        "missingBytes": 0,
+        "weightsBytes": 2521825280,
+        "workingBytes": 57671680
+      }
+    },
+    "proposed": {
+      "reserveMib": 512,
+      "split": {
+        "card": {
+          "conversationBytes": 824180736,
+          "leftBytes": 674234368,
+          "missingBytes": 0,
+          "weightsBytes": 9998172160,
+          "workingBytes": 469762048
+        },
+        "contextTokens": 32768,
+        "ram": {
+          "conversationBytes": 0,
+          "leftBytes": 8745176320,
+          "missingBytes": 0,
+          "weightsBytes": 2097152000,
+          "workingBytes": 57671680
+        }
+      },
+      "tuning": {
+        "maxContext": 32768,
+        "vramReserveMib": 512
+      }
+    },
+    "readAtStartBytes": 12109566624
+  },
+  "fromManual": {
+    "freeCardBytes": 11966349312,
+    "freeRamBytes": 10900000000,
+    "now": {
+      "card": {
+        "conversationBytes": 409993216,
+        "leftBytes": 5525995520,
+        "missingBytes": 0,
+        "weightsBytes": 5595201536,
+        "workingBytes": 435159040
+      },
+      "contextTokens": 32768,
+      "ram": {
+        "conversationBytes": 413138944,
+        "leftBytes": 3929066752,
+        "missingBytes": 0,
+        "weightsBytes": 6500122624,
+        "workingBytes": 57671680
+      }
+    },
+    "proposed": {
+      "reserveMib": 512,
+      "split": {
+        "card": {
+          "conversationBytes": 824180736,
+          "leftBytes": 674234368,
+          "missingBytes": 0,
+          "weightsBytes": 9998172160,
+          "workingBytes": 469762048
+        },
+        "contextTokens": 32768,
+        "ram": {
+          "conversationBytes": 0,
+          "leftBytes": 8745176320,
+          "missingBytes": 0,
+          "weightsBytes": 2097152000,
+          "workingBytes": 57671680
+        }
+      },
+      "tuning": {
+        "maxContext": 32768,
+        "vramReserveMib": 512
+      }
+    },
+    "readAtStartBytes": 12109566624
+  },
+  "tooBig": {
+    "freeCardBytes": 11966349312,
+    "freeRamBytes": 10900000000,
+    "now": {
+      "card": {
+        "conversationBytes": 824180736,
+        "leftBytes": 0,
+        "missingBytes": 808452096,
+        "weightsBytes": 11480858624,
+        "workingBytes": 469762048
+      },
+      "contextTokens": null,
+      "ram": {
+        "conversationBytes": 0,
+        "leftBytes": 10227862784,
+        "missingBytes": 0,
+        "weightsBytes": 614465536,
+        "workingBytes": 57671680
+      }
+    },
+    "proposed": {
+      "reserveMib": 512,
+      "split": {
+        "card": {
+          "conversationBytes": 824180736,
+          "leftBytes": 674234368,
+          "missingBytes": 0,
+          "weightsBytes": 9998172160,
+          "workingBytes": 469762048
+        },
+        "contextTokens": 32768,
+        "ram": {
+          "conversationBytes": 0,
+          "leftBytes": 8745176320,
+          "missingBytes": 0,
+          "weightsBytes": 2097152000,
+          "workingBytes": 57671680
+        }
+      },
+      "tuning": {
+        "vramReserveMib": 512
+      }
+    },
+    "readAtStartBytes": 12109566624
+  }
+}

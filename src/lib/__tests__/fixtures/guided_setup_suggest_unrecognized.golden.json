@@ -1,0 +1,519 @@
+{
+  "engineId": "basalt",
+  "engineName": "Basalt",
+  "installation": {
+    "exePath": "C:\\ficticio\\instalaciones\\engines\\basalt\\0.7.2\\bin\\basalt.exe",
+    "version": "0.7.2",
+    "appManaged": true,
+    "ready": true,
+    "pending": [
+      {
+        "simpleLabel": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "Bibliotecas del entorno"
+          }
+        },
+        "detail": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "Faltan 2 bibliotecas fijadas en el entorno del motor."
+          }
+        },
+        "guidance": {
+          "code": "common.data.literal",
+          "params": {
+            "text": "Ejecuta la preparación desde «Instalaciones locales»."
+          }
+        }
+      }
+    ]
+  },
+  "model": {
+    "name": "modelo-sin-documentar.basalt",
+    "path": "C:\\ficticio\\modelos\\modelo-sin-documentar.basalt",
+    "folder": "C:\\ficticio\\modelos",
+    "sizeBytes": 21474836480
+  },
+  "profile": {
+    "id": "",
+    "name": "Basalt 0.7.2 · modelo-sin-documentar",
+    "exePath": "C:\\IA-Local\\Engines\\basalt\\0.7.2\\bin\\basalt.exe",
+    "pythonPath": "C:\\IA-Local\\Engines\\basalt\\0.7.2\\.venv\\Scripts\\python.exe",
+    "modelPath": "C:\\IA-Local\\Models\\modelo-sin-documentar.basalt",
+    "port": 8080,
+    "maxContext": 8192,
+    "gpu": {
+      "kind": "cards",
+      "cards": [
+        0,
+        1
+      ]
+    },
+    "gpuMode": "peer",
+    "gpuShare": [],
+    "peerReserveMib": 600,
+    "kv": "fp16",
+    "kvResident": 0,
+    "expertCache": {
+      "mode": "auto"
+    },
+    "vramReserveMib": 700,
+    "ramReserveMib": 2048,
+    "residentExperts": false,
+    "parallel": 1,
+    "slotFullContext": false
+  },
+  "entries": [
+    {
+      "field": "name",
+      "label": {
+        "code": "guided.label.name",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "Basalt 0.7.2 · modelo-sin-documentar"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.name",
+        "params": {}
+      },
+      "certainty": "prudentDefault",
+      "evidence": {
+        "code": "guided.evidence.name",
+        "params": {}
+      }
+    },
+    {
+      "field": "exePath",
+      "label": {
+        "code": "guided.label.exePath",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "C:\\IA-Local\\Engines\\basalt\\0.7.2\\bin\\basalt.exe"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.exePath",
+        "params": {}
+      },
+      "certainty": "machineFact",
+      "evidence": {
+        "code": "guided.evidence.exePath",
+        "params": {}
+      }
+    },
+    {
+      "field": "pythonPath",
+      "label": {
+        "code": "guided.label.pythonPath",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "C:\\IA-Local\\Engines\\basalt\\0.7.2\\.venv\\Scripts\\python.exe"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.pythonPath",
+        "params": {}
+      },
+      "certainty": "machineFact",
+      "evidence": {
+        "code": "guided.evidence.pythonPath",
+        "params": {}
+      }
+    },
+    {
+      "field": "modelPath",
+      "label": {
+        "code": "guided.label.modelPath",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "C:\\IA-Local\\Models\\modelo-sin-documentar.basalt"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.modelPath",
+        "params": {}
+      },
+      "certainty": "machineFact",
+      "evidence": {
+        "code": "guided.evidence.modelPath",
+        "params": {}
+      }
+    },
+    {
+      "field": "gpu",
+      "label": {
+        "code": "guided.label.gpu",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "0, 1"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.gpuSeveral",
+        "params": {
+          "count": 2
+        }
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.gpu",
+        "params": {}
+      }
+    },
+    {
+      "field": "gpuMode",
+      "label": {
+        "code": "guided.label.gpuMode",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "peer"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.modePeer",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.gpuMode",
+        "params": {}
+      }
+    },
+    {
+      "field": "port",
+      "label": {
+        "code": "guided.label.port",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "8080"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.port",
+        "params": {}
+      },
+      "certainty": "prudentDefault",
+      "evidence": {
+        "code": "guided.evidence.port",
+        "params": {}
+      }
+    },
+    {
+      "field": "maxContext",
+      "label": {
+        "code": "guided.label.maxContext",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.tokens",
+        "params": {
+          "tokens": 8192
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.contextDefault",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.contextDefault",
+        "params": {}
+      }
+    },
+    {
+      "field": "kv",
+      "label": {
+        "code": "guided.label.kv",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "fp16"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.kvAllModels",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.kvDefault",
+        "params": {}
+      }
+    },
+    {
+      "field": "kvResident",
+      "label": {
+        "code": "guided.label.kvResident",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.count",
+        "params": {
+          "count": 0
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.residentDefault",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.kvResident",
+        "params": {}
+      }
+    },
+    {
+      "field": "expertCache",
+      "label": {
+        "code": "guided.label.expertCache",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.expertsAuto",
+        "params": {}
+      },
+      "explanation": {
+        "code": "guided.explain.expertCache",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.expertCache",
+        "params": {}
+      }
+    },
+    {
+      "field": "vramReserveMib",
+      "label": {
+        "code": "guided.label.vramReserveMib",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.mib",
+        "params": {
+          "mib": 700
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.vramReserve",
+        "params": {}
+      },
+      "certainty": "prudentDefault",
+      "evidence": {
+        "code": "guided.evidence.vramReserve",
+        "params": {}
+      }
+    },
+    {
+      "field": "ramReserveMib",
+      "label": {
+        "code": "guided.label.ramReserveMib",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.mib",
+        "params": {
+          "mib": 2048
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.ramReserve",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.ramReserve",
+        "params": {}
+      }
+    },
+    {
+      "field": "peerReserveMib",
+      "label": {
+        "code": "guided.label.peerReserveMib",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.mib",
+        "params": {
+          "mib": 600
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.peerReserve",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.peerReserve",
+        "params": {}
+      }
+    },
+    {
+      "field": "residentExperts",
+      "label": {
+        "code": "guided.label.residentExperts",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.noFlag",
+        "params": {}
+      },
+      "explanation": {
+        "code": "guided.explain.residentExperts",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.residentExperts",
+        "params": {}
+      }
+    },
+    {
+      "field": "parallel",
+      "label": {
+        "code": "guided.label.parallel",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.text",
+        "params": {
+          "text": "1"
+        }
+      },
+      "explanation": {
+        "code": "guided.explain.parallel",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.parallel",
+        "params": {}
+      }
+    },
+    {
+      "field": "slotFullContext",
+      "label": {
+        "code": "guided.label.slotFullContext",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.retired",
+        "params": {}
+      },
+      "explanation": {
+        "code": "guided.explain.slotFullContext",
+        "params": {}
+      },
+      "certainty": "documented",
+      "evidence": {
+        "code": "guided.evidence.slotFullContext",
+        "params": {}
+      }
+    },
+    {
+      "field": "fit",
+      "label": {
+        "code": "guided.label.fit",
+        "params": {}
+      },
+      "value": {
+        "code": "guided.value.fits",
+        "params": {}
+      },
+      "explanation": {
+        "code": "guided.estimate.byFile",
+        "params": {
+          "ramReserveMib": 2048,
+          "vramReserveMib": 700,
+          "weightsBytes": 21474836480
+        }
+      },
+      "certainty": "estimated",
+      "evidence": {
+        "code": "guided.evidence.fit",
+        "params": {}
+      }
+    }
+  ],
+  "fit": {
+    "fits": true,
+    "weightsBytes": 21474836480,
+    "vramTotalBytes": 34359738368,
+    "ramAvailableBytes": 68719476736,
+    "usableBytes": 100197728256,
+    "kvPerTokenKnown": false,
+    "summary": {
+      "code": "guided.fit.cards",
+      "params": {
+        "bytes": 21474836480
+      }
+    },
+    "estimate": {
+      "code": "guided.estimate.byFile",
+      "params": {
+        "ramReserveMib": 2048,
+        "vramReserveMib": 700,
+        "weightsBytes": 21474836480
+      }
+    }
+  },
+  "excludedGpus": [],
+  "simpleSummary": [
+    {
+      "code": "guided.summary.cardsNamed",
+      "params": {
+        "cards": 2,
+        "names": "NVIDIA GeForce RTX 5060 Ti, NVIDIA GeForce RTX 5060 Ti"
+      }
+    },
+    {
+      "code": "guided.fit.cards",
+      "params": {
+        "bytes": 21474836480
+      }
+    },
+    {
+      "code": "guided.summary.context",
+      "params": {
+        "pages": 12,
+        "tokens": 8192
+      }
+    },
+    {
+      "code": "guided.summary.estimates",
+      "params": {}
+    }
+  ],
+  "warnings": [
+    {
+      "code": "guided.warning.manifestMissing",
+      "params": {}
+    }
+  ],
+  "suggestedAtMs": 1700000000000
+}

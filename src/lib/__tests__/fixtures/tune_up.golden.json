@@ -1,0 +1,472 @@
+{
+  "list": [
+    {
+      "after": {
+        "maxContext": 32768,
+        "promptBatch": 2048
+      },
+      "attempts": [
+        {
+          "changes": {
+            "read": 16.2,
+            "rewrite": 0.0,
+            "write": 0.4
+          },
+          "knob": "promptBatch",
+          "outcome": "better",
+          "value": 2048
+        },
+        {
+          "changes": null,
+          "knob": "kv",
+          "outcome": "failed",
+          "value": "q8_0"
+        }
+      ],
+      "before": {
+        "maxContext": 32768
+      },
+      "decision": "pending",
+      "engine": {
+        "build": "b13368-0abc123",
+        "id": "llama-cpp",
+        "version": "1.2.0"
+      },
+      "figuresAfter": {
+        "read": {
+          "max": 702.0,
+          "median": 702.0,
+          "min": 702.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": {
+          "max": 96.1,
+          "median": 91.5,
+          "min": 85.1,
+          "variationPercent": 6.0
+        },
+        "write": {
+          "max": 28.7,
+          "median": 27.3,
+          "min": 25.4,
+          "variationPercent": 6.0
+        }
+      },
+      "figuresBefore": {
+        "read": {
+          "max": 604.0,
+          "median": 604.0,
+          "min": 604.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": {
+          "max": 95.5,
+          "median": 91.0,
+          "min": 84.6,
+          "variationPercent": 6.0
+        },
+        "write": {
+          "max": 28.6,
+          "median": 27.2,
+          "min": 25.3,
+          "variationPercent": 6.0
+        }
+      },
+      "finishedAtMs": 1798000000000,
+      "gains": [
+        {
+          "gainPercent": 16.2,
+          "measure": "read"
+        }
+      ],
+      "here": true,
+      "id": "tune-1",
+      "machine": {
+        "cards": [
+          "Tarjeta de prueba 8 GB"
+        ],
+        "cpu": "Procesador de prueba"
+      },
+      "model": {
+        "architecture": "gpt-oss",
+        "file": "gpt-oss-20b-MXFP4.gguf",
+        "name": "Gpt Oss 20b",
+        "quantization": "MXFP4",
+        "sizeBytes": 12100000000
+      },
+      "profile": {
+        "id": "llama_mio",
+        "name": "Mi modelo"
+      },
+      "skipped": [
+        "cpuThreads"
+      ]
+    },
+    {
+      "after": {
+        "maxContext": 32768,
+        "promptBatch": 2048
+      },
+      "attempts": [
+        {
+          "changes": {
+            "read": 16.2,
+            "rewrite": 0.0,
+            "write": 0.4
+          },
+          "knob": "promptBatch",
+          "outcome": "better",
+          "value": 2048
+        },
+        {
+          "changes": null,
+          "knob": "kv",
+          "outcome": "failed",
+          "value": "q8_0"
+        }
+      ],
+      "before": {
+        "maxContext": 32768
+      },
+      "decision": "kept",
+      "engine": {
+        "build": "b13368-0abc123",
+        "id": "llama-cpp",
+        "version": "1.2.0"
+      },
+      "figuresAfter": {
+        "read": {
+          "max": 702.0,
+          "median": 702.0,
+          "min": 702.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": {
+          "max": 96.1,
+          "median": 91.5,
+          "min": 85.1,
+          "variationPercent": 6.0
+        },
+        "write": {
+          "max": 28.7,
+          "median": 27.3,
+          "min": 25.4,
+          "variationPercent": 6.0
+        }
+      },
+      "figuresBefore": {
+        "read": {
+          "max": 604.0,
+          "median": 604.0,
+          "min": 604.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": {
+          "max": 95.5,
+          "median": 91.0,
+          "min": 84.6,
+          "variationPercent": 6.0
+        },
+        "write": {
+          "max": 28.6,
+          "median": 27.2,
+          "min": 25.3,
+          "variationPercent": 6.0
+        }
+      },
+      "finishedAtMs": 1798000000000,
+      "gains": [
+        {
+          "gainPercent": 16.2,
+          "measure": "read"
+        }
+      ],
+      "here": null,
+      "id": "tune-2",
+      "machine": {
+        "cards": [
+          "Tarjeta de prueba 8 GB"
+        ],
+        "cpu": "Procesador de prueba"
+      },
+      "model": {
+        "architecture": "gpt-oss",
+        "file": "gpt-oss-20b-MXFP4.gguf",
+        "name": "Gpt Oss 20b",
+        "quantization": "MXFP4",
+        "sizeBytes": 12100000000
+      },
+      "profile": {
+        "id": "llama_mio",
+        "name": "Mi modelo"
+      },
+      "skipped": [
+        "cpuThreads"
+      ]
+    },
+    {
+      "after": null,
+      "attempts": [
+        {
+          "changes": {
+            "read": 16.2,
+            "rewrite": 0.0,
+            "write": 0.4
+          },
+          "knob": "promptBatch",
+          "outcome": "better",
+          "value": 2048
+        },
+        {
+          "changes": null,
+          "knob": "kv",
+          "outcome": "failed",
+          "value": "q8_0"
+        }
+      ],
+      "before": {
+        "maxContext": 32768
+      },
+      "decision": "pending",
+      "engine": {
+        "build": "b13368-0abc123",
+        "id": "llama-cpp",
+        "version": "1.2.0"
+      },
+      "figuresAfter": null,
+      "figuresBefore": {
+        "read": {
+          "max": 604.0,
+          "median": 604.0,
+          "min": 604.0,
+          "variationPercent": 0.0
+        },
+        "rewrite": {
+          "max": 95.5,
+          "median": 91.0,
+          "min": 84.6,
+          "variationPercent": 6.0
+        },
+        "write": {
+          "max": 28.6,
+          "median": 27.2,
+          "min": 25.3,
+          "variationPercent": 6.0
+        }
+      },
+      "finishedAtMs": 1798000000000,
+      "gains": [],
+      "here": true,
+      "id": "tune-3",
+      "machine": {
+        "cards": [
+          "Tarjeta de prueba 8 GB"
+        ],
+        "cpu": "Procesador de prueba"
+      },
+      "model": {
+        "architecture": "gpt-oss",
+        "file": "gpt-oss-20b-MXFP4.gguf",
+        "name": "Gpt Oss 20b",
+        "quantization": "MXFP4",
+        "sizeBytes": 12100000000
+      },
+      "profile": {
+        "id": "llama_mio",
+        "name": "Mi modelo"
+      },
+      "skipped": [
+        "cpuThreads"
+      ]
+    }
+  ],
+  "status": {
+    "cancelled": {
+      "last": {
+        "finishedAtMs": 1798000000000,
+        "message": null,
+        "outcome": "cancelled",
+        "profileName": "Mi modelo",
+        "result": null,
+        "saved": false,
+        "tuneUp": null,
+        "tuning": true
+      },
+      "running": null
+    },
+    "completed": {
+      "last": {
+        "finishedAtMs": 1798000000000,
+        "message": null,
+        "outcome": "completed",
+        "profileName": "Mi modelo",
+        "result": null,
+        "saved": true,
+        "tuneUp": {
+          "after": {
+            "maxContext": 32768,
+            "promptBatch": 2048
+          },
+          "attempts": [
+            {
+              "changes": {
+                "read": 16.2,
+                "rewrite": 0.0,
+                "write": 0.4
+              },
+              "knob": "promptBatch",
+              "outcome": "better",
+              "value": 2048
+            },
+            {
+              "changes": null,
+              "knob": "kv",
+              "outcome": "failed",
+              "value": "q8_0"
+            }
+          ],
+          "before": {
+            "maxContext": 32768
+          },
+          "decision": "pending",
+          "engine": {
+            "build": "b13368-0abc123",
+            "id": "llama-cpp",
+            "version": "1.2.0"
+          },
+          "figuresAfter": {
+            "read": {
+              "max": 702.0,
+              "median": 702.0,
+              "min": 702.0,
+              "variationPercent": 0.0
+            },
+            "rewrite": {
+              "max": 96.1,
+              "median": 91.5,
+              "min": 85.1,
+              "variationPercent": 6.0
+            },
+            "write": {
+              "max": 28.7,
+              "median": 27.3,
+              "min": 25.4,
+              "variationPercent": 6.0
+            }
+          },
+          "figuresBefore": {
+            "read": {
+              "max": 604.0,
+              "median": 604.0,
+              "min": 604.0,
+              "variationPercent": 0.0
+            },
+            "rewrite": {
+              "max": 95.5,
+              "median": 91.0,
+              "min": 84.6,
+              "variationPercent": 6.0
+            },
+            "write": {
+              "max": 28.6,
+              "median": 27.2,
+              "min": 25.3,
+              "variationPercent": 6.0
+            }
+          },
+          "finishedAtMs": 1798000000000,
+          "gains": [
+            {
+              "gainPercent": 16.2,
+              "measure": "read"
+            }
+          ],
+          "here": true,
+          "id": "tune-1",
+          "machine": {
+            "cards": [
+              "Tarjeta de prueba 8 GB"
+            ],
+            "cpu": "Procesador de prueba"
+          },
+          "model": {
+            "architecture": "gpt-oss",
+            "file": "gpt-oss-20b-MXFP4.gguf",
+            "name": "Gpt Oss 20b",
+            "quantization": "MXFP4",
+            "sizeBytes": 12100000000
+          },
+          "profile": {
+            "id": "llama_mio",
+            "name": "Mi modelo"
+          },
+          "skipped": [
+            "cpuThreads"
+          ]
+        },
+        "tuning": true
+      },
+      "running": null
+    },
+    "failed": {
+      "last": {
+        "finishedAtMs": 1798000000000,
+        "message": {
+          "code": "speedTest.error.internal",
+          "params": {}
+        },
+        "outcome": "failed",
+        "profileName": "Mi modelo",
+        "result": null,
+        "saved": false,
+        "tuneUp": null,
+        "tuning": true
+      },
+      "running": null
+    },
+    "starting": {
+      "last": null,
+      "running": {
+        "cancelling": false,
+        "comparing": false,
+        "profileId": "llama_mio",
+        "profileName": "Mi modelo",
+        "round": 0,
+        "rounds": 5,
+        "side": "a",
+        "startedAtMs": 1798000000000,
+        "step": "starting",
+        "tune": {
+          "attempt": 0,
+          "attempts": 0,
+          "knob": null,
+          "limitMs": 300000,
+          "stage": "before",
+          "value": null
+        }
+      }
+    },
+    "trying": {
+      "last": null,
+      "running": {
+        "cancelling": false,
+        "comparing": false,
+        "profileId": "llama_mio",
+        "profileName": "Mi modelo",
+        "round": 2,
+        "rounds": 5,
+        "side": "a",
+        "startedAtMs": 1798000000000,
+        "step": "measuring",
+        "tune": {
+          "attempt": 1,
+          "attempts": 3,
+          "knob": "promptBatch",
+          "limitMs": 300000,
+          "stage": "trying",
+          "value": 2048
+        }
+      }
+    }
+  }
+}

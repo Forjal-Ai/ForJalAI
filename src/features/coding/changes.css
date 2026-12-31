@@ -1,0 +1,223 @@
+/* Cambios propuestos en Programar (T8, fase 3) — usa exclusivamente tokens de
+   styles/tokens.css. Verde y rojo solo dicen qué líneas entran y salen; el azul es
+   para el botón que decide, y el neón, para lo que se está escribiendo ahora. */
+
+.law-changes {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-3);
+  margin-top: var(--law-space-3);
+}
+.law-changes__title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--law-space-1) var(--law-space-3);
+  color: var(--law-text);
+  font-size: var(--law-text-sm);
+  font-weight: 600;
+}
+.law-changes__error {
+  flex-basis: 100%;
+  color: var(--law-danger-text);
+  font-weight: 400;
+}
+.law-changes__note {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+
+.law-change {
+  overflow: hidden;
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-md);
+  background: var(--law-surface);
+}
+.law-change--applied,
+.law-change--rejected,
+.law-change--undone {
+  border-color: var(--law-border);
+}
+.law-change__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-1) var(--law-space-2);
+  min-height: 44px;
+  padding: var(--law-space-1) var(--law-space-2) var(--law-space-1) var(--law-space-3);
+}
+.law-change__icon {
+  flex: none;
+  color: var(--law-text-muted);
+}
+.law-change--applied .law-change__icon {
+  color: var(--law-success-text);
+}
+.law-change__path {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--law-text);
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  text-align: left;
+}
+button.law-change__path:hover {
+  text-decoration: underline;
+}
+.law-change--rejected .law-change__path,
+.law-change--undone .law-change__path {
+  color: var(--law-text-muted);
+}
+.law-change__count {
+  display: inline-flex;
+  flex: none;
+  gap: 6px;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+.law-change__new {
+  padding: 0 6px;
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-pill);
+}
+.law-change__in {
+  color: var(--law-success-text);
+}
+.law-change__out {
+  color: var(--law-danger-text);
+}
+.law-change__actions {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: var(--law-space-2);
+  margin-left: auto;
+}
+.law-change__state {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-change__state--applied {
+  color: var(--law-success-text);
+}
+.law-change__note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  padding: 0 var(--law-space-3) var(--law-space-2);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+.law-change__note > svg {
+  flex: none;
+  margin-top: 3px;
+}
+.law-change__note--problem {
+  color: var(--law-warning-text);
+}
+.law-change__link {
+  color: var(--law-primary-text);
+  font-size: inherit;
+  text-decoration: underline;
+}
+.law-change__more {
+  width: 100%;
+  min-height: 32px;
+  border-top: 1px solid var(--law-border);
+  color: var(--law-primary-text);
+  font-size: var(--law-text-sm);
+}
+.law-change__more:hover {
+  background: var(--law-surface-hover);
+}
+
+/* ═══════════════ Las líneas ═══════════════ */
+
+.law-diff {
+  max-height: 60vh;
+  overflow: auto;
+  border-top: 1px solid var(--law-border);
+  background: var(--law-surface-raised);
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  line-height: 1.55;
+}
+.law-diff--short {
+  max-height: none;
+}
+.law-diff__rows {
+  width: max-content;
+  min-width: 100%;
+  padding: var(--law-space-1) 0;
+}
+.law-diff__row {
+  display: flex;
+  white-space: pre;
+}
+.law-diff__row--out {
+  background: var(--law-danger-soft);
+}
+.law-diff__row--in {
+  background: var(--law-success-soft);
+}
+.law-diff__row--gap {
+  justify-content: center;
+  color: var(--law-text-muted);
+}
+.law-diff__number {
+  flex: none;
+  width: 3.4em;
+  padding-right: 0.8em;
+  color: var(--law-text-muted);
+  text-align: right;
+  user-select: none;
+}
+.law-diff__mark {
+  flex: none;
+  width: 1.4em;
+  user-select: none;
+}
+.law-diff__row--out .law-diff__mark {
+  color: var(--law-danger-text);
+}
+.law-diff__row--in .law-diff__mark {
+  color: var(--law-success-text);
+}
+.law-diff__code {
+  padding-right: var(--law-space-4);
+  font: inherit;
+}
+.law-diff__bare {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+}
+
+/* ═══════════════ Mientras escribe ═══════════════ */
+
+.law-change--writing {
+  border-color: var(--law-neon);
+}
+.law-change--writing .law-change__icon,
+.law-change--writing .law-change__path {
+  color: var(--law-neon-text);
+}
+/* Lo último queda abajo; lo de antes se pierde por arriba. */
+.law-change__tail {
+  display: flex;
+  flex-direction: column-reverse;
+  height: calc(8 * 1.55em);
+  margin: 0;
+  overflow: hidden;
+  padding: 0 var(--law-space-3) var(--law-space-2);
+  border-top: 1px solid var(--law-border);
+  color: var(--law-text-muted);
+  font-family: var(--law-font-mono);
+  font-size: var(--law-text-sm);
+  line-height: 1.55;
+  white-space: pre;
+}

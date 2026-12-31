@@ -1,0 +1,319 @@
+[
+  {
+    "engineId": "basalt",
+    "fetchedAtMs": null,
+    "lastAttemptMs": null,
+    "stale": false,
+    "outdated": true,
+    "truncated": false,
+    "skippedReleases": 0,
+    "skippedAssets": 0,
+    "error": null,
+    "releases": [],
+    "localScan": null,
+    "updates": []
+  },
+  {
+    "engineId": "basalt",
+    "fetchedAtMs": 1700000000000,
+    "lastAttemptMs": 1700000000000,
+    "stale": false,
+    "outdated": false,
+    "truncated": false,
+    "skippedReleases": 1,
+    "skippedAssets": 1,
+    "error": null,
+    "releases": [
+      {
+        "id": 471621999,
+        "tag": "v0.8.0-rc1",
+        "name": "Basalt v0.8.0-rc1",
+        "version": "0.8.0-rc1",
+        "publishedAtMs": 1796600726000,
+        "channel": "prerelease",
+        "compatibility": "unknown",
+        "assets": []
+      },
+      {
+        "id": 471621045,
+        "tag": "v0.7.1",
+        "name": "Basalt v0.7.1",
+        "version": "0.7.1",
+        "publishedAtMs": 1796600726000,
+        "channel": "stable",
+        "compatibility": "unknown",
+        "assets": [
+          {
+            "assetId": 853000362,
+            "name": "basalt-v0.7.1-windows-x64.zip",
+            "sizeBytes": 113947537,
+            "downloadUrl": "https://github.com/jesdga95/basalt/releases/download/x/basalt-v0.7.1-windows-x64.zip",
+            "digest": "sha256:bc39b60e2929ca274f693b7c7a76e988698a052a37c36f90765d9bac1aebe65c",
+            "platform": {
+              "os": "windows",
+              "arch": "x64"
+            }
+          },
+          {
+            "assetId": 853100001,
+            "name": "notas.txt",
+            "sizeBytes": 2048,
+            "downloadUrl": "https://github.com/jesdga95/basalt/releases/download/x/notas.txt",
+            "digest": null,
+            "platform": null
+          }
+        ]
+      }
+    ],
+    "localScan": {
+      "scannedAtMs": 1700000000000,
+      "installationCount": 2,
+      "warnings": [
+        {
+          "source": "profile",
+          "path": "C:\\ficticio\\programa.exe",
+          "code": "exeNameNotRecognized",
+          "message": {
+            "code": "discovery.warning.profileNotAnEngine",
+            "params": {
+              "path": "C:\\ficticio\\programa.exe"
+            }
+          }
+        }
+      ]
+    },
+    "updates": [
+      {
+        "installationId": "con-version",
+        "engineId": "basalt",
+        "exePath": "C:\\IA-Local\\Engines\\con-version\\bin\\basalt.exe",
+        "installedVersion": "0.6.2",
+        "installedVersionBasis": "inferred",
+        "installedVersionRecognized": true,
+        "latestStableVersion": "0.7.1",
+        "newerStableAvailable": true,
+        "latestCompatibility": "unknown",
+        "windowsX64PackageAvailable": true
+      },
+      {
+        "installationId": "sin-version",
+        "engineId": "basalt",
+        "exePath": "C:\\IA-Local\\Engines\\sin-version\\bin\\basalt.exe",
+        "installedVersion": null,
+        "installedVersionBasis": "unknown",
+        "installedVersionRecognized": false,
+        "latestStableVersion": "0.7.1",
+        "newerStableAvailable": false,
+        "latestCompatibility": "unknown",
+        "windowsX64PackageAvailable": true
+      }
+    ]
+  },
+  {
+    "engineId": "basalt",
+    "fetchedAtMs": 1700000000000,
+    "lastAttemptMs": 1700000060000,
+    "stale": true,
+    "outdated": false,
+    "truncated": false,
+    "skippedReleases": 1,
+    "skippedAssets": 1,
+    "error": {
+      "code": "unreachable",
+      "message": {
+        "code": "catalog.error.unreachable",
+        "params": {}
+      }
+    },
+    "releases": [
+      {
+        "id": 471621999,
+        "tag": "v0.8.0-rc1",
+        "name": "Basalt v0.8.0-rc1",
+        "version": "0.8.0-rc1",
+        "publishedAtMs": 1796600726000,
+        "channel": "prerelease",
+        "compatibility": "unknown",
+        "assets": []
+      },
+      {
+        "id": 471621045,
+        "tag": "v0.7.1",
+        "name": "Basalt v0.7.1",
+        "version": "0.7.1",
+        "publishedAtMs": 1796600726000,
+        "channel": "stable",
+        "compatibility": "unknown",
+        "assets": [
+          {
+            "assetId": 853000362,
+            "name": "basalt-v0.7.1-windows-x64.zip",
+            "sizeBytes": 113947537,
+            "downloadUrl": "https://github.com/jesdga95/basalt/releases/download/x/basalt-v0.7.1-windows-x64.zip",
+            "digest": "sha256:bc39b60e2929ca274f693b7c7a76e988698a052a37c36f90765d9bac1aebe65c",
+            "platform": {
+              "os": "windows",
+              "arch": "x64"
+            }
+          },
+          {
+            "assetId": 853100001,
+            "name": "notas.txt",
+            "sizeBytes": 2048,
+            "downloadUrl": "https://github.com/jesdga95/basalt/releases/download/x/notas.txt",
+            "digest": null,
+            "platform": null
+          }
+        ]
+      }
+    ],
+    "localScan": {
+      "scannedAtMs": 1700000000000,
+      "installationCount": 2,
+      "warnings": [
+        {
+          "source": "profile",
+          "path": "C:\\ficticio\\programa.exe",
+          "code": "exeNameNotRecognized",
+          "message": {
+            "code": "discovery.warning.profileNotAnEngine",
+            "params": {
+              "path": "C:\\ficticio\\programa.exe"
+            }
+          }
+        }
+      ]
+    },
+    "updates": [
+      {
+        "installationId": "con-version",
+        "engineId": "basalt",
+        "exePath": "C:\\IA-Local\\Engines\\con-version\\bin\\basalt.exe",
+        "installedVersion": "0.6.2",
+        "installedVersionBasis": "inferred",
+        "installedVersionRecognized": true,
+        "latestStableVersion": "0.7.1",
+        "newerStableAvailable": true,
+        "latestCompatibility": "unknown",
+        "windowsX64PackageAvailable": true
+      },
+      {
+        "installationId": "sin-version",
+        "engineId": "basalt",
+        "exePath": "C:\\IA-Local\\Engines\\sin-version\\bin\\basalt.exe",
+        "installedVersion": null,
+        "installedVersionBasis": "unknown",
+        "installedVersionRecognized": false,
+        "latestStableVersion": "0.7.1",
+        "newerStableAvailable": false,
+        "latestCompatibility": "unknown",
+        "windowsX64PackageAvailable": true
+      }
+    ]
+  },
+  {
+    "engineId": "basalt",
+    "fetchedAtMs": 1700000000000,
+    "lastAttemptMs": 1700000000000,
+    "stale": false,
+    "outdated": false,
+    "truncated": false,
+    "skippedReleases": 1,
+    "skippedAssets": 1,
+    "error": {
+      "code": "cooldown",
+      "message": {
+        "code": "catalog.error.cooldown",
+        "params": {
+          "interval": 60,
+          "remaining": 59
+        }
+      }
+    },
+    "releases": [
+      {
+        "id": 471621999,
+        "tag": "v0.8.0-rc1",
+        "name": "Basalt v0.8.0-rc1",
+        "version": "0.8.0-rc1",
+        "publishedAtMs": 1796600726000,
+        "channel": "prerelease",
+        "compatibility": "unknown",
+        "assets": []
+      },
+      {
+        "id": 471621045,
+        "tag": "v0.7.1",
+        "name": "Basalt v0.7.1",
+        "version": "0.7.1",
+        "publishedAtMs": 1796600726000,
+        "channel": "stable",
+        "compatibility": "unknown",
+        "assets": [
+          {
+            "assetId": 853000362,
+            "name": "basalt-v0.7.1-windows-x64.zip",
+            "sizeBytes": 113947537,
+            "downloadUrl": "https://github.com/jesdga95/basalt/releases/download/x/basalt-v0.7.1-windows-x64.zip",
+            "digest": "sha256:bc39b60e2929ca274f693b7c7a76e988698a052a37c36f90765d9bac1aebe65c",
+            "platform": {
+              "os": "windows",
+              "arch": "x64"
+            }
+          },
+          {
+            "assetId": 853100001,
+            "name": "notas.txt",
+            "sizeBytes": 2048,
+            "downloadUrl": "https://github.com/jesdga95/basalt/releases/download/x/notas.txt",
+            "digest": null,
+            "platform": null
+          }
+        ]
+      }
+    ],
+    "localScan": {
+      "scannedAtMs": 1700000000000,
+      "installationCount": 2,
+      "warnings": [
+        {
+          "source": "profile",
+          "path": "C:\\ficticio\\programa.exe",
+          "code": "exeNameNotRecognized",
+          "message": {
+            "code": "discovery.warning.profileNotAnEngine",
+            "params": {
+              "path": "C:\\ficticio\\programa.exe"
+            }
+          }
+        }
+      ]
+    },
+    "updates": [
+      {
+        "installationId": "con-version",
+        "engineId": "basalt",
+        "exePath": "C:\\IA-Local\\Engines\\con-version\\bin\\basalt.exe",
+        "installedVersion": "0.6.2",
+        "installedVersionBasis": "inferred",
+        "installedVersionRecognized": true,
+        "latestStableVersion": "0.7.1",
+        "newerStableAvailable": true,
+        "latestCompatibility": "unknown",
+        "windowsX64PackageAvailable": true
+      },
+      {
+        "installationId": "sin-version",
+        "engineId": "basalt",
+        "exePath": "C:\\IA-Local\\Engines\\sin-version\\bin\\basalt.exe",
+        "installedVersion": null,
+        "installedVersionBasis": "unknown",
+        "installedVersionRecognized": false,
+        "latestStableVersion": "0.7.1",
+        "newerStableAvailable": false,
+        "latestCompatibility": "unknown",
+        "windowsX64PackageAvailable": true
+      }
+    ]
+  }
+]

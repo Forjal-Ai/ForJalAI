@@ -1,0 +1,96 @@
+[
+  {
+    "code": "invalidProfile",
+    "message": {
+      "code": "profile.error.cannotSave",
+      "params": {
+        "first": {
+          "code": "profile.issue.portTooLow",
+          "params": {
+            "port": 80
+          }
+        }
+      }
+    },
+    "issues": [
+      {
+        "field": "port",
+        "code": "portTooLow",
+        "message": {
+          "code": "profile.issue.portTooLow",
+          "params": {
+            "port": 80
+          }
+        },
+        "severity": "error"
+      }
+    ]
+  },
+  {
+    "code": "profileNotFound",
+    "message": {
+      "code": "profile.error.notFound",
+      "params": {
+        "id": "no-existe"
+      }
+    },
+    "issues": []
+  },
+  {
+    "code": "invalidId",
+    "message": {
+      "code": "profile.error.invalidId",
+      "params": {
+        "id": "../fuera",
+        "limit": 64
+      }
+    },
+    "issues": []
+  },
+  {
+    "code": "idAlreadyExists",
+    "message": {
+      "code": "profile.error.idExists",
+      "params": {
+        "id": "perfil"
+      }
+    },
+    "issues": []
+  },
+  {
+    "code": "corrupted",
+    "message": {
+      "code": "profile.error.corrupted",
+      "params": {
+        "id": "perfil"
+      }
+    },
+    "issues": []
+  },
+  {
+    "code": "incompatibleSchema",
+    "message": {
+      "code": "profile.error.schemaVersion",
+      "params": {
+        "found": 99
+      }
+    },
+    "issues": []
+  },
+  {
+    "code": "tooLarge",
+    "message": {
+      "code": "profile.error.tooLarge",
+      "params": {}
+    },
+    "issues": []
+  },
+  {
+    "code": "storageUnavailable",
+    "message": {
+      "code": "profile.error.storageUnavailable",
+      "params": {}
+    },
+    "issues": []
+  }
+]

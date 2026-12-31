@@ -1,0 +1,570 @@
+[
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM",
+    "answers": "para todo, equilibrado",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 29,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM",
+    "answers": "para todo, rápido",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 29,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM",
+    "answers": "para todo, calidad",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "basalt:Inkling-2-Mini-NVFP4-MX8"
+    ],
+    "eligible": 29,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM",
+    "answers": "programar, equilibrado",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 29,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM",
+    "answers": "programar, rápido",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 29,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM",
+    "answers": "conversar, rápido",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 29,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM",
+    "answers": "documentos + razonar, calidad",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "basalt:Inkling-2-Mini-NVFP4-MX8"
+    ],
+    "eligible": 29,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM",
+    "answers": "herramientas, equilibrado",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 29,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Ampere 8 GB, 32 GB RAM",
+    "answers": "para todo, equilibrado",
+    "recommended": "strata:qwen36/UD-Q4_K_XL",
+    "alternatives": [
+      "strata:gyro/Gyro-M",
+      "strata:ornith/Q4_K_M"
+    ],
+    "eligible": 7,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Ampere 8 GB, 32 GB RAM",
+    "answers": "para todo, rápido",
+    "recommended": "strata:gyro/Gyro-S",
+    "alternatives": [
+      "strata:qwen36/UD-Q4_K_XL",
+      "strata:ornith/Q4_K_M"
+    ],
+    "eligible": 7,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Ampere 8 GB, 32 GB RAM",
+    "answers": "para todo, calidad",
+    "recommended": "strata:qwen36/UD-Q4_K_XL",
+    "alternatives": [
+      "strata:gyro/Gyro-M",
+      "strata:ornith/Q6_K"
+    ],
+    "eligible": 7,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Ampere 8 GB, 32 GB RAM",
+    "answers": "programar, equilibrado",
+    "recommended": "strata:coder/IQ1_M",
+    "alternatives": [
+      "strata:ornith/Q4_K_M",
+      "strata:qwen36/UD-Q4_K_XL"
+    ],
+    "eligible": 7,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Ampere 8 GB, 32 GB RAM",
+    "answers": "programar, rápido",
+    "recommended": "strata:gyro/Gyro-S",
+    "alternatives": [
+      "strata:coder/IQ1_M",
+      "strata:ornith/Q4_K_M"
+    ],
+    "eligible": 7,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Ampere 8 GB, 32 GB RAM",
+    "answers": "conversar, rápido",
+    "recommended": "strata:gyro/Gyro-S",
+    "alternatives": [
+      "strata:ornith/Q4_K_M",
+      "strata:qwen36/UD-Q4_K_XL"
+    ],
+    "eligible": 7,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Ampere 8 GB, 32 GB RAM",
+    "answers": "documentos + razonar, calidad",
+    "recommended": "strata:gyro/Gyro-M",
+    "alternatives": [
+      "strata:qwen36/UD-Q4_K_XL",
+      "strata:ornith/Q6_K"
+    ],
+    "eligible": 7,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Ampere 8 GB, 32 GB RAM",
+    "answers": "herramientas, equilibrado",
+    "recommended": "strata:gyro/Gyro-M",
+    "alternatives": [
+      "strata:qwen36/UD-Q4_K_XL",
+      "strata:coder/IQ1_M"
+    ],
+    "eligible": 7,
+    "noneReason": null
+  },
+  {
+    "machine": "sin NVIDIA (detección concluida)",
+    "answers": "para todo, equilibrado",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "sin NVIDIA (detección concluida)",
+    "answers": "para todo, rápido",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "sin NVIDIA (detección concluida)",
+    "answers": "para todo, calidad",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "sin NVIDIA (detección concluida)",
+    "answers": "programar, equilibrado",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "sin NVIDIA (detección concluida)",
+    "answers": "programar, rápido",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "sin NVIDIA (detección concluida)",
+    "answers": "conversar, rápido",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "sin NVIDIA (detección concluida)",
+    "answers": "documentos + razonar, calidad",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "sin NVIDIA (detección concluida)",
+    "answers": "herramientas, equilibrado",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "detección NVIDIA no concluida",
+    "answers": "para todo, equilibrado",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "detección NVIDIA no concluida",
+    "answers": "para todo, rápido",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "detección NVIDIA no concluida",
+    "answers": "para todo, calidad",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "detección NVIDIA no concluida",
+    "answers": "programar, equilibrado",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "detección NVIDIA no concluida",
+    "answers": "programar, rápido",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "detección NVIDIA no concluida",
+    "answers": "conversar, rápido",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "detección NVIDIA no concluida",
+    "answers": "documentos + razonar, calidad",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "detección NVIDIA no concluida",
+    "answers": "herramientas, equilibrado",
+    "recommended": null,
+    "alternatives": [],
+    "eligible": 0,
+    "noneReason": "recommender.none.noEngine"
+  },
+  {
+    "machine": "1x Blackwell 16 GB, 16 GB RAM",
+    "answers": "para todo, equilibrado",
+    "recommended": "strata:inkling-2-mini/SQ-10",
+    "alternatives": [
+      "basalt:Gemma-4-12B-it-F8",
+      "basalt:Qwen4-35B-A3B-MXFP8"
+    ],
+    "eligible": 9,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Blackwell 16 GB, 16 GB RAM",
+    "answers": "para todo, rápido",
+    "recommended": "strata:inkling-2-mini/SQ-10",
+    "alternatives": [
+      "basalt:Gemma-4-12B-it-F8",
+      "basalt:Qwen4-35B-A3B-NVFP4"
+    ],
+    "eligible": 9,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Blackwell 16 GB, 16 GB RAM",
+    "answers": "para todo, calidad",
+    "recommended": "strata:inkling-2-mini/UD-Q4_K_XL",
+    "alternatives": [
+      "basalt:Gemma-4-12B-it-F8",
+      "basalt:Qwen4-35B-A3B-MXFP8"
+    ],
+    "eligible": 9,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Blackwell 16 GB, 16 GB RAM",
+    "answers": "programar, equilibrado",
+    "recommended": "strata:inkling-2-mini/SQ-10",
+    "alternatives": [
+      "basalt:Gemma-4-12B-it-F8",
+      "basalt:Qwen4-35B-A3B-MXFP8"
+    ],
+    "eligible": 9,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Blackwell 16 GB, 16 GB RAM",
+    "answers": "programar, rápido",
+    "recommended": "strata:inkling-2-mini/SQ-10",
+    "alternatives": [
+      "basalt:Gemma-4-12B-it-F8",
+      "basalt:Qwen4-35B-A3B-NVFP4"
+    ],
+    "eligible": 9,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Blackwell 16 GB, 16 GB RAM",
+    "answers": "conversar, rápido",
+    "recommended": "strata:inkling-2-mini/SQ-10",
+    "alternatives": [
+      "basalt:Gemma-4-12B-it-F8",
+      "basalt:Qwen4-35B-A3B-NVFP4"
+    ],
+    "eligible": 9,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Blackwell 16 GB, 16 GB RAM",
+    "answers": "documentos + razonar, calidad",
+    "recommended": "strata:inkling-2-mini/UD-Q4_K_XL",
+    "alternatives": [
+      "basalt:Gemma-4-12B-it-F8",
+      "basalt:Qwen4-35B-A3B-MXFP8"
+    ],
+    "eligible": 9,
+    "noneReason": null
+  },
+  {
+    "machine": "1x Blackwell 16 GB, 16 GB RAM",
+    "answers": "herramientas, equilibrado",
+    "recommended": "strata:inkling-2-mini/SQ-10",
+    "alternatives": [
+      "basalt:Gemma-4-12B-it-F8",
+      "basalt:Qwen4-35B-A3B-MXFP8"
+    ],
+    "eligible": 9,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM, 25 GB de disco",
+    "answers": "para todo, equilibrado",
+    "recommended": "basalt:Inkling-2-Mini-NVFP4-MX8",
+    "alternatives": [
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "strata:inkling-2-mini/SQ-20"
+    ],
+    "eligible": 13,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM, 25 GB de disco",
+    "answers": "para todo, rápido",
+    "recommended": "basalt:Inkling-2-Mini-NVFP4-MX8",
+    "alternatives": [
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "strata:inkling-2-mini/SQ-10"
+    ],
+    "eligible": 13,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM, 25 GB de disco",
+    "answers": "para todo, calidad",
+    "recommended": "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "strata:inkling-2-mini/SQ-20"
+    ],
+    "eligible": 13,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM, 25 GB de disco",
+    "answers": "programar, equilibrado",
+    "recommended": "basalt:Inkling-2-Mini-NVFP4-MX8",
+    "alternatives": [
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "strata:inkling-2-mini/SQ-20"
+    ],
+    "eligible": 13,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM, 25 GB de disco",
+    "answers": "programar, rápido",
+    "recommended": "basalt:Inkling-2-Mini-NVFP4-MX8",
+    "alternatives": [
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "strata:inkling-2-mini/SQ-10"
+    ],
+    "eligible": 13,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM, 25 GB de disco",
+    "answers": "conversar, rápido",
+    "recommended": "basalt:Inkling-2-Mini-NVFP4-MX8",
+    "alternatives": [
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "strata:inkling-2-mini/SQ-10"
+    ],
+    "eligible": 13,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM, 25 GB de disco",
+    "answers": "documentos + razonar, calidad",
+    "recommended": "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "strata:inkling-2-mini/SQ-20"
+    ],
+    "eligible": 13,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 16 GB, 64 GB RAM, 25 GB de disco",
+    "answers": "herramientas, equilibrado",
+    "recommended": "basalt:Inkling-2-Mini-NVFP4-MX8",
+    "alternatives": [
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "strata:inkling-2-mini/SQ-20"
+    ],
+    "eligible": 13,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 96 GB, 512 GB RAM",
+    "answers": "para todo, equilibrado",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 42,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 96 GB, 512 GB RAM",
+    "answers": "para todo, rápido",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 42,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 96 GB, 512 GB RAM",
+    "answers": "para todo, calidad",
+    "recommended": "basalt:Qwen4-35B-A3B-MXFP8",
+    "alternatives": [
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "basalt:ERNIE-5.5-Flash-Preview-MXFP4"
+    ],
+    "eligible": 42,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 96 GB, 512 GB RAM",
+    "answers": "programar, equilibrado",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 42,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 96 GB, 512 GB RAM",
+    "answers": "programar, rápido",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 42,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 96 GB, 512 GB RAM",
+    "answers": "conversar, rápido",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 42,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 96 GB, 512 GB RAM",
+    "answers": "documentos + razonar, calidad",
+    "recommended": "basalt:Qwen4-35B-A3B-MXFP8",
+    "alternatives": [
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4",
+      "basalt:ERNIE-5.5-Flash-Preview-MXFP4"
+    ],
+    "eligible": 42,
+    "noneReason": null
+  },
+  {
+    "machine": "2x Blackwell 96 GB, 512 GB RAM",
+    "answers": "herramientas, equilibrado",
+    "recommended": "basalt:Qwen4-35B-A3B-NVFP4",
+    "alternatives": [
+      "basalt:Inkling-2-Mini-NVFP4-MX8",
+      "basalt:Qwen3.8-27B-QUASAR-NVFP4"
+    ],
+    "eligible": 42,
+    "noneReason": null
+  }
+]

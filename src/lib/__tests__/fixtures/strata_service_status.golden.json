@@ -1,0 +1,35 @@
+{
+  "state": "ready",
+  "generation": 1,
+  "engine": "strata",
+  "profileId": "strata-golden",
+  "pid": 4242,
+  "exitCode": null,
+  "uptimeMs": 5000,
+  "lastError": null,
+  "lifecycle": {
+    "events": [
+      {
+        "event": "starting",
+        "profile": null,
+        "modelId": "Qwen3.8-Flash-Next",
+        "pid": 4242
+      },
+      {
+        "event": "ready",
+        "instanceId": "inst-abc",
+        "pid": 4242,
+        "apiUrl": "http://127.0.0.1:8080",
+        "boundHost": "127.0.0.1",
+        "boundPort": 8080,
+        "modelId": "Qwen3.8-Flash-Next",
+        "modelState": "ready",
+        "apiState": "ready"
+      }
+    ],
+    "garbageLines": 2,
+    "truncatedLines": 0
+  },
+  "failure": null,
+  "startingDetail": null
+}

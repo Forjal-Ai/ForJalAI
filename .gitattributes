@@ -1,0 +1,11 @@
+# Normalización de finales de línea por tipo de archivo.
+#
+# Los golden files de contratos IPC (`src/lib/__tests__/fixtures/*.golden.json`)
+# se serializan desde Rust con saltos de línea LF (`serde_json` produce `\n`) y
+# se comparan BYTE A BYTE contra el disco. Con `core.autocrlf=true`, git
+# convertiría estos archivos a CRLF al hacer checkout y rompería la comparación
+# (aunque el contenido lógico no haya cambiado). Fijamos LF explícitamente para
+# estos patrones: el almacenamiento en el repositorio es LF y el checkout
+# también (sin conversión), de modo que la comparación byte a byte es estable
+# en cualquier máquina.
+*.golden.json text eol=lf

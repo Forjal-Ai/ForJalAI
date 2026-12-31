@@ -1,0 +1,82 @@
+[
+  {
+    "field": "exePath",
+    "code": "exePathExtension",
+    "message": {
+      "code": "profile.path.engineExtension",
+      "params": {
+        "extension": "exe",
+        "path": "C:\\ficticio\\motor.bin"
+      }
+    },
+    "severity": "warning"
+  },
+  {
+    "field": "modelPath",
+    "code": "modelPathExtension",
+    "message": {
+      "code": "profile.path.modelExtension",
+      "params": {
+        "extension": "basalt",
+        "path": "C:\\ficticio\\modelo.gguf"
+      }
+    },
+    "severity": "warning"
+  },
+  {
+    "field": "pythonPath",
+    "code": "pythonPathExtension",
+    "message": {
+      "code": "profile.path.pythonExtension",
+      "params": {
+        "extension": "exe",
+        "path": "C:\\ficticio\\python.bat"
+      }
+    },
+    "severity": "warning"
+  },
+  {
+    "field": "exePath",
+    "code": "exePathMissing",
+    "message": {
+      "code": "profile.path.missing",
+      "params": {
+        "path": "C:\\ficticio\\no-existe.exe"
+      }
+    },
+    "severity": "error"
+  },
+  {
+    "field": "modelPath",
+    "code": "modelPathMissing",
+    "message": {
+      "code": "profile.path.missing",
+      "params": {
+        "path": "C:\\ficticio\\no-existe.basalt"
+      }
+    },
+    "severity": "error"
+  },
+  {
+    "field": "pythonPath",
+    "code": "pythonPathMissing",
+    "message": {
+      "code": "profile.path.missing",
+      "params": {
+        "path": "C:\\ficticio\\no-existe\\python.exe"
+      }
+    },
+    "severity": "error"
+  },
+  {
+    "field": "exePath",
+    "code": "exePathNotFile",
+    "message": {
+      "code": "profile.path.notFile",
+      "params": {
+        "path": "C:\\ficticio"
+      }
+    },
+    "severity": "error"
+  }
+]

@@ -1,0 +1,237 @@
+/* Design tokens — ForJalAI (T3b)
+   Blanco y negro de base; el color solo con significado:
+   - azul  (primary) = importante: botón principal, sección activa, enlaces,
+     «Recomendado», anillo de foco;
+   - verde (success) = verificado / listo;
+   - rojo  (danger)  = SOLO errores;
+   - cian  (neon)    = vivo ahora mismo (T6, fase 5d): la sección abierta, el
+     cuadro donde se escribe, el modelo que carga, contesta o está en marcha;
+   - gris  (text-muted) = secundario.
+   Cada color con significado tiene dos tokens: el de RELLENO (fondos, puntos,
+   barras, bordes) y el de TEXTO (`-text`), que es el único que puede
+   colorear letras: los rellenos no siempre llegan a AA como texto.
+   Todos los colores de la app viven aquí (prueba `tokens.test.ts`); la única
+   excepción es el propio logo (`src/brand/ForjalLogo.tsx`).
+   El prefijo `--law-*` es interno (nombre heredado) y no se cambia. */
+
+:root {
+  color-scheme: dark;
+
+  /* ── Noche (predeterminado antes de resolver el tema) ── */
+  --law-bg: #0b0b0c;
+  --law-surface: #151517;
+  --law-surface-raised: #1c1c1f;
+  --law-surface-hover: #242428;
+  --law-border: #2a2a2e;
+  --law-border-strong: #3a3a40;
+  /* Borde de lo que se pulsa o se rellena: ≥ 3:1 (WCAG 1.4.11). */
+  --law-control-border: #74747d;
+  --law-text: #f2f2f3;
+  --law-text-muted: #9b9ba3;
+
+  --law-primary: #2563eb;
+  --law-primary-hover: #1d4ed8;
+  --law-primary-text: #60a5fa;
+  --law-on-primary: #ffffff;
+  --law-primary-soft: color-mix(in srgb, var(--law-primary) 18%, transparent);
+  --law-focus: #60a5fa;
+
+  --law-neon: #22d3ee;
+  --law-neon-text: #67e8f9;
+  --law-neon-soft: color-mix(in srgb, var(--law-neon) 12%, transparent);
+  /* Luz ambiente detrás de una portada: quieta, se pinta una vez. */
+  --law-halo: color-mix(in srgb, var(--law-neon) 9%, transparent);
+  --law-halo-wide: color-mix(in srgb, var(--law-primary) 15%, transparent);
+  --law-neon-glow: 0 0 14px color-mix(in srgb, var(--law-neon) 45%, transparent);
+  --law-neon-line: linear-gradient(90deg, var(--law-primary), var(--law-neon));
+
+  --law-success: #22c55e;
+  --law-success-text: #4ade80;
+  --law-success-soft: color-mix(in srgb, var(--law-success) 12%, transparent);
+
+  --law-danger: #ef4444;
+  --law-danger-text: #f87171;
+  --law-danger-soft: color-mix(in srgb, var(--law-danger) 12%, transparent);
+  /* Botón de peligro: blanco sobre #ef4444 no llega a 4,5:1 (3,8). */
+  --law-danger-button: #dc2626;
+  --law-on-danger: #ffffff;
+
+  /* Avisos (D8 de T6): ámbar, siempre con icono o texto; solo avisa, nunca
+     decora (sustituye al gris de T3b). */
+  --law-warning: #f59e0b;
+  --law-warning-text: #fbbf24;
+  --law-warning-soft: color-mix(in srgb, var(--law-warning) 12%, transparent);
+  /* Fondo neutro de notas y franjas que no avisan de nada. */
+  --law-notice-soft: color-mix(in srgb, var(--law-text) 6%, transparent);
+  /* Filo de luz en el borde de arriba de tarjetas y botones (T6). */
+  --law-edge: color-mix(in srgb, var(--law-text) 5%, transparent);
+  /* Y el degradado que baja desde él. */
+  --law-sheen: color-mix(in srgb, var(--law-text) 2.5%, transparent);
+
+  /* Lo que apaga la página detrás de una ventana. */
+  --law-scrim: rgba(0, 0, 0, 0.6);
+  /* Y sobre una imagen, o detrás de una entera: siempre oscuro, y lo de encima, claro. */
+  --law-scrim-strong: rgba(8, 10, 15, 0.94);
+  --law-on-scrim: #f2f2f3;
+  --law-on-scrim-border: rgba(255, 255, 255, 0.34);
+  --law-on-scrim-hover: rgba(255, 255, 255, 0.14);
+
+  /* Resaltado de código (sobre --law-surface-raised) */
+  --law-code-comment: #8b8b94;
+  --law-code-keyword: #c792ea;
+  --law-code-string: #9ece6a;
+  --law-code-number: #f0a45d;
+  --law-code-title: #7aa2f7;
+  --law-code-attr: #4fd6be;
+  --law-code-meta: #9b9ba3;
+  --law-code-deletion: #f7768e;
+
+  /* Tipografía — tipografía del sistema; Segoe UI en Windows */
+  --law-font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --law-font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --law-font-mono: "Cascadia Code", "Consolas", ui-monospace, monospace;
+  --law-text-xs: 0.75rem;
+  --law-text-sm: 0.8125rem;
+  --law-text-md: 0.9375rem;
+  --law-text-lg: 1.125rem;
+  --law-text-xl: 1.625rem;
+
+  /* Espaciado (escala 4px) */
+  --law-space-1: 4px;
+  --law-space-2: 8px;
+  --law-space-3: 12px;
+  --law-space-4: 16px;
+  --law-space-5: 24px;
+  --law-space-6: 32px;
+  --law-space-8: 48px;
+
+  /* Radios moderados */
+  --law-radius-sm: 7px;
+  --law-radius-md: 10px;
+  --law-radius-lg: 14px;
+  --law-radius-xl: 20px;
+  --law-radius-pill: 999px;
+
+  /* Sombras suaves y discretas (la grande, para lo que flota) */
+  --law-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --law-shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --law-shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+
+  /* Transiciones 150–220 ms; la lenta, solo para lo que entra una vez. */
+  --law-duration-fast: 150ms;
+  --law-duration-base: 200ms;
+  --law-duration-slow: 360ms;
+  --law-ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --law-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --law-sidebar-width: 236px;
+  --law-sidebar-collapsed-width: 60px;
+  --law-header-height: 64px;
+  /* Ancho máximo de una página; lo que sobra se reparte a los lados. */
+  --law-page-width: 1120px;
+  --law-page-margin: 32px;
+}
+
+/* ── Día ── */
+:root[data-law-theme="light"] {
+  color-scheme: light;
+
+  --law-scrim: rgba(0, 0, 0, 0.35);
+  /* Los mismos que de noche, a propósito: van encima de una imagen, no de la página. */
+  --law-scrim-strong: rgba(8, 10, 15, 0.94);
+  --law-on-scrim: #f2f2f3;
+  --law-on-scrim-border: rgba(255, 255, 255, 0.34);
+  --law-on-scrim-hover: rgba(255, 255, 255, 0.14);
+  --law-bg: #ffffff;
+  --law-surface: #f6f6f7;
+  --law-surface-raised: #efeff1;
+  --law-surface-hover: #e7e7ea;
+  --law-border: #e2e2e5;
+  --law-border-strong: #c8c8cd;
+  --law-control-border: #7f7f88;
+  --law-text: #0b0b0c;
+  --law-text-muted: #5f5f68;
+
+  --law-primary: #2563eb;
+  --law-primary-hover: #1d4ed8;
+  --law-primary-text: #1d4ed8;
+  --law-on-primary: #ffffff;
+  --law-primary-soft: color-mix(in srgb, var(--law-primary) 10%, transparent);
+  --law-focus: #2563eb;
+
+  --law-neon: #0891b2;
+  --law-neon-text: #0c6b84;
+  --law-neon-soft: color-mix(in srgb, var(--law-neon) 9%, transparent);
+  --law-halo: color-mix(in srgb, var(--law-neon) 9%, transparent);
+  --law-halo-wide: color-mix(in srgb, var(--law-primary) 9%, transparent);
+  --law-neon-glow: 0 0 10px color-mix(in srgb, var(--law-neon) 28%, transparent);
+
+  /* Desviación declarada de la maqueta (#16a34a / #15803d): con esos valores
+     el verde no llega a AA sobre superficies elevadas ni sobre su fondo suave
+     (insignia «Verificado» en una tarjeta: 4,18:1). */
+  --law-success: #15803d;
+  --law-success-text: #166534;
+  --law-success-soft: color-mix(in srgb, var(--law-success) 10%, transparent);
+
+  --law-danger: #dc2626;
+  --law-danger-text: #b91c1c;
+  --law-danger-soft: color-mix(in srgb, var(--law-danger) 8%, transparent);
+  --law-danger-button: #dc2626;
+  --law-on-danger: #ffffff;
+
+  --law-warning: #b45309;
+  --law-warning-text: #92400e;
+  --law-warning-soft: color-mix(in srgb, var(--law-warning) 10%, transparent);
+  --law-notice-soft: color-mix(in srgb, var(--law-text) 5%, transparent);
+  --law-edge: color-mix(in srgb, var(--law-bg) 70%, transparent);
+  --law-sheen: color-mix(in srgb, var(--law-bg) 80%, transparent);
+
+  --law-code-comment: #5f5f68;
+  --law-code-keyword: #7c2fae;
+  --law-code-string: #24701a;
+  --law-code-number: #974a07;
+  --law-code-title: #1d4ed8;
+  --law-code-attr: #0b6e60;
+  --law-code-meta: #4b4b53;
+  --law-code-deletion: #b91c1c;
+
+  --law-shadow-sm: 0 1px 2px rgba(11, 11, 12, 0.06);
+  --law-shadow-md: 0 6px 20px rgba(11, 11, 12, 0.08);
+  --law-shadow-lg: 0 16px 40px rgba(11, 11, 12, 0.14);
+}
+
+/* Icono de aviso (D2): un triángulo en `mask` que toma el color del texto.
+   Se aplica con la clase `law-notice-icon` o desde las reglas de aviso. */
+:root {
+  --law-icon-warning: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z'/%3E%3Cpath d='M12 9v4'/%3E%3Cpath d='M12 17h.01'/%3E%3C/svg%3E");
+}
+
+/* Movimiento reducido (accesibilidad): lo pide el sistema o se elige en Ajustes
+   («Animaciones: reducidas»). `data-law-motion` lleva ya el resultado
+   (`lib/preferences.tsx`); la consulta de medios cubre lo que se pinte antes, y
+   cede si se pidió verlas aquí. Sin retrasos: lo que entra escalonado no puede
+   quedarse invisible esperando su turno. */
+:root[data-law-motion="reduced"],
+:root[data-law-motion="reduced"] *,
+:root[data-law-motion="reduced"] *::before,
+:root[data-law-motion="reduced"] *::after {
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-law-motion="full"]),
+  :root:not([data-law-motion="full"]) *,
+  :root:not([data-law-motion="full"]) *::before,
+  :root:not([data-law-motion="full"]) *::after {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+  }
+}

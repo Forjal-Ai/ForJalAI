@@ -1,0 +1,352 @@
+[package]
+name = "forjalai"
+version = "0.1.0"
+default-run = "forjalai"
+description = "ForJalAI: forja tu IA en casa / forge your AI at home"
+authors = ["WasFi99"]
+license = "MIT"
+edition = "2024"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "forjalai_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+# Features de construcción (T0.I3.2-E). NO son dependencias: no añaden crates
+# ni cambian las existentes.
+# - `harness`: compila el módulo `harness` (infraestructura de pruebas del
+#   gateway de turnos, T0.I3.2-D) y el binario `turn_gateway_harness` que lo
+#   consume. Desactivada por defecto: el producto distribuido (build de la
+#   app, `cargo build`/`tauri build`/`cargo check` sin la feature) NO incluye
+#   el harness —su código queda excluido del crate en tiempo de compilación,
+#   no «sin referenciar»—. Las pruebas de integración de TypeScript lo
+#   activan explícitamente (`cargo build --features harness`).
+# - `experimental-ipc` (T0.I3.3): compila el módulo `experimental` —la ruta
+#   experimental de IPC real de Tauri (autoridad de sesión + gateway de turnos
+#   + ventana experimental con ciclo de vida cableado + servidor HTTP/SSE local
+#   de pruebas). Desactivada por defecto: la compilación normal y el
+#   comportamiento de producción quedan INTACTOS (ningún comando nuevo, ninguna
+#   ventana nueva, ningún módulo nuevo en el binario). Activación:
+#   `tauri dev --features experimental-ipc` / `cargo check --features
+#   experimental-ipc`. La ruta experimental nunca toca la base real del usuario
+#   (sus bases son temporales o persistentes aisladas; ver el cabecero del
+#   módulo). Desde T0.I6-C la compilación NORMAL (sin esta feature) opera la
+#   ruta protegida de producción como comportamiento predeterminado.
+[features]
+harness = []
+experimental-ipc = []
+
+# Binario del harness de integración vertical (T0.I3.2-D): infraestructura de
+# pruebas, NO parte de la aplicación de producción. `required-features` hace
+# que cargo lo OMITA por completo cuando la feature `harness` está apagada
+# (build por defecto: ni se compila ni aparece en el producto).
+[[bin]]
+name = "turn_gateway_harness"
+required-features = ["harness"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+# Cliente HTTP para la detección de motores locales (Fase 2.0) y, desde T1.3,
+# para la consulta del catálogo remoto de releases (GitHub API).
+# Sin features por defecto: sin proxy del sistema, sin HTTP/2 y sin
+# descompresión. El cliente de loopback sigue siendo solo http://127.0.0.1.
+# (T1.3) `native-tls`: habilita HTTPS para el cliente REMOTO del catálogo
+# (https://api.github.com), manteniéndolo separado del cliente de inferencia.
+# Justificación: la plataforma verificada del registro es solo Windows, donde
+# `native-tls` se apoya en Schannel —el stack TLS del propio sistema—, usa el
+# almacén de certificados del equipo (sin bundles de CA embebidos que
+# envejezcan) y añade pocas crates. Tamaño: pequeño (schannel + wrappers).
+# Alternativas descartadas: `rustls-tls` (arrastra rustls+ring+webpki y roots
+# embebidos que ignoran el almacén del sistema; más peso sin beneficio en una
+# app Windows), y cualquier esquema sin TLS (imposible: la GitHub API exige
+# HTTPS).
+reqwest = { version = "0.12", default-features = false, features = ["json", "native-tls"] }
+# Bindings Win32 minimales para la capa nativa de procesos (Fase 2.1D.1):
+# CreateProcessW, Job Objects (KillOnJobClose), waits y códigos de salida.
+# Justificación: única forma de garantizar que los procesos propios mueren con
+# la app sin binarios ni dependencias externas. Alternativa descartada: crate
+# `windows` (mucho mayor); std::process no ofrece Job Objects.
+# Features estrictas: Foundation (HANDLE/CloseHandle/GetLastError),
+# Security (SECURITY_ATTRIBUTES), Threading (CreateProcessW, ResumeThread,
+# waits, códigos de salida, GetProcessHandleCount para pruebas de fugas de
+# handles, listas de atributos PROC_THREAD_ATTRIBUTE_HANDLE_LIST),
+# JobObjects (Job Object API), Pipes (CreatePipe/PeekNamedPipe para la
+# captura de stdout/stderr de la Fase 2.1D.3), System_IO (OVERLAPPED para el
+# bloqueo de archivo entre instancias del store de perfiles: `LockFileEx`
+# requiere una estructura real, no `NULL`, en las builds de Windows
+# verificadas) y Storage_FileSystem (ReadFile y CreateFileW del dispositivo
+# NUL, también para la captura).
+# (Fase 2.1E.2B) IpHelper (GetTcpTable2, MIB_TCPTABLE2): única forma de
+# comprobar qué PID es el DUEÑO de un puerto en escucha — necesaria para el
+# preflight de conflictos de puerto y para que la sonda de disponibilidad
+# verifique la titularidad del puerto sobre el PID gestionado. Solo lectura de
+# una tabla del kernel: no abre sockets ni toca procesos ajenos. Alternativa
+# descartada: utilidades externas tipo netstat (binario adicional, parsing de
+# texto, innecesario).
+# (T0.I3.1-B) Security_Cryptography (BCryptGenRandom con
+# BCRYPT_USE_SYSTEM_PREFERRED_RNG): única fuente autorizada de entropía para
+# las credenciales de sesión de la autoridad: RNG preferido del sistema
+# operativo, sin abrir algoritmos ni tocar el almacenamiento de claves. Sin
+# ella no hay forma de generar identidad no adivinable en Windows; std no
+# expone RNG del sistema. Alternativa descartada: cualquier generador casero
+# o hash como fuente (prohibido: no es entropía).
+# (T6) Performance (PDH, solo lectura): contador «GPU Process Memory», la única
+# fuente de la memoria de tarjeta de UN proceso en Windows (NVML no la da con
+# el controlador de escritorio). Sin paquete nuevo. Alternativa descartada:
+# ejecutar `nvidia-smi` o `typeperf` (prohibido: programas externos).
+# (T9, fase 2a) Security_Isolation (AppContainer: el contenedor en el que va cada
+# aplicación) y Security_Authorization (dar y quitar a ese contenedor el permiso en una
+# carpeta). UI_Controls y UI_WindowsAndMessaging (`TaskDialogIndirect`): la ventana que
+# confirma un programa antes de arrancarlo, con «Cancelar» señalado; el plugin de
+# diálogos señala siempre el primer botón. StationsAndDesktops (y Graphics_Gdi, que solo
+# trae un tipo que pide): el escritorio invisible en el que nace la que va encerrada, para
+# que no vea la pantalla. Sin paquete nuevo.
+# (T11) Wdk_Graphics_Direct3D: las funciones `D3DKMT…` de `gdi32.dll`, las del
+# Administrador de tareas, para leer las tarjetas que no son NVIDIA (nombre,
+# memoria, uso y temperatura). Sin COM, sin cargar nada del controlador y solo
+# lectura. Alternativas descartadas: DXGI (COM, que `windows-sys` no da) y ADL o
+# ADLX (solo AMD, y cargan una biblioteca del controlador).
+# (T12) System_SystemInformation: cuántos núcleos son de los rápidos, para «Afinar»
+# (`sysinfo` los cuenta sin distinguirlos), y los módulos de RAM que declara la placa.
+# System_ProcessStatus: la memoria que un programa devuelve al cerrarse
+# (`PrivateWorkingSetSize`), para «Hacer sitio»; la que da `sysinfo` cuenta varias veces
+# lo que comparten los procesos de un mismo programa. Sin paquete nuevo y sin permisos.
+# (T13) System_Diagnostics_Debug (`SetErrorMode`): que el proceso que abre los documentos no enseñe la
+# ventana de «ha dejado de funcionar» si un archivo lo tumba.
+# (T16) UI_Shell (`ShellExecuteW`): abrir en el navegador las páginas de ForJalAI, que van escritas en el
+# programa. Sin paquete nuevo. Alternativa descartada: el complemento de Tauri para abrir enlaces, que
+# deja a la ventana pedir cualquier dirección y obliga a ampliar sus permisos. System_EventLog: leer lo que
+# Windows apuntó de un cierre por un fallo; Globalization: en qué idioma decirlo si no hay ventana.
+windows-sys = { version = "0.61.2", features = ["Wdk_Graphics_Direct3D", "Win32_Foundation", "Win32_Globalization", "Win32_Security", "Win32_Security_Authorization", "Win32_Security_Cryptography", "Win32_Security_Isolation", "Win32_System_Threading", "Win32_System_JobObjects", "Win32_System_Pipes", "Win32_System_IO", "Win32_System_Performance", "Win32_System_ProcessStatus", "Win32_System_SystemInformation", "Win32_System_Diagnostics_Debug", "Win32_System_EventLog", "Win32_Storage_FileSystem", "Win32_NetworkManagement_IpHelper", "Win32_System_StationsAndDesktops", "Win32_Graphics_Gdi", "Win32_UI_Controls", "Win32_UI_Shell", "Win32_UI_WindowsAndMessaging"] }
+# (T12) Pedir a WebView2 que suelte memoria con la ventana minimizada
+# (`SetMemoryUsageTargetLevel`). Tauri da el control, pero no esa llamada. Los dos ya están
+# en el grafo, con estas versiones (los usa `wry`): no añaden nada al binario.
+webview2-com = "0.39"
+windows-core = "0.62"
+# Diálogos nativos de selección de archivos (Fase 2.1E.1A).
+# Justificación: plugin oficial de Tauri 2 para el selector nativo de Windows
+# (exe del motor, modelo .basalt, Python). Usa el diálogo del propio sistema,
+# no devuelve permisos de lectura de archivos al webview: la UI solo recibe la
+# ruta elegida por el usuario. Tamaño: pequeño (rfd + tauri-plugin-2 wrapper).
+# Alternativa descartada: envolver rfd en un comando propio (mismo peso de
+# dependencia sin el mantenimiento oficial ni la integración de ACL/permisos).
+tauri-plugin-dialog = "2"
+# Persistencia local de conversaciones (Fase 2.1E.3B.6.1).
+# Justificación: SQLite es el almacén declarado en docs/ARCHITECTURE.md §4.3 y
+# decisión 3 para datos con consultas estructuradas (chat). `rusqlite` 0.43.0 es
+# el wrapper mantenido de referencia del ecosistema (MIT; SQLite embebido es
+# dominio público). `default-features = false` + solo `bundled`: compila el
+# amalgamado de SQLite con `cc` (MSVC, herramienta ya obligatoria para Tauri en
+# Windows), sin dependencias de sistema, sin TLS ni extensiones, y sin las
+# features por defecto del crate (`cache`→hashlink, `ffi-sqlite-wasm-rs`) que
+# aquí sobran. Distribución futura: binario autocontenido, sin DLLs externas.
+# Alternativas descartadas: JSON por archivo (sin integridad referencial ni
+# transacciones: inviable para mensajes con orden y estados), `sea-orm`/`diesel`
+# (ORMs completos con peso y superficie de ataque mayores que la necesidad:
+# el acceso es de dominio cerrado, no generérico).
+# (T13) `functions`: un `LIKE` que no distingue tildes, para las cuentas de las tablas
+# (src/documents/tables.rs). Es una opción vacía: no trae ningún paquete.
+rusqlite = { version = "0.43", default-features = false, features = ["bundled", "functions"] }
+# Lectura de GPUs NVIDIA (T1.4B): NVML es la API del propio driver de NVIDIA;
+# `nvml-wrapper` la carga DINÁMICAMENTE (libloading) desde el driver instalado
+# —no se distribuye ni se enlaza nada de NVIDIA—, así que en un equipo sin
+# driver NVIDIA la inicialización devuelve un error que se traduce a
+# «desconocido» (NUNCA un error que bloquee la app). Justificación: única vía
+# segura y mantenida para leer nombre, VRAM, compute capability, versión del
+# driver, API CUDA del driver y bus PCI de GPUs NVIDIA; las alternativas
+# descartadas son ejecutar `nvidia-smi` (prohibido: programas externos) o
+# bindings a mano (superficie de FFI sin mantenimiento). Tamaño: pequeño
+# (nvml-wrapper-sys = bindings generados + bitflags + libloading). Licencia
+# MIT OR Apache-2.0. Features: las de defecto ya están vacías; se declara
+# `default-features = false` explícito (sin `legacy-functions` ni `serde`:
+# este crate no serializa tipos de NVML, convierte a sus propios hechos).
+# Gateada por plataforma: NVML solo existe en Windows y Linux (en macOS la
+# dependencia ni se compila; la GPU de Apple Silicon se detecta por
+# arquitectura, ver `src-tauri/src/system/`).
+[target.'cfg(any(windows, target_os = "linux"))'.dependencies]
+nvml-wrapper = { version = "0.13", default-features = false }
+# Información del sistema multiplataforma (T1.4B): RAM total/disponible,
+# espacio libre del volumen de datos de la app, nombre/versión del SO y
+# modelo de CPU con núcleos. Justificación: comprobado que NINGUNA dependencia
+# ya presente cubre estos datos de forma multiplataforma (`windows-sys` solo
+# daría información de Windows vía Win32 y el producto es multiplataforma;
+# `tauri`/`std` no exponen RAM/disco/CPU). `sysinfo` es el crate de
+# referencia del ecosistema para esto (MIT). Tamaño: medio (ntapi en Windows,
+# libc en Unix; sin TLS ni runtime propio). Alternativas descartadas: Win32 a
+# mano (no cubre Linux/macOS y multiplicaría la superficie de FFI), `std` (no
+# expone estos hechos), ejecutar `wmic`/PowerShell (prohibido: programas
+# externos). Versión fijada a la serie 0.30 (0.30.13, MSRV 1.69): en esa
+# serie el núcleo (`System`, `Disks`, RAM, CPUs, SO) NO está gateado por
+# features —no hay subfeatures que elegir—, así que
+# `default-features = false` ya es el mínimo posible: descarta `multithread`
+# (rayon), innecesario para un sondeo bajo demanda de un solo hilo. La serie
+# 0.40+ re-introduce features (`system`, `disk`, `gpu`…) pero cambia la API a
+# constructores con `Result` y sube el MSRV a 1.95; se opta por la API
+# verificada de 0.30 (la enumeración DXGI de 0.40 NO se usa: la detección de
+# GPU no NVIDIA en Windows queda declarada pendiente en T1.4B).
+sysinfo = { version = "0.30", default-features = false }
+# Descarga, verificación e instalación de paquetes de motor (T1.5A). Cuatro
+# dependencias nuevas, todas autorizadas para esta fase y comprobado que NINGUNA
+# dependencia existente cubre la necesidad (std no expone SHA-256 ni lectura de
+# archives; `tauri`/`serde`/`reqwest` no incluyen compresión ni hash).
+#
+# (1) `sha2` 0.10 (RustCrypto): SHA-256 EN STREAMING para verificar el paquete
+# descargado contra el digest publicado por la fuente oficial (chunk a chunk,
+# sin cargar el paquete en memoria). Justificación: implementación de referencia
+# del ecosistema, mantenedora activa. La serie 0.10 es la QUE YA ESTÁ EN EL
+# GRAFO de tiempo de ejecución (`wry` la arrastra: 0.10.9 en Cargo.lock), así
+# que esta dependencia NO añade ninguna crate nueva al binario (unifica con la
+# existente). Alternativas descartadas: sha2 0.11+ (arrastraría sha2 0.11 +
+# digest 0.11 NUEVAS al grafo de ejecución; tauri-codegen ya las trae, pero
+# solo como dependencias de compilación), hash casero (prohibido: sin
+# verificación criptográfica real) y el hash de `tauri` (no expuesto).
+# Versión fijada a la serie 0.10 (0.10.9 en el lock actual).
+sha2 = "0.10"
+# (T13) `base64`: las imágenes viajan al motor dentro de la petición, escritas así: es lo que pide
+# su API. Sin paquete nuevo: esta versión ya va en el programa (la usa `hyper-util`).
+# Alternativa descartada: escribirlo a mano.
+base64 = "0.23"
+# (2) `zip` 9 (zip-rs): lectura/extracción de .zip (paquetes Windows).
+# Justificación: crate de referencia del ecosistema para zip (MIT). Versión
+# fijada a la serie 9 (9.10.1 en el lock actual; la 9.9.0 daba por dañados los archivos
+# con ciertas fechas extendidas, y entre ellos había Excel de verdad: T13).
+# Features MÍNIMAS: `default-features = false` descarta aes-crypto (entradas
+# cifradas: no se admiten), bzip2, deflate64, lzma, ppmd, time, zstd y xz
+# (ningún formato que los paquetes oficiales usen). La nota de la tarea pedía
+# «solo `deflate`»: en la serie 9 la feature `deflate` arrastra `deflate-zopfli`
+# (compresión, peso muerto para una lectura) y `deflate-flate2-zlib-rs` (un
+# SEGUNDO backend decompresor), así que la feature mínima puro-Rust equivalente
+# es `deflate-flate2` (deflate vía `flate2`, con el backend que fija este
+# proyecto abajo). Desviación documentada: mismo resultado (lectura de entradas
+# deflate/store con un solo backend puro-Rust), menos peso.
+# Alternativas descartadas: serie 2.x/4.x (donde «deflate» sí era mínima:
+# versiones sin mantener frente a la 9), `zip` con features por defecto
+# (peso muerto: bzip2/zstd/lzma/xz/time/aes).
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+# (3) `flate2` 1 (rust-lang/flate2-rs): backend de descompresión deflate para
+# `zip` (feature `deflate-flate2`) Y para gzip de los .tar.gz Linux
+# (`flate2::read::GzDecoder`). Backend RUST PURO: feature `rust_backend`
+# (miniz_oxide), SIN librerías C del sistema. Justificación: crate de
+# referencia, mantenido por rust-lang; YA está en el grafo (1.1.11 vía `png`
+# del toolchain de íconos de Tauri): no añade crates de backend nuevas. La
+# feature por defecto (`runtime_detection`) solo activa detección en tiempo de
+# ejecución para backends zlib C (no usados), así que se fija el mínimo:
+# `default-features = false` + `rust_backend`. Alternativas descartadas:
+# backend `zlib`/`zlib-ng`/`zlib-rs` (una librería C o un segundo backend
+# puro-Rust que duplicarían lo que miniz_oxide ya resuelve).
+# Versión fijada a la serie 1 (1.1.11 en el lock actual).
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+# (4) `tar` 0.4 (composefs/tar-rs): lectura/extracción de .tar.gz (paquetes
+# Linux; la descompresión gzip la aporta `flate2`). Justificación: crate de
+# referencia del ecosistema para tar (MIT OR Apache-2.0), mantenido por el
+# proyecto composefs. Versión fijada a la serie 0.4 (0.4.46, MSRV 1.63).
+# Features MÍNIMAS: `default-features = false` descarta `xattr` (atributos
+# extendidos de Unix: los packages oficiales no los usan y Windows no los
+# tiene; la extracción aplica solo el modo POSIX cuando el archive lo declara).
+# Alternativas descartadas: `tar` con features por defecto (xattr innecesario),
+# shelling-out a `tar` del sistema (prohibido: programas externos).
+tar = { version = "0.4", default-features = false }
+# Lectura de Markdown al guardar una conversación (T8, fase 1b). Una respuesta
+# detenida a mitad deja abierto un bloque de código o de HTML, y al guardarla se
+# tragaría el resto del archivo: hay que saber si algo ha quedado abierto.
+# Justificación: `pulldown-cmark` es el lector de CommonMark de referencia en
+# Rust (lo usa rustdoc), MIT, mantenido (0.13.6, octubre de 2026). Tamaño: 157 KB
+# de fuentes y una crate nueva (`unicase`); `bitflags` y `memchr` ya están en el
+# grafo. Alternativa descartada: reglas propias. Una valla dentro de una lista
+# se cierra según su sangría, la de su cita y la de la lista, y equivocarse
+# estropea el archivo sin avisar.
+# `default-features = false`: sin el programa de consola ni la salida HTML.
+pulldown-cmark = { version = "0.13", default-features = false }
+
+# Leer archivos de trabajo (T13). Todo corre en otro proceso, encerrado (src/documents).
+#
+# (1) `hayro` 0.10: los PDF. Da cada letra con su sitio en la página y pinta las escaneadas. MIT u
+# Apache-2.0, sin código inseguro propio y mantenido (del proyecto Typst). Es lo que más pesa: el
+# programa crece unos 6 MB, sobre todo por las tablas de letras asiáticas. Alternativas descartadas:
+# `pdf-extract` (dejaba entre el 25 y el 68 % de las palabras en su orden, y perdía las tablas),
+# `pdfium` y `mupdf` (bibliotecas en C que habría que distribuir; la segunda, AGPL).
+hayro = "0.10"
+# (2) `calamine` 0.41: las hojas de cálculo (.xls, .xlsx, .xlsm, .xlsb y .ods). MIT, es la de
+# referencia. Trae las tres siguientes, que se usan también para Word y PowerPoint.
+calamine = "0.41"
+quick-xml = "0.42"
+cfb = "0.17"
+encoding_rs = "0.8"
+# (3) El lector de texto que trae Windows (`Windows.Media.Ocr`), para lo escaneado. Esta versión de
+# `windows` ya está en el grafo (la usa `tao`): solo se encienden sus funciones. Alternativas
+# descartadas: Tesseract (C++, y hay que distribuir sus idiomas) y un modelo (descarga y tarjeta).
+windows = { version = "0.62", default-features = false, features = ["Foundation_Collections", "Globalization", "Graphics_Imaging", "Media_Ocr", "Storage_Streams"] }
+
+[dev-dependencies]
+# Solo para pruebas asíncronas del backend (#[tokio::test]); no afecta al binario.
+tokio = { version = "1", features = ["macros", "rt"] }
+# Solo en el perfil de pruebas: CreateHardLinkW (Win32_Storage_FileSystem)
+# para enlazar el auxiliar cuando el entorno de pruebas ya está dentro de un
+# Job Object que prohíbe anidar. No añade código al binario de la app.
+windows-sys = { version = "0.61.2", features = ["Win32_Storage_FileSystem"] }
+
+
+# (T12) Comprobar lo guardado en el disco: 443 MB son 0,3 s, y sin optimizar, 15, más de lo que
+# cuesta releer la conversación. Solo cambia las compilaciones de desarrollo.
+[profile.dev.package.sha2]
+opt-level = 3
+
+# (T13) Leer un documento: sin optimizar, un PDF tarda decenas de veces más, y también se lee así
+# mientras se programa. Solo cambia las compilaciones de desarrollo.
+[profile.dev.package.hayro]
+opt-level = 3
+[profile.dev.package.hayro-interpret]
+opt-level = 3
+[profile.dev.package.hayro-syntax]
+opt-level = 3
+[profile.dev.package.hayro-cmap]
+opt-level = 3
+[profile.dev.package.hayro-font]
+opt-level = 3
+[profile.dev.package.hayro-postscript]
+opt-level = 3
+[profile.dev.package.hayro-jpeg2000]
+opt-level = 3
+[profile.dev.package.hayro-jbig2]
+opt-level = 3
+[profile.dev.package.hayro-ccitt]
+opt-level = 3
+[profile.dev.package.vello_cpu]
+opt-level = 3
+[profile.dev.package.vello_common]
+opt-level = 3
+[profile.dev.package.skrifa]
+opt-level = 3
+[profile.dev.package.kurbo]
+opt-level = 3
+[profile.dev.package.calamine]
+opt-level = 3
+[profile.dev.package.quick-xml]
+opt-level = 3
+[profile.dev.package.zip]
+opt-level = 3
+[profile.dev.package.flate2]
+opt-level = 3
+[profile.dev.package.miniz_oxide]
+opt-level = 3
+[profile.dev.package.encoding_rs]
+opt-level = 3
+[profile.dev.package.cfb]
+opt-level = 3
+
+# Read the optimization guideline for more details: https://tauri.app/concept/size/#cargo-configuration
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = 3
+panic = "abort"
+strip = true

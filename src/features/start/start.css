@@ -1,0 +1,323 @@
+/* «Empezar» (T2): bienvenida, cuestionario, recomendación y progreso. */
+
+/* Bienvenida: qué va a pasar y el botón; debajo, tu equipo en fichas. */
+.law-card.law-start__welcome {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--law-space-2);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 48px var(--law-space-5) 52px;
+  text-align: center;
+  /* La misma luz de la portada del chat: baja desde arriba y se apaga pronto. */
+  background: radial-gradient(70% 58% at 50% 0, var(--law-halo-wide), transparent) var(--law-surface);
+}
+.law-start__welcome h2 {
+  font-size: 2.125rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+.law-start__welcome p {
+  max-width: 60ch;
+  color: var(--law-text-muted);
+}
+.law-start__welcome .law-button {
+  min-width: 9rem;
+  min-height: 42px;
+  margin-top: var(--law-space-4);
+}
+.law-start__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--law-space-4) var(--law-space-5);
+}
+.law-start__fact {
+  display: block;
+}
+.law-start__facts li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}
+.law-start__fact::first-letter {
+  text-transform: uppercase;
+}
+.law-start__facts svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--law-neon-text);
+}
+
+.law-card.law-start__card--main {
+  padding: var(--law-space-6);
+  border-color: var(--law-border-strong);
+}
+
+.law-start__machine {
+  margin: 0;
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+}
+
+.law-start__group {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--law-space-2);
+  margin: 0 0 var(--law-space-5);
+  padding: 0;
+  border: none;
+}
+
+.law-start__legend {
+  margin-bottom: var(--law-space-2);
+  padding: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.law-start__group .law-guided__option {
+  min-height: 46px;
+  padding: var(--law-space-3);
+}
+/* Lo que prefieres y, debajo, qué significa. */
+.law-start__hint {
+  display: block;
+  margin-top: 2px;
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+
+.law-start__muted {
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+}
+
+.law-start__reasons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+  margin: 0;
+  padding-left: var(--law-space-5);
+}
+
+.law-start__steps {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.law-start__step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--law-space-3);
+  padding: 10px 0;
+}
+
+.law-start__step.is-done .law-start__step-icon,
+.law-start__step.is-skipped .law-start__step-icon {
+  color: var(--law-success-text);
+}
+
+.law-start__step.is-failed .law-start__step-icon {
+  color: var(--law-danger-text);
+}
+
+.law-start__step.is-pending {
+  color: var(--law-text-muted);
+}
+
+.law-start__step-icon {
+  display: inline-flex;
+  padding-top: 3px;
+}
+
+.law-start__step-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+}
+
+.law-start__step-title {
+  font-size: var(--law-text-md);
+  font-weight: 600;
+}
+
+.law-start__step-detail {
+  color: var(--law-text-muted);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.law-start__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* A pasos, como todo lo que no para: doce por vuelta. */
+.law-start__spin {
+  animation: law-start-spin 1s steps(12) infinite;
+}
+
+@keyframes law-start-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Lo elegido en una línea (también en el Catálogo) y el equipo. */
+.law-answers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--law-space-2);
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.law-answers__label {
+  color: var(--law-text-muted);
+}
+
+.law-start__chosen {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.law-start__chosen p {
+  margin: 0;
+}
+.law-start__card--main > .law-start__muted {
+  margin-top: 6px;
+}
+
+/* Donar: al pie de la bienvenida, sin competir con «Empezar». */
+.law-start__support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--law-space-3);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+
+.law-start__support p {
+  margin: 0;
+}
+
+/* «Hacer sitio», debajo de su aviso o de los pasos. */
+.law-start__card--main > .law-engine__hint + .law-button,
+.law-start__steps ~ .law-button {
+  margin-top: var(--law-space-3);
+}
+
+/* La recomendación: nombre, porqués y las cuatro cifras. */
+.law-start__headline {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--law-space-2);
+  margin-bottom: var(--law-space-4);
+}
+
+.law-start__name {
+  margin: 0;
+  font-size: var(--law-text-xl);
+  overflow-wrap: anywhere;
+}
+
+.law-start__figures {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: var(--law-space-5) 0;
+  padding: var(--law-space-4) 0;
+  border: solid var(--law-border);
+  border-width: 1px 0;
+}
+
+.law-start__figure {
+  padding: 0 var(--law-space-4);
+  border-left: 1px solid var(--law-border);
+}
+
+.law-start__figure dt {
+  color: var(--law-text-muted);
+  font-size: var(--law-text-sm);
+}
+
+.law-start__figure dd {
+  margin: 2px 0 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.law-start__figure:first-child {
+  padding-left: 0;
+  border-left: none;
+}
+
+@media (max-width: 1000px) {
+  .law-start__figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: var(--law-space-4);
+  }
+  .law-start__figure:nth-child(odd) {
+    padding-left: 0;
+    border-left: none;
+  }
+}
+
+.law-start__figure dd::first-letter {
+  text-transform: uppercase;
+}
+
+.law-start__figure small {
+  display: block;
+  margin-top: var(--law-space-1);
+  color: var(--law-text-muted);
+  font-size: var(--law-text-xs);
+  font-weight: 400;
+}
+
+/* Alternativas y paso al Catálogo, en tarjetas iguales. */
+.law-start__card--main > .law-guided__buttons {
+  margin-top: var(--law-space-5);
+}
+
+.law-start__card--main .law-start__reasons {
+  list-style: disc;
+}
+
+.law-start__others {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--law-space-4);
+}
+
+.law-start__other {
+  display: flex;
+  flex-direction: column;
+}
+
+.law-start__other .law-guided__buttons {
+  margin-top: auto;
+  padding-top: var(--law-space-4);
+}
+
+.law-start__difference {
+  margin: 0 0 var(--law-space-2);
+  font-size: 0.875rem;
+}

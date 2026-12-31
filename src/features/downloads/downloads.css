@@ -1,0 +1,48 @@
+/* Descargas en curso (T5, fase 4): aviso de las páginas e indicador del menú. */
+
+.law-download p {
+  margin: var(--law-space-3) 0 0;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.law-download__hint {
+  color: var(--law-text-muted);
+}
+.law-download__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--law-space-2);
+  margin-top: var(--law-space-4);
+}
+
+.law-download-indicator {
+  position: relative;
+  font-size: var(--law-text-xs);
+}
+.law-download-indicator__track {
+  position: absolute;
+  right: var(--law-space-3);
+  bottom: 2px;
+  left: var(--law-space-3);
+  height: 3px;
+  overflow: hidden;
+  border-radius: var(--law-radius-pill);
+  background-color: var(--law-border);
+}
+.law-download-indicator__track > span {
+  display: block;
+  height: 100%;
+  background: var(--law-neon-line);
+}
+
+.law-download .law-download__hint > svg {
+  vertical-align: -2px;
+}
+
+
+
+/* «Continuar con la configuración» no cabe en una línea: se parte, no se corta. */
+.law-download-indicator .law-nav-item__label {
+  white-space: normal;
+  text-align: left;
+}

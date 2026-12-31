@@ -1,0 +1,482 @@
+/* Estilos de la librería de componentes — referencian exclusivamente tokens. */
+
+/* ─────────────── Button ─────────────── */
+.law-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--law-space-2);
+  min-height: 36px;
+  border: 1px solid transparent;
+  border-radius: var(--law-radius-md);
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  transition:
+    background-color var(--law-duration-fast) var(--law-ease),
+    border-color var(--law-duration-fast) var(--law-ease),
+    color var(--law-duration-fast) var(--law-ease),
+    box-shadow var(--law-duration-fast) var(--law-ease),
+    transform var(--law-duration-fast) var(--law-ease-out);
+}
+.law-button:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.law-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.law-button--md {
+  padding: 0 var(--law-space-4);
+  font-size: var(--law-text-md);
+}
+.law-button--sm {
+  min-height: 30px;
+  padding: 0 var(--law-space-3);
+  font-size: var(--law-text-sm);
+  border-radius: var(--law-radius-sm);
+}
+.law-button--icon-only {
+  padding: var(--law-space-2);
+}
+.law-button--primary {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--law-primary);
+  color: var(--law-on-primary);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--law-on-primary) 16%, transparent),
+    var(--law-shadow-sm);
+}
+.law-button--primary:hover:not(:disabled) {
+  background-color: var(--law-primary-hover);
+  box-shadow:
+    inset 0 1px 0 color-mix(in srgb, var(--law-on-primary) 16%, transparent),
+    0 3px 18px color-mix(in srgb, var(--law-primary) 55%, transparent);
+}
+/* Un reflejo que cruza el botón al poner el ratón encima. */
+.law-button--primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 35%,
+    color-mix(in srgb, var(--law-on-primary) 26%, transparent) 50%,
+    transparent 65%
+  );
+  transform: translateX(-101%);
+  pointer-events: none;
+}
+.law-button--primary:hover:not(:disabled)::after {
+  transform: translateX(101%);
+  transition: transform 550ms var(--law-ease-out);
+}
+.law-button--secondary {
+  background-color: var(--law-surface-raised);
+  border-color: var(--law-control-border);
+}
+.law-button--secondary:hover:not(:disabled) {
+  background-color: var(--law-surface-hover);
+  border-color: var(--law-text-muted);
+}
+/* También se ve que es un botón; solo con icono, ya lo dice el icono. */
+.law-button--ghost:not(.law-button--icon-only) {
+  border-color: var(--law-control-border);
+}
+.law-button--ghost:hover:not(:disabled) {
+  background-color: var(--law-surface-hover);
+}
+.law-button--ghost:not(.law-button--icon-only):hover:not(:disabled) {
+  border-color: var(--law-text-muted);
+}
+.law-button--danger {
+  background-color: var(--law-danger-button);
+  color: var(--law-on-danger);
+}
+.law-button--danger:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.law-button__icon {
+  display: inline-flex;
+}
+
+/* ─────────────── Card ─────────────── */
+.law-card {
+  background: linear-gradient(var(--law-sheen), transparent 140px) var(--law-surface);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-lg);
+  padding: 20px;
+  box-shadow: inset 0 1px 0 var(--law-edge);
+  /* Entran una detrás de otra al abrir la sección. */
+  animation: law-rise var(--law-duration-slow) var(--law-ease-out) backwards;
+  transition: border-color var(--law-duration-base) var(--law-ease);
+}
+.law-card:hover {
+  border-color: var(--law-border-strong);
+}
+.law-card .law-card {
+  animation: none;
+}
+:is(.law-card, li:has(> .law-card)):nth-child(2) {
+  --law-card-delay: 45ms;
+}
+:is(.law-card, li:has(> .law-card)):nth-child(3) {
+  --law-card-delay: 90ms;
+}
+:is(.law-card, li:has(> .law-card)):nth-child(4) {
+  --law-card-delay: 135ms;
+}
+:is(.law-card, li:has(> .law-card)):nth-child(n + 5) {
+  --law-card-delay: 180ms;
+}
+.law-card {
+  animation-delay: var(--law-card-delay, 0ms);
+}
+.law-card__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--law-space-4);
+  margin-bottom: var(--law-space-4);
+}
+.law-card__title {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+.law-card__description {
+  margin-top: 2px;
+  max-width: 96ch;
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+.law-card__actions {
+  display: flex;
+  gap: var(--law-space-2);
+  flex-shrink: 0;
+}
+
+/* ─────────────── Badge ─────────────── */
+.law-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border-radius: var(--law-radius-pill);
+  font-size: var(--law-text-xs);
+  font-weight: 600;
+  line-height: 1.6;
+  border: 1px solid transparent;
+}
+/* Como un piloto encendido. */
+.law-badge__dot {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: currentColor;
+  box-shadow: 0 0 6px currentColor;
+}
+.law-badge--neutral .law-badge__dot {
+  box-shadow: none;
+}
+.law-badge--neutral {
+  background-color: var(--law-surface-raised);
+  border-color: var(--law-border);
+  color: var(--law-text-muted);
+}
+.law-badge--accent {
+  background-color: var(--law-primary-soft);
+  color: var(--law-primary-text);
+  border-color: color-mix(in srgb, var(--law-primary) 40%, transparent);
+}
+.law-badge--success {
+  background-color: var(--law-success-soft);
+  color: var(--law-success-text);
+  border-color: color-mix(in srgb, var(--law-success) 35%, transparent);
+}
+.law-badge--warning {
+  background-color: var(--law-warning-soft);
+  color: var(--law-warning-text);
+  border-color: color-mix(in srgb, var(--law-warning) 40%, transparent);
+}
+/* El triángulo ya marca el aviso: sin punto además. */
+.law-badge--warning .law-badge__dot {
+  display: none;
+}
+.law-badge--danger {
+  background-color: var(--law-danger-soft);
+  color: var(--law-danger-text);
+  border-color: color-mix(in srgb, var(--law-danger) 35%, transparent);
+}
+.law-badge--info {
+  background-color: var(--law-primary-soft);
+  color: var(--law-primary-text);
+  border-color: color-mix(in srgb, var(--law-primary) 35%, transparent);
+}
+
+/* ─────────────── Tabs ─────────────── */
+.law-tabs__list {
+  display: flex;
+  gap: var(--law-space-1);
+  border-bottom: 1px solid var(--law-border);
+}
+.law-tabs__tab {
+  position: relative;
+  padding: 6px var(--law-space-3) 10px;
+  border-radius: var(--law-radius-sm) var(--law-radius-sm) 0 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--law-text-muted);
+  transition: color var(--law-duration-fast) var(--law-ease);
+}
+.law-tabs__tab::after {
+  content: "";
+  position: absolute;
+  inset: auto var(--law-space-3) -1px;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  background-color: transparent;
+  transition: background-color var(--law-duration-fast) var(--law-ease);
+}
+.law-tabs__tab:hover {
+  color: var(--law-text);
+}
+.law-tabs__tab:hover::after {
+  background-color: var(--law-border-strong);
+}
+.law-tabs__tab--active {
+  color: var(--law-text);
+}
+.law-tabs__tab--active::after,
+.law-tabs__tab--active:hover::after {
+  background: var(--law-neon);
+  box-shadow: var(--law-neon-glow);
+  animation: law-draw var(--law-duration-slow) var(--law-ease-out);
+}
+.law-tabs__panel {
+  padding-top: var(--law-space-4);
+}
+
+/* ─────────────── Select ─────────────── */
+.law-select {
+  display: inline-flex;
+  flex-direction: column;
+  gap: var(--law-space-1);
+}
+.law-select__label {
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+.law-select__control {
+  appearance: none;
+  background-color: var(--law-surface-raised);
+  border: 1px solid var(--law-control-border);
+  border-radius: var(--law-radius-md);
+  min-height: 38px;
+  padding: 0 var(--law-space-6) 0 var(--law-space-3);
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b94a3' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right var(--law-space-2) center;
+  cursor: pointer;
+  transition: border-color var(--law-duration-fast) var(--law-ease);
+}
+.law-select__control:hover {
+  border-color: var(--law-text-muted);
+}
+
+/* ─────────────── Toggle ─────────────── */
+.law-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--law-space-3);
+}
+.law-toggle__switch {
+  width: 40px;
+  height: 22px;
+  border-radius: var(--law-radius-pill);
+  background-color: var(--law-surface-hover);
+  border: 1px solid var(--law-control-border);
+  position: relative;
+  flex-shrink: 0;
+  transition: background-color var(--law-duration-base) var(--law-ease);
+}
+.law-toggle__switch[aria-checked="true"] {
+  background-color: var(--law-primary);
+  border-color: var(--law-primary);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--law-primary) 50%, transparent);
+}
+.law-toggle__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background-color: var(--law-on-primary);
+  transition: transform var(--law-duration-base) var(--law-ease);
+}
+.law-toggle__switch[aria-checked="true"] .law-toggle__thumb {
+  transform: translateX(18px);
+}
+.law-toggle__text {
+  display: flex;
+  flex-direction: column;
+}
+.law-toggle__label {
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.law-toggle__description {
+  font-size: var(--law-text-sm);
+  color: var(--law-text-muted);
+}
+
+/* ─────────────── Table ─────────────── */
+.law-table-wrapper {
+  margin-inline: calc(-1 * var(--law-space-3));
+  overflow-x: auto;
+}
+.law-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+}
+.law-table__caption {
+  text-align: left;
+  padding: 0 var(--law-space-3) var(--law-space-3);
+  color: var(--law-text-muted);
+}
+.law-table__th,
+.law-table td {
+  padding: 10px var(--law-space-3);
+  border-bottom: 1px solid var(--law-border);
+}
+.law-table__th {
+  font-size: var(--law-text-sm);
+  font-weight: 400;
+  text-align: left;
+  vertical-align: bottom;
+  color: var(--law-text-muted);
+}
+.law-table__th--center,
+.law-table__td--center {
+  text-align: center;
+}
+.law-table__th--right,
+.law-table__td--right {
+  text-align: right;
+}
+.law-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.law-table tbody tr:hover td {
+  background-color: var(--law-surface-raised);
+}
+.law-table__empty {
+  padding: var(--law-space-6);
+  text-align: center;
+  color: var(--law-text-muted);
+}
+
+/* ─────────────── Tooltip ─────────────── */
+.law-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+.law-tooltip__bubble {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%) translateY(2px);
+  padding: var(--law-space-1) var(--law-space-3);
+  background-color: var(--law-surface-raised);
+  border: 1px solid var(--law-border-strong);
+  border-radius: var(--law-radius-sm);
+  box-shadow: var(--law-shadow-md);
+  font-size: var(--law-text-xs);
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--law-duration-fast) var(--law-ease),
+    transform var(--law-duration-fast) var(--law-ease);
+}
+.law-tooltip__bubble--visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(-50%) translateY(0);
+}
+/* T3b: burbuja lateral con posición fija (la calcula el componente desde el
+   disparador): ninguna columna con desplazamiento propio la recorta. */
+.law-tooltip__bubble--right {
+  position: fixed;
+  bottom: auto;
+  z-index: 50;
+  transform: translateY(-50%) translateX(-2px);
+}
+.law-tooltip__bubble--right.law-tooltip__bubble--visible {
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ─────────────── EmptyState ─────────────── */
+.law-empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: var(--law-space-2);
+  padding: var(--law-space-8) var(--law-space-4);
+}
+.law-empty-state__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: var(--law-space-2);
+  border: 1px solid var(--law-border);
+  border-radius: var(--law-radius-lg);
+  background-color: var(--law-surface-raised);
+  color: var(--law-text-muted);
+}
+.law-empty-state__title {
+  font-size: var(--law-text-lg);
+  font-weight: 600;
+}
+.law-empty-state__description {
+  max-width: 48ch;
+  color: var(--law-text-muted);
+}
+.law-empty-state__action {
+  margin-top: var(--law-space-3);
+}
+
+/* ─────────────── PageHeader ───────────────
+   El título de la sección ya está en la cabecera de la app; aquí va de qué
+   trata la página y sus acciones. */
+.law-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--law-space-4);
+  margin-bottom: 20px;
+}
+.law-page-header__title {
+  font-size: var(--law-text-lg);
+  font-weight: 600;
+}
+.law-page-header__description {
+  max-width: 96ch;
+  color: var(--law-text-muted);
+}
+.law-page-header__actions {
+  display: flex;
+  gap: var(--law-space-2);
+  flex-shrink: 0;
+}

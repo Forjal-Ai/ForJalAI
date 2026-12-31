@@ -1,0 +1,1729 @@
+{
+  "schemaVersion": 1,
+  "scannedAtMs": 1766000000000,
+  "models": [
+    {
+      "key": "basalt:c:\\datos\\forjalai\\models\\basalt\\gemma-4-12b-it-f8\\gemma-4-12b-it-f8.basalt",
+      "engine": "basalt",
+      "name": "Gemma-4-12B-it-F8.basalt",
+      "path": "C:\\Datos\\ForJalAI\\models\\basalt\\Gemma-4-12B-it-F8\\Gemma-4-12B-it-F8.basalt",
+      "sizeBytes": 14386134288,
+      "sizeSource": "file",
+      "origins": [
+        "appDownload",
+        "profile"
+      ],
+      "identification": {
+        "status": "identified",
+        "variantId": "basalt:Gemma-4-12B-it-F8",
+        "label": "Gemma 4 12B F8",
+        "modelName": "Gemma 4 12B",
+        "reason": null
+      },
+      "version": {
+        "status": "current",
+        "detail": {
+          "code": "modelStudio.version.current",
+          "params": {
+            "commit": "cb6c5e5"
+          }
+        }
+      },
+      "usedBy": [
+        {
+          "engineId": "basalt",
+          "profileId": "diario",
+          "profileName": "Perfil diario"
+        }
+      ],
+      "fit": {
+        "verdict": "fits",
+        "reason": {
+          "code": "modelStudio.fit.fits",
+          "params": {}
+        }
+      },
+      "actions": {
+        "start": "flow",
+        "update": null,
+        "packId": "Gemma-4-12B-it-F8",
+        "delete": true,
+        "hide": false
+      },
+      "hidden": false,
+      "candidate": {
+        "variantId": "basalt:Gemma-4-12B-it-F8",
+        "engineId": "basalt",
+        "engineName": "Basalt",
+        "baseId": "gemma4-12b",
+        "modelName": "Gemma 4 12B",
+        "label": "Gemma 4 12B F8",
+        "action": {
+          "kind": "basaltPack",
+          "packId": "Gemma-4-12B-it-F8"
+        },
+        "downloadBytes": 14386134288,
+        "extraDownloadBytes": null,
+        "present": true,
+        "presentPath": "C:\\Datos\\ForJalAI\\models\\basalt\\Gemma-4-12B-it-F8\\Gemma-4-12B-it-F8.basalt",
+        "presentNote": null,
+        "engineInstalled": false,
+        "engineStatus": "compatible",
+        "licenseName": "Apache 2.0",
+        "licenseUrl": "https://huggingface.co/jesdga/Gemma-4-Basalt/blob/main/LICENSE",
+        "licenseStandardOpen": true,
+        "modelCard": "google/gemma-4-12B-it@43c9d014b231",
+        "eligible": true,
+        "exclusion": null,
+        "speedTier": "allInCards",
+        "speedPlain": {
+          "code": "recommender.speed.allInCards",
+          "params": {}
+        },
+        "measured": null,
+        "published": {
+          "tokensPerSecond": 259.0,
+          "test": {
+            "code": "recommender.publishedTest.explanationDrafting",
+            "params": {}
+          },
+          "hardware": {
+            "code": "recommender.publishedHardware.rtx5090At400W",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.basalt.speedGemma12",
+            "params": {}
+          },
+          "applies": false,
+          "notAppliedReason": {
+            "code": "recommender.notApplied.fitIncomplete",
+            "params": {}
+          }
+        },
+        "engineForCard": true,
+        "declaredBillions": 12.0,
+        "answersHere": 0,
+        "fitComplete": false,
+        "rank": 10,
+        "usesScore": 8,
+        "reasons": [
+          {
+            "code": "recommender.speed.allInCards",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.coding",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.longDocuments",
+            "params": {
+              "pages": 409
+            }
+          },
+          {
+            "code": "recommender.reason.tools",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.reasoning",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.downloaded",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.engineForCard",
+            "params": {
+              "engine": "Basalt"
+            }
+          }
+        ],
+        "cautions": [
+          {
+            "code": "recommender.caution.conversationMemoryUndocumented",
+            "params": {}
+          }
+        ],
+        "memoryPlain": {
+          "code": "recommender.memory.cards",
+          "params": {
+            "cardsGb": 14.4
+          }
+        },
+        "contextTokens": 8192,
+        "contextPages": 12,
+        "difference": null,
+        "evidence": [
+          {
+            "criterion": {
+              "code": "recommender.criterion.engineCompatible",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.compatible",
+              "params": {}
+            },
+            "source": {
+              "code": "recommender.source.requirementsMet",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.memoryFit",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.basaltFitWeightsOnly",
+              "params": {
+                "estimate": {
+                  "code": "guided.estimate.incomplete",
+                  "params": {}
+                },
+                "verdict": "Cards"
+              }
+            },
+            "source": {
+              "code": "recommender.source.basaltFit",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.coding",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.card.line",
+              "params": {
+                "commit": "43c9d014b231",
+                "line": "27",
+                "quote": "well-suited for tasks like text generation, coding, and reasoning",
+                "repo": "google/gemma-4-12B-it"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.codeSpecialist",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.noData",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.noData.noSpecialist",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.maxContext",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.tokens",
+              "params": {
+                "tokens": 262144
+              }
+            },
+            "source": {
+              "code": "cite.basalt.at",
+              "params": {
+                "ref": "docs/models/models.json (maxContext 262144)"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.tools",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.basalt.toolsRow",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.reasoning",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.basalt.reasoningRow",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.licence",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.text",
+              "params": {
+                "text": "Apache 2.0"
+              }
+            },
+            "source": {
+              "code": "cite.hf.packLicence",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.imagesInApp",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.no",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.app.noImagesBasalt",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.fitChecked",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.fitModelOnly",
+              "params": {}
+            },
+            "source": {
+              "code": "recommender.source.basaltFit",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.engineForCard",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "recommender.source.engineForCard",
+              "params": {
+                "capability": "12.0",
+                "source": {
+                  "code": "manifest.basaltSource.cudaWindowsX64",
+                  "params": {}
+                }
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.publishedSpeed",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.publishedFitIncomplete",
+              "params": {
+                "hardware": {
+                  "code": "recommender.publishedHardware.rtx5090At400W",
+                  "params": {}
+                },
+                "test": {
+                  "code": "recommender.publishedTest.explanationDrafting",
+                  "params": {}
+                },
+                "tokensPerSecond": 259.0
+              }
+            },
+            "source": {
+              "code": "cite.basalt.speedGemma12",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.declaredSize",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.declaredSize",
+              "params": {
+                "billions": 12.0
+              }
+            },
+            "source": {
+              "code": "cite.size.officialName",
+              "params": {
+                "model": "google/gemma-4-12B-it",
+                "size": "12B"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "gguf:c:\\datos\\forjalai\\models\\gguf\\minicpm5-2b-q4_k_m\\minicpm5-2b-q4_k_m.gguf",
+      "engine": "llama-cpp",
+      "name": "MiniCPM5-2B-Q4_K_M.gguf",
+      "path": "C:\\Datos\\ForJalAI\\models\\gguf\\MiniCPM5-2B-Q4_K_M\\MiniCPM5-2B-Q4_K_M.gguf",
+      "sizeBytes": 1561318368,
+      "sizeSource": "file",
+      "origins": [
+        "appDownload"
+      ],
+      "identification": {
+        "status": "identified",
+        "variantId": "llama-cpp:MiniCPM5-2B-Q4_K_M",
+        "label": "MiniCPM5 2B Q4_K_M",
+        "modelName": "MiniCPM5 2B",
+        "reason": null
+      },
+      "version": {
+        "status": "current",
+        "detail": {
+          "code": "modelStudio.version.current",
+          "params": {
+            "commit": "8ad02b7"
+          }
+        }
+      },
+      "usedBy": [],
+      "fit": {
+        "verdict": "fits",
+        "reason": {
+          "code": "modelStudio.fit.fits",
+          "params": {}
+        }
+      },
+      "actions": {
+        "start": "flow",
+        "update": null,
+        "packId": "MiniCPM5-2B-Q4_K_M",
+        "delete": true,
+        "hide": false
+      },
+      "hidden": false,
+      "candidate": {
+        "variantId": "llama-cpp:MiniCPM5-2B-Q4_K_M",
+        "engineId": "llama-cpp",
+        "engineName": "llama.cpp",
+        "baseId": "minicpm5-2b",
+        "modelName": "MiniCPM5 2B",
+        "label": "MiniCPM5 2B Q4_K_M",
+        "action": {
+          "kind": "ggufModel",
+          "packId": "MiniCPM5-2B-Q4_K_M",
+          "visionPackId": null
+        },
+        "downloadBytes": 1561318368,
+        "extraDownloadBytes": null,
+        "present": true,
+        "presentPath": "C:\\Datos\\ForJalAI\\models\\gguf\\MiniCPM5-2B-Q4_K_M\\MiniCPM5-2B-Q4_K_M.gguf",
+        "presentNote": null,
+        "engineInstalled": false,
+        "engineStatus": "compatible",
+        "licenseName": "Apache 2.0",
+        "licenseUrl": "https://huggingface.co/openbmb/MiniCPM5-2B-GGUF",
+        "licenseStandardOpen": true,
+        "modelCard": "openbmb/MiniCPM5-2B@d51d4c66ed66",
+        "eligible": true,
+        "exclusion": null,
+        "speedTier": "allInCards",
+        "speedPlain": {
+          "code": "recommender.speed.allInCards",
+          "params": {}
+        },
+        "measured": null,
+        "published": null,
+        "engineForCard": false,
+        "declaredBillions": 2.5,
+        "answersHere": 0,
+        "fitComplete": true,
+        "rank": 14,
+        "usesScore": 6,
+        "reasons": [
+          {
+            "code": "recommender.speed.allInCards",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.longDocuments",
+            "params": {
+              "pages": 204
+            }
+          },
+          {
+            "code": "recommender.reason.tools",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.reasoning",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.downloadSize",
+            "params": {
+              "gb": 1.6
+            }
+          }
+        ],
+        "cautions": [
+          {
+            "code": "recommender.caution.codingProven",
+            "params": {
+              "better": "gpt-oss 20B / Ornith 1.5 9B",
+              "done": 0,
+              "of": 5
+            }
+          },
+          {
+            "code": "recommender.caution.spanishProven",
+            "params": {
+              "done": 62,
+              "of": 90
+            }
+          }
+        ],
+        "memoryPlain": {
+          "code": "recommender.memory.cards",
+          "params": {
+            "cardsGb": 7.2
+          }
+        },
+        "contextTokens": 131072,
+        "contextPages": 204,
+        "difference": null,
+        "evidence": [
+          {
+            "criterion": {
+              "code": "recommender.criterion.engineCompatible",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.compatible",
+              "params": {}
+            },
+            "source": {
+              "code": "recommender.source.requirementsMet",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.memoryFit",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.llamaFit",
+              "params": {
+                "cardsGb": 32.2,
+                "conversationGb": 5.6,
+                "modelGb": 1.6,
+                "ramGb": 56.3,
+                "tokens": 131072
+              }
+            },
+            "source": {
+              "code": "recommender.source.llamaFit",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.coding",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.card.line",
+              "params": {
+                "commit": "d51d4c66ed66",
+                "line": "200",
+                "quote": "designed for local assistants, coding agents, tool-use workflows, and reasoning scenarios",
+                "repo": "openbmb/MiniCPM5-2B"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.codeSpecialist",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.noData",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.noData.noSpecialist",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.codingProven",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.proven",
+              "params": {
+                "done": 0,
+                "of": 5
+              }
+            },
+            "source": {
+              "code": "recommender.source.proven",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.maxContext",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.tokens",
+              "params": {
+                "tokens": 131072
+              }
+            },
+            "source": {
+              "code": "cite.card.line",
+              "params": {
+                "commit": "d51d4c66ed66",
+                "line": "196",
+                "quote": "Context Length: 131,072",
+                "repo": "openbmb/MiniCPM5-2B"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.tools",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.card.line",
+              "params": {
+                "commit": "d51d4c66ed66",
+                "line": "200",
+                "quote": "designed for local assistants, coding agents, tool-use workflows, and reasoning scenarios",
+                "repo": "openbmb/MiniCPM5-2B"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.reasoning",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.card.line",
+              "params": {
+                "commit": "d51d4c66ed66",
+                "line": "200",
+                "quote": "designed for local assistants, coding agents, tool-use workflows, and reasoning scenarios",
+                "repo": "openbmb/MiniCPM5-2B"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.spanishProven",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.proven",
+              "params": {
+                "done": 62,
+                "of": 90
+              }
+            },
+            "source": {
+              "code": "recommender.source.proven",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.triedSpeed",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.triedSpeed",
+              "params": {
+                "place": {
+                  "code": "recommender.tried.inCard",
+                  "params": {}
+                },
+                "tokensPerSecond": 128.8
+              }
+            },
+            "source": {
+              "code": "recommender.source.triedSpeed",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.licence",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.text",
+              "params": {
+                "text": "Apache 2.0"
+              }
+            },
+            "source": {
+              "code": "cite.hf.apiOn",
+              "params": {
+                "date": "2026-12-22",
+                "repo": "openbmb/MiniCPM5-2B-GGUF"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.imagesInApp",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.no",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.app.noImagesLlama",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.fitChecked",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.fitLlamaComplete",
+              "params": {}
+            },
+            "source": {
+              "code": "recommender.source.llamaFit",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.declaredSize",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.declaredSize",
+              "params": {
+                "billions": 2.5
+              }
+            },
+            "source": {
+              "code": "cite.card.line",
+              "params": {
+                "commit": "d51d4c66ed66",
+                "line": "192",
+                "quote": "Number of Parameters: 2,516,756,480",
+                "repo": "openbmb/MiniCPM5-2B"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "strata:qwen/Q2_0",
+      "engine": "strata",
+      "name": "Qwen3.8-Flash-Next Q2_0",
+      "path": "C:\\Strata\\strata-mio.json",
+      "sizeBytes": 71600000000,
+      "sizeSource": "documented",
+      "origins": [
+        "strataPlace"
+      ],
+      "identification": {
+        "status": "identified",
+        "variantId": "strata:qwen/Q2_0",
+        "label": "Qwen3.8 Flash-Next Q2_0",
+        "modelName": "Qwen3.8 Flash-Next",
+        "reason": null
+      },
+      "version": {
+        "status": "unknown",
+        "detail": {
+          "code": "modelStudio.version.unknownStrata",
+          "params": {}
+        }
+      },
+      "usedBy": [],
+      "fit": {
+        "verdict": "fits",
+        "reason": {
+          "code": "modelStudio.fit.fits",
+          "params": {}
+        }
+      },
+      "actions": {
+        "start": "flow",
+        "update": null,
+        "packId": null,
+        "delete": false,
+        "hide": false
+      },
+      "hidden": false,
+      "candidate": {
+        "variantId": "strata:qwen/Q2_0",
+        "engineId": "strata",
+        "engineName": "Strata",
+        "baseId": "qwen38-flash-next",
+        "modelName": "Qwen3.8 Flash-Next",
+        "label": "Qwen3.8 Flash-Next Q2_0",
+        "action": {
+          "kind": "strataModel",
+          "family": "qwen",
+          "model": "Q2_0"
+        },
+        "downloadBytes": 71600000000,
+        "extraDownloadBytes": 5200000000,
+        "present": true,
+        "presentPath": null,
+        "presentNote": null,
+        "engineInstalled": false,
+        "engineStatus": "compatible",
+        "licenseName": "Apache 2.0",
+        "licenseUrl": "https://huggingface.co/ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF",
+        "licenseStandardOpen": true,
+        "modelCard": "Qwen/Qwen3.8-Flash-Next@812d96e10a0d",
+        "eligible": true,
+        "exclusion": null,
+        "speedTier": "mostlyRam",
+        "speedPlain": {
+          "code": "recommender.speed.mostlyRam",
+          "params": {}
+        },
+        "measured": null,
+        "published": null,
+        "engineForCard": false,
+        "declaredBillions": null,
+        "answersHere": 0,
+        "fitComplete": true,
+        "rank": null,
+        "usesScore": 6,
+        "reasons": [
+          {
+            "code": "recommender.speed.mostlyRam",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.longDocuments",
+            "params": {
+              "pages": 409
+            }
+          },
+          {
+            "code": "recommender.reason.tools",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.reasoning",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.downloaded",
+            "params": {}
+          }
+        ],
+        "cautions": [
+          {
+            "code": "recommender.caution.codingNoData",
+            "params": {}
+          }
+        ],
+        "memoryPlain": {
+          "code": "recommender.memory.authorRam",
+          "params": {
+            "ramGb": 44.0
+          }
+        },
+        "contextTokens": null,
+        "contextPages": null,
+        "difference": null,
+        "evidence": [
+          {
+            "criterion": {
+              "code": "recommender.criterion.engineCompatible",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.compatible",
+              "params": {}
+            },
+            "source": {
+              "code": "recommender.source.requirementsMet",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.memoryFit",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.strataFit",
+              "params": {
+                "fit": {
+                  "code": "strata.fit.expertsFits",
+                  "params": {
+                    "expertsGb": 34.0,
+                    "headroomGb": 10.0,
+                    "neededGb": 44.0,
+                    "ramGb": 68.719476736
+                  }
+                },
+                "space": {
+                  "code": "strata.space.fits",
+                  "params": {
+                    "freeGb": 1610.612736,
+                    "totalGb": 71.60000000000001
+                  }
+                }
+              }
+            },
+            "source": {
+              "code": "recommender.source.strataFit",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.coding",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.noData",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.card.onlyTestRows",
+              "params": {
+                "commit": "812d96e10a0d",
+                "lines": "124–134",
+                "repo": "Qwen/Qwen3.8-Flash-Next",
+                "rows": "«Coding»/«Agentic coding»"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.codeSpecialist",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.noData",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.noData.noSpecialist",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.maxContext",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.tokens",
+              "params": {
+                "tokens": 262144
+              }
+            },
+            "source": {
+              "code": "cite.basalt.at",
+              "params": {
+                "ref": "docs/models/models.json (maxContext 262144)"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.tools",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.basalt.toolsRow",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.reasoning",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.basalt.reasoningRow",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.licence",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.text",
+              "params": {
+                "text": "Apache 2.0"
+              }
+            },
+            "source": {
+              "code": "cite.hf.apiOn",
+              "params": {
+                "date": "2026-12-22",
+                "repo": "ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.documentedQuality",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.documentedOrder",
+              "params": {
+                "rank": 0,
+                "scale": "strata-qwen-ista"
+              }
+            },
+            "source": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "Strata docs/MODELS.md v0.2.29"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.documentedSpeed",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.documentedOrder",
+              "params": {
+                "rank": 3,
+                "scale": "strata-qwen-ista"
+              }
+            },
+            "source": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "Strata docs/MODELS.md v0.2.29"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.imagesInApp",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.no",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.app.noImagesStrata",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.fitChecked",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.fitStrataComplete",
+              "params": {}
+            },
+            "source": {
+              "code": "recommender.source.strataFit",
+              "params": {}
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "basalt:d:\\ia\\qwen4-35b-a3b-nvfp4.basalt",
+      "engine": "basalt",
+      "name": "Qwen4-35B-A3B-NVFP4.basalt",
+      "path": "D:\\IA\\Qwen4-35B-A3B-NVFP4.basalt",
+      "sizeBytes": 34384266479,
+      "sizeSource": "file",
+      "origins": [
+        "userFolder"
+      ],
+      "identification": {
+        "status": "identified",
+        "variantId": "basalt:Qwen4-35B-A3B-NVFP4",
+        "label": "Qwen4 35B A3B NVFP4",
+        "modelName": "Qwen4 35B A3B",
+        "reason": null
+      },
+      "version": {
+        "status": "earlier",
+        "detail": {
+          "code": "modelStudio.version.earlier",
+          "params": {
+            "commit": "1b30702",
+            "date": "2026-12-05",
+            "pinnedCommit": "fde27ca"
+          }
+        }
+      },
+      "usedBy": [],
+      "fit": {
+        "verdict": "fits",
+        "reason": {
+          "code": "modelStudio.fit.fits",
+          "params": {}
+        }
+      },
+      "actions": {
+        "start": "flow",
+        "update": "downloadPublished",
+        "packId": "Qwen4-35B-A3B-NVFP4",
+        "delete": false,
+        "hide": true
+      },
+      "hidden": false,
+      "candidate": {
+        "variantId": "basalt:Qwen4-35B-A3B-NVFP4",
+        "engineId": "basalt",
+        "engineName": "Basalt",
+        "baseId": "qwen4-35b-a3b",
+        "modelName": "Qwen4 35B A3B",
+        "label": "Qwen4 35B A3B NVFP4",
+        "action": {
+          "kind": "basaltPack",
+          "packId": "Qwen4-35B-A3B-NVFP4"
+        },
+        "downloadBytes": 34384266513,
+        "extraDownloadBytes": null,
+        "present": true,
+        "presentPath": "D:\\IA\\Qwen4-35B-A3B-NVFP4.basalt",
+        "presentNote": null,
+        "engineInstalled": false,
+        "engineStatus": "compatible",
+        "licenseName": "Apache 2.0",
+        "licenseUrl": "https://huggingface.co/jesdga/Qwen4-35B-A3B-Basalt/blob/main/LICENSE",
+        "licenseStandardOpen": true,
+        "modelCard": "Qwen/Qwen4-35B-A3B@c93e56b88723",
+        "eligible": true,
+        "exclusion": null,
+        "speedTier": "allInCards",
+        "speedPlain": {
+          "code": "recommender.speed.allInCards",
+          "params": {}
+        },
+        "measured": null,
+        "published": {
+          "tokensPerSecond": 445.0,
+          "test": {
+            "code": "recommender.publishedTest.conversationDflash2Default",
+            "params": {}
+          },
+          "hardware": {
+            "code": "recommender.publishedHardware.rtx5090At400W",
+            "params": {}
+          },
+          "source": {
+            "code": "cite.basalt.speedQwen4",
+            "params": {}
+          },
+          "applies": true,
+          "notAppliedReason": null
+        },
+        "engineForCard": true,
+        "declaredBillions": 35.0,
+        "answersHere": 0,
+        "fitComplete": true,
+        "rank": 1,
+        "usesScore": 8,
+        "reasons": [
+          {
+            "code": "recommender.speed.allInCards",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.topPublished",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.coding",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.longDocuments",
+            "params": {
+              "pages": 1638
+            }
+          },
+          {
+            "code": "recommender.reason.tools",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.reasoning",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.tableFromDisk",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.downloaded",
+            "params": {}
+          },
+          {
+            "code": "recommender.reason.engineForCard",
+            "params": {
+              "engine": "Basalt"
+            }
+          }
+        ],
+        "cautions": [
+          {
+            "code": "recommender.caution.earlierVersion",
+            "params": {}
+          }
+        ],
+        "memoryPlain": {
+          "code": "recommender.memory.cards",
+          "params": {
+            "cardsGb": 27.5
+          }
+        },
+        "contextTokens": 524288,
+        "contextPages": 819,
+        "difference": null,
+        "evidence": [
+          {
+            "criterion": {
+              "code": "recommender.criterion.engineCompatible",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.compatible",
+              "params": {}
+            },
+            "source": {
+              "code": "recommender.source.requirementsMet",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.memoryFit",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.basaltFit",
+              "params": {
+                "estimate": {
+                  "code": "guided.estimate.plan",
+                  "params": {
+                    "cache": [
+                      {
+                        "code": "guided.estimate.perCell",
+                        "params": {
+                          "cellBytes": 1056.0,
+                          "layers": 10,
+                          "positionBytes": 10560.0
+                        }
+                      },
+                      {
+                        "code": "guided.estimate.draft",
+                        "params": {
+                          "bytes": 1200.0
+                        }
+                      }
+                    ],
+                    "cacheBytes": 6165626880,
+                    "context": 524288,
+                    "notes": [
+                      {
+                        "code": "guided.estimate.cacheOnCards",
+                        "params": {
+                          "bytes": 6165626880
+                        }
+                      },
+                      {
+                        "code": "guided.estimate.sections",
+                        "params": {
+                          "coreBytes": 2439598253,
+                          "drafterBytes": 820331615,
+                          "expertsBytes": 18119558377,
+                          "ngramBytes": 12060602368,
+                          "unclassifiedBytes": 0,
+                          "visionBytes": 918928992
+                        }
+                      },
+                      {
+                        "code": "guided.estimate.policyAllOnCards",
+                        "params": {}
+                      },
+                      {
+                        "code": "guided.estimate.ngramOnDisk",
+                        "params": {
+                          "bytes": 12060602368
+                        }
+                      },
+                      {
+                        "code": "guided.estimate.alternative",
+                        "params": {
+                          "context": 1048576,
+                          "expertsBytes": 714152437
+                        }
+                      }
+                    ],
+                    "peerReserveMib": 600,
+                    "poolMib": 4096,
+                    "positionBytes": 11760.0,
+                    "ramBytes": 58411555225,
+                    "ramReserveMib": 2048,
+                    "vramBytes": 34359738368,
+                    "vramReserveMib": 700,
+                    "weightsBytes": 34384266479
+                  }
+                },
+                "verdict": "CardsRamDisk"
+              }
+            },
+            "source": {
+              "code": "recommender.source.basaltFit",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.coding",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.card.line",
+              "params": {
+                "commit": "c93e56b88723",
+                "line": "34",
+                "quote": "stronger performance in coding for visual and creative deliverables",
+                "repo": "Qwen/Qwen4-35B-A3B"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.codeSpecialist",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.noData",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.noData.noSpecialist",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.maxContext",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.tokens",
+              "params": {
+                "tokens": 1048576
+              }
+            },
+            "source": {
+              "code": "cite.basalt.at",
+              "params": {
+                "ref": "docs/models/models.json (maxContext 1048576)"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.tools",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.basalt.toolsRow",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.reasoning",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.basalt.reasoningRow",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.licence",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.text",
+              "params": {
+                "text": "Apache 2.0"
+              }
+            },
+            "source": {
+              "code": "cite.hf.packLicence",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.documentedQuality",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.documentedOrder",
+              "params": {
+                "rank": 0,
+                "scale": "basalt-qwen4"
+              }
+            },
+            "source": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "Basalt 0.7.2 docs/models/qwen4-35b-a3b.md: MXFP8 «closer to BF16 (KLD 0.0390 against 0.0711) and slower»"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.documentedSpeed",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.documentedOrder",
+              "params": {
+                "rank": 1,
+                "scale": "basalt-qwen4"
+              }
+            },
+            "source": {
+              "code": "common.data.literal",
+              "params": {
+                "text": "Basalt 0.7.2 docs/models/qwen4-35b-a3b.md: MXFP8 «closer to BF16 (KLD 0.0390 against 0.0711) and slower»"
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.imagesInApp",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.no",
+              "params": {}
+            },
+            "source": {
+              "code": "cite.app.noImagesBasalt",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.fitChecked",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.fitBasaltComplete",
+              "params": {}
+            },
+            "source": {
+              "code": "recommender.source.basaltFit",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.engineForCard",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.yes",
+              "params": {}
+            },
+            "source": {
+              "code": "recommender.source.engineForCard",
+              "params": {
+                "capability": "12.0",
+                "source": {
+                  "code": "manifest.basaltSource.cudaWindowsX64",
+                  "params": {}
+                }
+              }
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.publishedSpeed",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.publishedApplies",
+              "params": {
+                "hardware": {
+                  "code": "recommender.publishedHardware.rtx5090At400W",
+                  "params": {}
+                },
+                "test": {
+                  "code": "recommender.publishedTest.conversationDflash2Default",
+                  "params": {}
+                },
+                "tokensPerSecond": 445.0
+              }
+            },
+            "source": {
+              "code": "cite.basalt.speedQwen4",
+              "params": {}
+            }
+          },
+          {
+            "criterion": {
+              "code": "recommender.criterion.declaredSize",
+              "params": {}
+            },
+            "value": {
+              "code": "recommender.value.declaredSize",
+              "params": {
+                "billions": 35.0
+              }
+            },
+            "source": {
+              "code": "cite.size.officialName",
+              "params": {
+                "model": "Qwen/Qwen4-35B-A3B",
+                "size": "35B"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "key": "basalt:d:\\ia\\mi-modelo.basalt",
+      "engine": "basalt",
+      "name": "mi-modelo.basalt",
+      "path": "D:\\IA\\mi-modelo.basalt",
+      "sizeBytes": 3221225472,
+      "sizeSource": "file",
+      "origins": [
+        "userFolder"
+      ],
+      "identification": {
+        "status": "unidentified",
+        "variantId": null,
+        "label": null,
+        "modelName": null,
+        "reason": {
+          "code": "modelStudio.unidentified.notInTable",
+          "params": {}
+        }
+      },
+      "version": {
+        "status": "unknown",
+        "detail": {
+          "code": "modelStudio.version.unknownUnidentified",
+          "params": {}
+        }
+      },
+      "usedBy": [],
+      "fit": null,
+      "actions": {
+        "start": "assistant",
+        "update": null,
+        "packId": null,
+        "delete": false,
+        "hide": true
+      },
+      "hidden": false,
+      "candidate": null
+    },
+    {
+      "key": "gguf:d:\\ia\\otro.gguf",
+      "engine": "llama-cpp",
+      "name": "otro.gguf",
+      "path": "D:\\IA\\otro.gguf",
+      "sizeBytes": 1073741824,
+      "sizeSource": "file",
+      "origins": [
+        "userFolder"
+      ],
+      "identification": {
+        "status": "unidentified",
+        "variantId": null,
+        "label": null,
+        "modelName": null,
+        "reason": {
+          "code": "modelStudio.unidentified.notInTable",
+          "params": {}
+        }
+      },
+      "version": {
+        "status": "unknown",
+        "detail": {
+          "code": "modelStudio.version.unknownUnidentified",
+          "params": {}
+        }
+      },
+      "usedBy": [],
+      "fit": null,
+      "actions": {
+        "start": "assistant",
+        "update": null,
+        "packId": null,
+        "delete": false,
+        "hide": true
+      },
+      "hidden": false,
+      "candidate": null
+    },
+    {
+      "key": "strata:config:c:\\strata\\strata-raro.json",
+      "engine": "strata",
+      "name": "raro",
+      "path": "C:\\Strata\\strata-raro.json",
+      "sizeBytes": null,
+      "sizeSource": "unknown",
+      "origins": [
+        "strataPlace"
+      ],
+      "identification": {
+        "status": "unidentified",
+        "variantId": null,
+        "label": null,
+        "modelName": null,
+        "reason": {
+          "code": "modelStudio.unidentified.strataNoMatch",
+          "params": {
+            "tag": "raro"
+          }
+        }
+      },
+      "version": {
+        "status": "unknown",
+        "detail": {
+          "code": "modelStudio.version.unknownUnidentified",
+          "params": {}
+        }
+      },
+      "usedBy": [],
+      "fit": null,
+      "actions": {
+        "start": null,
+        "update": null,
+        "packId": null,
+        "delete": false,
+        "hide": false
+      },
+      "hidden": false,
+      "candidate": null
+    }
+  ],
+  "hiddenCount": 0,
+  "folders": {
+    "folders": [
+      {
+        "path": "D:\\IA",
+        "status": "ok",
+        "reason": null
+      }
+    ],
+    "hidden": [],
+    "maxFolders": 16
+  },
+  "foldersError": null,
+  "appModelsDir": "C:\\Datos\\ForJalAI\\models",
+  "warnings": [
+    {
+      "code": "guided.scan.timeLimit",
+      "params": {
+        "path": "D:\\IA",
+        "seconds": 5
+      }
+    }
+  ],
+  "truncated": true,
+  "limits": {
+    "maxDepth": 3,
+    "maxDirsPerRoot": 256,
+    "maxEntriesPerRoot": 1024,
+    "maxUserFolders": 16,
+    "maxModels": 128,
+    "maxMillisPerRoot": 5000,
+    "maxMillisTotal": 15000
+  }
+}

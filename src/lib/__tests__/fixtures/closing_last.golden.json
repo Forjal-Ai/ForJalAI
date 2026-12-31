@@ -1,0 +1,54 @@
+[
+  {
+    "atMs": 1767100000000,
+    "detail": {
+      "code": "closing.detail.own",
+      "params": {
+        "message": "called `…` on a `…` value",
+        "place": "src\\engines\\catalog.rs:10:5"
+      }
+    },
+    "reason": {
+      "code": "closing.reason.own",
+      "params": {}
+    }
+  },
+  {
+    "atMs": 1767100000000,
+    "detail": {
+      "code": "closing.detail.native",
+      "params": {
+        "code": "0xC0000005",
+        "module": "amdxc64.dll"
+      }
+    },
+    "reason": {
+      "code": "closing.reason.native",
+      "params": {}
+    }
+  },
+  {
+    "atMs": 1767100000000,
+    "detail": null,
+    "reason": {
+      "code": "closing.reason.memory",
+      "params": {}
+    }
+  },
+  {
+    "atMs": 1767100000000,
+    "detail": null,
+    "reason": {
+      "code": "closing.reason.window",
+      "params": {}
+    }
+  },
+  {
+    "atMs": 1767100000000,
+    "detail": null,
+    "reason": {
+      "code": "closing.reason.unknown",
+      "params": {}
+    }
+  }
+]

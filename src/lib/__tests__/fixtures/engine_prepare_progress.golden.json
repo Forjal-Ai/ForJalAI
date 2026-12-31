@@ -1,0 +1,22 @@
+[
+  {
+    "phase": "creatingEnvironment",
+    "packagesCollected": null,
+    "packagesTotal": null
+  },
+  {
+    "phase": "installingPackages",
+    "packagesCollected": 5,
+    "packagesTotal": 9
+  },
+  {
+    "phase": "verifyingEnvironment",
+    "packagesCollected": null,
+    "packagesTotal": null
+  },
+  {
+    "phase": "updatingEngine",
+    "packagesCollected": null,
+    "packagesTotal": null
+  }
+]
